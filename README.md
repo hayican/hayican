@@ -17,10 +17,10 @@ Also: Expo / React Native
 
 <img src="assets/h-work.svg?v=7831da1" alt="Selected work" width="900" />
 
-<a href="https://github.com/AryaKhaslana/ISCI-OrienaWeb"><img src="assets/p-oriena.svg?v=7831da1" alt="OrienaWeb: e-commerce frontend for an artisan bakery. React, Vite, Tailwind, Framer Motion" width="440" /></a>
-<a href="https://github.com/AryaKhaslana/FICTPACTCUP-Fsociety"><img src="assets/p-xpact.svg?v=7831da1" alt="XPact: gamified quest platform connecting vocational students with local SMEs. JavaScript" width="440" /></a>
-<a href="https://github.com/AryaKhaslana/mage12-mobile"><img src="assets/p-tanisync.svg?v=7831da1" alt="TaniSync: urban farming assistant with weather automation, Gemini AI and a community feed. React Native, TypeScript" width="440" /></a>
-<a href="https://github.com/Rejaacoding/laporpak-techcomfest2027"><img src="assets/p-laporpak.svg?v=7831da1" alt="LaporPak: two-way public infrastructure reporting and audit platform for Surabaya-Sidoarjo. TypeScript" width="440" /></a>
+<a href="https://github.com/AryaKhaslana/ISCI-OrienaWeb"><img src="assets/p-oriena.svg?v=7831da1" alt="OrienaWeb: e-commerce frontend for an artisan bakery. React, Vite, Tailwind, Framer Motion" width="410" /></a>
+<a href="https://github.com/AryaKhaslana/FICTPACTCUP-Fsociety"><img src="assets/p-xpact.svg?v=7831da1" alt="XPact: gamified quest platform connecting vocational students with local SMEs. JavaScript" width="410" /></a>
+<a href="https://github.com/AryaKhaslana/mage12-mobile"><img src="assets/p-tanisync.svg?v=7831da1" alt="TaniSync: urban farming assistant with weather automation, Gemini AI and a community feed. React Native, TypeScript" width="410" /></a>
+<a href="https://github.com/Rejaacoding/laporpak-techcomfest2027"><img src="assets/p-laporpak.svg?v=7831da1" alt="LaporPak: two-way public infrastructure reporting and audit platform for Surabaya-Sidoarjo. TypeScript" width="410" /></a>
 
 <img src="assets/h-contact.svg?v=7831da1" alt="Find me" width="900" />
 
