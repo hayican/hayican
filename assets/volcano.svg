@@ -62,6 +62,7 @@
     <!-- liquid splash crown, base at y=0 (hidden behind the front lava wave) -->
     <path id="s2crownShape" d="M-56 14C-50 -6 -44 -20 -40 -34C-38 -41 -30 -41 -30 -33C-30 -22 -26 -12 -20 -8C-18 -26 -14 -44 -6 -56C-2 -63 7 -60 6 -53C4 -36 6 -20 10 -10C14 -24 22 -38 30 -44C36 -48 43 -43 38 -37C32 -26 32 -14 38 -6C42 -14 48 -20 54 -22C60 -24 63 -18 58 -14C52 -6 54 4 58 14Z"/>
     <path id="s2dropShape" d="M0 -12C5 -4 6 3 0 7C-6 3 -5 -4 0 -12Z"/>
+    <clipPath id="s1cone"><path d="M140 540Q150 520 168 518L184 498Q200 490 214 494L250 452L262 442Q258 430 270 426L284 424L326 370Q322 356 336 354L346 352L398 262L430 252L452 244L458 236H506L514 246L540 254Q550 244 566 248Q578 252 580 268L600 296Q620 290 636 300L644 312Q660 318 662 336L668 360Q690 362 700 388Q716 396 714 412L728 440Q752 434 770 452L790 470Q808 470 814 490Q834 500 836 522L842 540Z"/></clipPath>
     <clipPath id="s2surface"><rect x="-100" y="-200" width="1160" height="500"/></clipPath>
     <linearGradient id="s2glow" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2a0a12"/>
@@ -92,17 +93,17 @@
     </g>
     <!-- tapering lava veins; width per segment, scaled per layer by the k/a custom properties on each use -->
     <g id="veins" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M474 248Q462 276 474 300" style="stroke-width:calc(10px * var(--k) + var(--a))"/>
+      <path d="M478 254Q462 276 474 300" style="stroke-width:calc(10px * var(--k) + var(--a))"/>
       <path d="M474 300Q486 322 468 350" style="stroke-width:calc(6.5px * var(--k) + var(--a))"/>
       <path d="M468 350Q456 372 470 404" style="stroke-width:calc(3.5px * var(--k) + var(--a))"/>
       <path d="M474 300Q496 312 506 340" style="stroke-width:calc(4.5px * var(--k) + var(--a))"/>
       <path d="M506 340Q512 356 510 372" style="stroke-width:calc(2.2px * var(--k) + var(--a))"/>
       <path d="M468 350Q446 360 432 388" style="stroke-width:calc(3px * var(--k) + var(--a))"/>
-      <path d="M500 250Q514 276 508 300" style="stroke-width:calc(8.5px * var(--k) + var(--a))"/>
+      <path d="M496 254Q514 276 508 300" style="stroke-width:calc(8.5px * var(--k) + var(--a))"/>
       <path d="M508 300Q502 318 522 344" style="stroke-width:calc(5.5px * var(--k) + var(--a))"/>
       <path d="M522 344Q538 366 532 414" style="stroke-width:calc(3px * var(--k) + var(--a))"/>
       <path d="M522 344Q548 350 562 378" style="stroke-width:calc(2.4px * var(--k) + var(--a))"/>
-      <path d="M440 262Q414 286 410 306" style="stroke-width:calc(5px * var(--k) + var(--a))"/>
+      <path d="M462 252Q426 274 410 306" style="stroke-width:calc(5px * var(--k) + var(--a))"/>
       <path d="M410 306Q400 332 404 354" style="stroke-width:calc(3.2px * var(--k) + var(--a))"/>
       <path d="M404 354Q410 372 394 398" style="stroke-width:calc(2px * var(--k) + var(--a))"/>
     </g>
@@ -381,6 +382,12 @@
         <path d="M640 530Q646 502 676 504Q700 508 698 532Z" fill="#331c2c"/>
         <path d="M540 534Q544 516 562 516Q580 518 580 536Z" fill="#4a2a3e"/>
 
+        <!-- lava veins ride with the cone and are clipped to its silhouette; the crater lip covers their tops -->
+        <g class="crack" clip-path="url(#s1cone)" stroke-width="0">
+          <use href="#veins" stroke="#6e230b" style="--k:1;--a:4px"/>
+          <use href="#veins" stroke="#ff8a1f" style="--k:1;--a:0px" filter="url(#glow)"/>
+          <use href="#veins" stroke="#ffe680" style="--k:.38;--a:0px"/>
+        </g>
         <!-- crater -->
         <path d="M452 244Q482 226 514 246Q484 256 452 244Z" fill="#140c1c"/>
         <ellipse cx="482" cy="243" rx="25" ry="6.5" fill="#ff8a1f"/>
@@ -394,12 +401,6 @@
         </g>
       </g>
 
-      <!-- lava cracks: dark channel, molten body, bright core -->
-      <g class="crack">
-        <use href="#veins" stroke="#6e230b" style="--k:1;--a:4px"/>
-        <use href="#veins" stroke="#ff8a1f" style="--k:1;--a:0px" filter="url(#glow)"/>
-        <use href="#veins" stroke="#ffe680" style="--k:.38;--a:0px"/>
-      </g>
 
       <!-- pebbles -->
       <circle class="pebble" cx="457" cy="242" r="3.5" fill="#8a7f96" stroke="#140c1c" stroke-width="1.8"/>
