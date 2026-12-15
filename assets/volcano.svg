@@ -59,6 +59,10 @@
       <path d="M30 40Q46 60 34 90 M24 230Q44 250 30 280" fill="none" stroke="#24101a" stroke-width="3"/>
     </g>
     <path id="s2needle" d="M0 0C2.4 18 2.4 44 0 74C-2.4 44 -2.4 18 0 0Z"/>
+    <!-- liquid splash crown, base at y=0 (hidden behind the front lava wave) -->
+    <path id="s2crownShape" d="M-56 14C-50 -6 -44 -20 -40 -34C-38 -41 -30 -41 -30 -33C-30 -22 -26 -12 -20 -8C-18 -26 -14 -44 -6 -56C-2 -63 7 -60 6 -53C4 -36 6 -20 10 -10C14 -24 22 -38 30 -44C36 -48 43 -43 38 -37C32 -26 32 -14 38 -6C42 -14 48 -20 54 -22C60 -24 63 -18 58 -14C52 -6 54 4 58 14Z"/>
+    <path id="s2dropShape" d="M0 -12C5 -4 6 3 0 7C-6 3 -5 -4 0 -12Z"/>
+    <clipPath id="s2surface"><rect x="-100" y="-200" width="1160" height="500"/></clipPath>
     <linearGradient id="s2glow" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2a0a12"/>
       <stop offset=".55" stop-color="#8f2410"/>
@@ -225,7 +229,7 @@
     @keyframes s2dome { 0% { transform: scale(.2,.1); } 60% { transform: scale(1,1.2); } 85% { transform: scale(1.12,.9); } 100% { transform: scale(.2,.05); } }
 
     .s2h { opacity: 0; transform-origin: 0 -20px; animation: s2plunge .9s cubic-bezier(.5,0,.9,.6) 3s forwards; }
-    @keyframes s2plunge { 0% { opacity: 1; transform: translate(468px,-50px) rotate(0); } 94% { opacity: 1; transform: translate(480px,286px) rotate(720deg); } 100% { opacity: 0; transform: translate(480px,298px) rotate(740deg) scale(1,.3); } }
+    @keyframes s2plunge { 0% { opacity: 1; transform: translate(468px,-50px) rotate(0); } 94% { opacity: 1; transform: translate(480px,292px) rotate(900deg); } 100% { opacity: 0; transform: translate(480px,318px) rotate(900deg); } }
     .s2legF, .s2legB { transform-origin: 0 -12px; }
     .s2legF { animation: kick .1s 3s infinite alternate; }
     .s2legB { animation: kick .1s 3s infinite alternate-reverse; }
@@ -234,10 +238,16 @@
     .s2hat { animation: s2hat .18s 3s infinite alternate; }
     @keyframes s2hat { from { transform: translate(0,-4px) rotate(-6deg); } to { transform: translate(1px,-8px) rotate(8deg); } }
 
-    .s2crown { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: s2crown .5s ease-out 3.88s forwards; }
-    @keyframes s2crown { 0% { opacity: 1; transform: scale(.2,0); } 40% { opacity: 1; transform: scale(1,1.1); } 100% { opacity: 0; transform: scale(1.2,.5); } }
-    .s2drop { opacity: 0; animation: s2drop .6s ease-out 3.88s forwards; }
-    @keyframes s2drop { 0% { opacity: 1; transform: translate(480px,286px) rotate(var(--r)) scale(1.2); } 100% { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--r)) scale(2); } }
+    .s2crown { opacity: 0; transform-origin: 0 14px; animation: s2crown .6s cubic-bezier(.2,.9,.3,1) 3.88s forwards; }
+    @keyframes s2crown { 0% { opacity: 1; transform: scale(.3,0); } 35% { opacity: 1; transform: scale(1,1.15); } 70% { opacity: 1; transform: scale(1.08,.8); } 100% { opacity: 0; transform: scale(1.15,0); } }
+    .s2rip { opacity: 0; transform-box: fill-box; transform-origin: center; animation: s2rip .7s ease-out 3.9s forwards; }
+    @keyframes s2rip { 0% { opacity: 1; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.9); } }
+    .s2drop { opacity: 0; animation: s2drop .75s 3.9s forwards; }
+    @keyframes s2drop {
+      0%   { opacity: 1; transform: translate(480px,270px) rotate(var(--r)) scale(1.3); animation-timing-function: ease-out; }
+      55%  { opacity: 1; transform: translate(var(--x),var(--y)) rotate(var(--r)) scale(1.5); animation-timing-function: ease-in; }
+      100% { opacity: 0; transform: translate(var(--x),calc(var(--y) + 40px)) rotate(calc(var(--r) + 150deg)) scale(1.3); }
+    }
 
     .s2bub { transform: translate(480px,292px) scale(0); animation: s2swell .5s ease-in 4.15s forwards, s2pop .12s ease-out 4.65s forwards; }
     @keyframes s2swell { 0% { transform: translate(480px,292px) scale(0); } 70% { transform: translate(480px,292px) scale(1.06,.94); } 85% { transform: translate(480px,292px) scale(.97,1.04); } 100% { transform: translate(480px,292px) scale(1); } }
@@ -512,15 +522,30 @@
         <path d="M-10 290Q10 282 30 287 M150 290Q170 282 190 287 M310 290Q330 282 350 287 M470 290Q490 282 510 287 M630 290Q650 282 670 287 M790 290Q810 282 830 287" stroke-width="8"/>
         <path d="M-10 290Q10 282 30 287 M150 290Q170 282 190 287 M310 290Q330 282 350 287 M470 290Q490 282 510 287 M630 290Q650 282 670 287 M790 290Q810 282 830 287" stroke="#fff1a8" stroke-width="4"/>
       </g>
+      <!-- splash crown rises from behind the front wave so its base melts into the pool -->
+      <g id="s2-splash" transform="translate(480 300) scale(1.25)">
+        <g class="s2crown">
+          <use href="#s2crownShape" fill="#ff9a1f"/>
+          <use href="#s2crownShape" fill="#ffc83d" stroke="none" transform="translate(0 8) scale(.68)"/>
+          <path d="M-36 -26Q-36 -32 -33 -35 M-2 -44Q-1 -52 2 -55 M32 -32Q34 -38 37 -40" fill="none" stroke="#fff6c4" stroke-width="2.6"/>
+          <circle cx="-35" cy="-50" r="5" fill="#ff9a1f"/>
+          <circle cx="1" cy="-72" r="5.5" fill="#ffc83d"/>
+          <circle cx="38" cy="-56" r="4.5" fill="#ff9a1f"/>
+          <circle cx="60" cy="-32" r="3.5" fill="#ffc83d"/>
+        </g>
+      </g>
       <path class="s2w1" d="M-40 318Q10 302 60 318T160 318T260 318T360 318T460 318T560 318T660 318T760 318T860 318T960 318T1060 318V380H-40Z" fill="#ff8a1f"/>
       <path class="s2w1" d="M40 316Q60 310 80 313 M240 316Q260 310 280 313 M440 316Q460 310 480 313 M640 316Q660 310 680 313 M840 316Q860 310 880 313" fill="none" stroke="#ffe15a" stroke-width="3"/>
       <g transform="translate(250 322)"><g class="s2dome" style="--d:0s"><path d="M-14 0C-14 -12 -8 -18 0 -18C8 -18 14 -12 14 0Z" fill="#ffc83d"/><path d="M-8 -8Q-6 -13 -1 -14" fill="none" stroke="#fff6c4" stroke-width="2.5"/></g></g>
       <g transform="translate(690 330)"><g class="s2dome" style="--d:.45s"><path d="M-18 0C-18 -15 -10 -22 0 -22C10 -22 18 -15 18 0Z" fill="#ffc83d"/><path d="M-10 -10Q-8 -16 -2 -18" fill="none" stroke="#fff6c4" stroke-width="2.5"/></g></g>
       <g transform="translate(380 344)"><g class="s2dome" style="--d:.8s"><path d="M-10 0C-10 -9 -6 -13 0 -13C6 -13 10 -9 10 0Z" fill="#ffc83d"/><path d="M-5 -6Q-4 -9 0 -10" fill="none" stroke="#fff6c4" stroke-width="2"/></g></g>
+      <!-- impact ripple riding on the front wave -->
+      <ellipse class="s2rip" cx="480" cy="310" rx="46" ry="8" fill="none" stroke-width="7"/>
+      <ellipse class="s2rip" cx="480" cy="310" rx="46" ry="8" fill="none" stroke="#fff1a8" stroke-width="3"/>
     </g>
 
     <!-- beat 1: the fall -->
-    <g id="s2-fall">
+    <g id="s2-fall" clip-path="url(#s2surface)">
       <g class="s2h">
         <g transform="scale(.73)" stroke="#140c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <g class="s2legB"><path d="M-3 -12Q-6 -6 -3 0" fill="none" stroke-width="6"/><path d="M-3 -12Q-6 -6 -3 0" fill="none" stroke="#2f5bd3" stroke-width="3.4"/><ellipse cx="-1" cy="0.5" rx="4.5" ry="2.6" fill="#6b3416"/></g>
@@ -552,19 +577,14 @@
       </g>
     </g>
 
-    <!-- beat 2: splash crown and teardrop droplets -->
-    <g id="s2-splash" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round">
-      <g transform="translate(480 294) scale(1.7)">
-        <path class="s2crown" d="M-52 0Q-48 -30 -38 -40Q-34 -18 -24 -12Q-20 -48 -6 -58Q0 -28 8 -14Q16 -46 30 -52Q32 -22 40 -12Q46 -30 54 -38Q54 -10 52 0Z" fill="#ffb020"/>
-      </g>
-      <g fill="#ffc83d">
-        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:404px;--y:200px;--r:-35deg"/>
-        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:446px;--y:176px;--r:-12deg"/>
-        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:520px;--y:180px;--r:14deg"/>
-        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:560px;--y:212px;--r:38deg"/>
-        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:380px;--y:250px;--r:-60deg"/>
-        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:586px;--y:254px;--r:60deg"/>
-      </g>
+    <!-- beat 2b: teardrop droplets thrown out of the splash -->
+    <g id="s2-drops" fill="#ffc83d" stroke="#140c1c" stroke-width="2.6" stroke-linejoin="round">
+      <use class="s2drop" href="#s2dropShape" style="--x:396px;--y:190px;--r:-40deg"/>
+      <use class="s2drop" href="#s2dropShape" style="--x:440px;--y:160px;--r:-15deg"/>
+      <use class="s2drop" href="#s2dropShape" style="--x:524px;--y:164px;--r:15deg"/>
+      <use class="s2drop" href="#s2dropShape" style="--x:568px;--y:196px;--r:40deg"/>
+      <use class="s2drop" href="#s2dropShape" style="--x:362px;--y:236px;--r:-65deg"/>
+      <use class="s2drop" href="#s2dropShape" style="--x:600px;--y:240px;--r:65deg"/>
     </g>
 
     <!-- beat 3: giant bubble swells and pops -->
