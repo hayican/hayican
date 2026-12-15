@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t">
+  <title id="t">Cartoon: a hiker reaches a volcano peak, slips into the lava, and the eruption spells "hayican" with his skull landing as the dot on the i</title>
+  <defs>
+    <linearGradient id="magma" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe15a"/>
+      <stop offset=".45" stop-color="#ff9a1f"/>
+      <stop offset="1" stop-color="#ff4d1a"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a0f0a"/>
+      <stop offset=".6" stop-color="#8a2a0c"/>
+      <stop offset="1" stop-color="#ff7a1a"/>
+    </linearGradient>
+    <radialGradient id="craterGlow">
+      <stop offset="0" stop-color="#ffd23f" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- volcano, crater opening centered at (480,242) -->
+    <g id="volcano">
+      <path d="M180 540L398 262L418 250L438 258L458 242H502L522 256L542 247L562 264L780 540Z" fill="#5b3328" stroke="#140906" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M502 242L522 256L542 247L562 264L780 540H600L560 420L540 330Z" fill="#432219"/>
+      <path d="M300 540L350 470L330 430 M640 540L610 480L628 450" fill="none" stroke="#140906" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="480" cy="244" rx="24" ry="6" fill="#ff8a1f" stroke="#140906" stroke-width="4"/>
+      <g class="crack" fill="none" stroke="#ff9a1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+        <path d="M455 262L445 300L460 335L446 380"/>
+        <path d="M512 270L525 310L512 345L530 395"/>
+        <path d="M400 380L420 410L410 445"/>
+      </g>
+    </g>
+
+    <!-- hiker, feet at (0,0) -->
+    <g id="hiker" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-13" y="-30" width="10" height="16" rx="3" fill="#e85d3a"/>
+      <path class="leg1" d="M-2 -12L-5 0" fill="none"/>
+      <path class="leg2" d="M3 -12L6 0" fill="none"/>
+      <rect x="-6" y="-28" width="12" height="17" rx="4" fill="#3fb950"/>
+      <path class="arm" d="M5 -24L13 -32" fill="none"/>
+      <path class="arm2" d="M-5 -24L-12 -18" fill="none"/>
+      <circle cx="0" cy="-36" r="8" fill="#ffd7a8"/>
+      <path d="M-8 -39Q0 -50 8 -39Z" fill="#f2cc60"/>
+      <circle cx="3" cy="-36" r="1.2" fill="#111" stroke="none"/>
+    </g>
+
+    <!-- skull, centered on (0,0) -->
+    <g id="skull" stroke="#0d1117" stroke-width="3" stroke-linejoin="round">
+      <path d="M-15 0A15 15 0 1 1 15 0V5H9V12H-9V5H-15Z" fill="#fff"/>
+      <ellipse cx="-6" cy="-1" rx="4.5" ry="5" fill="#0d1117" stroke="none"/>
+      <ellipse cx="6" cy="-1" rx="4.5" ry="5" fill="#0d1117" stroke="none"/>
+      <path d="M0 4L-2 8H2Z" fill="#0d1117" stroke="none"/>
+      <path d="M-4 9V12 M0 9V12 M4 9V12" stroke-width="2"/>
+    </g>
+
+    <g id="smoke" fill="#4b5563" stroke="#111" stroke-width="3">
+      <circle cx="0" cy="0" r="14"/><circle cx="14" cy="-6" r="11"/><circle cx="-12" cy="-4" r="9"/>
+    </g>
+  </defs>
+
+  <style>
+    text { font-family: "Arial Black", "Segoe UI Black", Impact, "Helvetica Neue", sans-serif; font-weight: 900; }
+    .sc2, .sc3 { opacity: 0; }
+    .sc1 { animation: hide .01s 2s forwards; }
+    .sc2 { animation: show .01s 2s forwards, hide .01s 4s forwards; }
+    .sc3 { animation: show .01s 4s forwards; }
+    @keyframes show { to { opacity: 1; } }
+    @keyframes hide { to { opacity: 0; } }
+
+    .rumble { animation: rumble .12s linear infinite; }
+    @keyframes rumble { 0%,100% { transform: translate(0,0); } 25% { transform: translate(1.5px,-1px); } 75% { transform: translate(-1.5px,1px); } }
+    .crack { animation: pulse 1s ease-in-out infinite alternate; }
+    @keyframes pulse { from { opacity: .55; } to { opacity: 1; } }
+
+    .puff { opacity: 0; animation: puff 2.2s ease-out var(--d) infinite; }
+    @keyframes puff { 0% { opacity: 0; transform: translate(480px,236px) scale(.4); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--x),120px) scale(1.4); } }
+
+    /* scene 1: hiker climbs, celebrates, slips, falls in */
+    .h1 { animation: climb 2s linear forwards; transform-origin: 0 -18px; }
+    @keyframes climb {
+      0%   { transform: translate(262px,456px); }
+      40%  { transform: translate(400px,262px); }
+      50%  { transform: translate(452px,243px); animation-timing-function: ease-out; }
+      56%  { transform: translate(452px,220px); animation-timing-function: ease-in; }
+      62%  { transform: translate(452px,243px); }
+      68%  { transform: translate(462px,243px) rotate(-40deg); animation-timing-function: ease-out; }
+      78%  { transform: translate(470px,196px) rotate(190deg); animation-timing-function: ease-in; }
+      92%  { transform: translate(479px,246px) rotate(380deg) scale(.8); opacity: 1; }
+      100% { transform: translate(480px,262px) rotate(420deg) scale(.5); opacity: 0; }
+    }
+    .h1 .leg1 { animation: step .2s steps(1) 0s 5 alternate; }
+    .h1 .arm { transform-origin: 5px -24px; animation: cheer .2s 1s 2 alternate both, flail .08s 1.25s infinite alternate; }
+    @keyframes step { to { transform: translateX(3px); } }
+    @keyframes cheer { to { transform: rotate(-60deg); } }
+    @keyframes flail { from { transform: rotate(-80deg); } to { transform: rotate(40deg); } }
+    .pebble { animation: pebble .6s ease-in 1.3s forwards; }
+    @keyframes pebble { to { transform: translate(30px,40px) rotate(200deg); opacity: 0; } }
+    .shock { opacity: 0; animation: blip .4s 1.2s steps(1) forwards; }
+    @keyframes blip { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* scene 2: dive into the crater */
+    .walls { animation: dive .5s linear infinite; }
+    @keyframes dive { from { transform: translateY(0); } to { transform: translateY(-540px); } }
+    .speed { animation: dive .35s linear infinite; }
+    .lava { transform: translateY(170px); animation: rise .9s cubic-bezier(.2,.8,.3,1) 2s forwards; }
+    @keyframes rise { to { transform: translateY(0); } }
+    .wave { animation: wave 1s ease-in-out infinite alternate; }
+    @keyframes wave { to { transform: translateX(-40px); } }
+    .h2 { opacity: 0; animation: plunge .9s cubic-bezier(.5,0,.9,.6) 2s forwards; transform-origin: 0 -18px; }
+    @keyframes plunge { 0% { opacity: 1; transform: translate(480px,-60px) rotate(0); } 94% { opacity: 1; transform: translate(480px,402px) rotate(600deg); } 100% { opacity: 0; transform: translate(480px,420px) rotate(620deg) scale(.6,.2); } }
+    .drop { opacity: 0; animation: drop .55s ease-out 2.88s forwards; }
+    @keyframes drop { 0% { opacity: 1; transform: translate(480px,400px); } 100% { opacity: 0; transform: translate(var(--x),var(--y)); } }
+    .bubble { transform: translate(480px,410px) scale(0); transform-origin: 0 0; animation: swell .55s ease-in 3.1s forwards, burst .15s ease-out 3.65s forwards; }
+    @keyframes swell { to { transform: translate(480px,410px) scale(1); } }
+    @keyframes burst { to { transform: translate(480px,410px) scale(1.5); opacity: 0; } }
+    .pop { opacity: 0; animation: blip .3s 3.65s steps(1) forwards; }
+    .k2 { opacity: 0; animation: launch .4s cubic-bezier(.2,.6,.4,1) 3.65s forwards; }
+    @keyframes launch { 0% { opacity: 1; transform: translate(480px,400px) rotate(0) scale(1.6); } 100% { opacity: 1; transform: translate(480px,-80px) rotate(-240deg) scale(1.6); } }
+
+    /* scene 3: eruption to logo */
+    .quake { animation: quake .1s linear 4s 14; }
+    @keyframes quake { 0%,100% { transform: translate(0,0); } 25% { transform: translate(4px,-3px); } 75% { transform: translate(-4px,3px); } }
+    .blast { opacity: 0; transform-origin: 480px 372px; animation: blast 1.6s ease-out 4s forwards; }
+    @keyframes blast { 0% { opacity: 1; transform: scale(.2); } 40% { opacity: 1; transform: scale(1.3); } 100% { opacity: .55; transform: scale(1); } }
+    .stream { fill: none; stroke: url(#magma); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+              animation: draw .7s ease-out var(--d) forwards, fade .5s ease-in calc(var(--d) + .9s) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fade { to { opacity: 0; } }
+    .blob { opacity: 0; animation: blob .8s cubic-bezier(.3,.7,.4,1) var(--d) forwards; }
+    @keyframes blob {
+      0%   { opacity: 1; transform: translate(480px,372px) scale(.5); }
+      55%  { opacity: 1; transform: translate(calc((480px + var(--x)) / 2), 110px) scale(1.2); }
+      85%  { opacity: 1; transform: translate(var(--x),232px) scale(1.6); }
+      100% { opacity: 0; transform: translate(var(--x),232px) scale(2); }
+    }
+    .L { opacity: 0; transform-box: fill-box; transform-origin: 50% 70%; animation: letter .55s cubic-bezier(.3,1.6,.5,1) var(--d) forwards; }
+    @keyframes letter { 0% { opacity: 1; transform: scale(.15) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+    .word { filter: url(#glow); }
+    .k3 { opacity: 0; animation: arc 1.5s linear 6.1s forwards; }
+    @keyframes arc {
+      0%   { opacity: 1; transform: translate(860px,-40px) rotate(0); animation-timing-function: ease-out; }
+      40%  { transform: translate(640px,40px) rotate(-200deg); animation-timing-function: ease-in; }
+      70%  { transform: translate(460px,184px) rotate(-360deg) scale(1,1); animation-timing-function: ease-out; }
+      76%  { transform: translate(460px,190px) rotate(-360deg) scale(1.3,.7); animation-timing-function: ease-out; }
+      86%  { transform: translate(460px,160px) rotate(-360deg) scale(.9,1.1); animation-timing-function: ease-in; }
+      94%  { transform: translate(460px,184px) rotate(-360deg) scale(1.1,.9); }
+      100% { opacity: 1; transform: translate(460px,184px) rotate(-360deg) scale(1,1); }
+    }
+    .impact { opacity: 0; animation: blip .25s 7.2s steps(1) forwards; }
+    .ember { opacity: 0; animation: ember var(--t, 3s) ease-out var(--d) infinite; }
+    @keyframes ember { 0% { opacity: 0; transform: translate(var(--x),var(--y)); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) + 18px), calc(var(--y) - 90px)); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .sc1, .sc2, .blob, .stream, .blast, .impact { display: none; }
+      .sc3, .L, .k3 { opacity: 1 !important; }
+      .k3 { transform: translate(460px,184px); }
+    }
+  </style>
+
+  <!-- sky -->
+  <rect width="960" height="540" fill="#0d1117"/>
+  <g fill="#c9d1d9">
+    <circle cx="80" cy="60" r="1.5"/><circle cx="190" cy="120" r="1"/><circle cx="300" cy="40" r="1.5"/>
+    <circle cx="640" cy="70" r="1"/><circle cx="760" cy="30" r="1.5"/><circle cx="880" cy="110" r="1"/>
+    <circle cx="560" cy="150" r="1"/><circle cx="130" cy="200" r="1"/><circle cx="840" cy="210" r="1.5"/>
+  </g>
+  <circle cx="820" cy="90" r="26" fill="#f0e6c8" stroke="#111" stroke-width="3"/>
+  <circle cx="830" cy="84" r="6" fill="#d8cca8"/>
+
+  <!-- ============ SCENE 1 (0-2s) ============ -->
+  <g class="sc1">
+    <use href="#smoke" class="puff" style="--d:0s;--x:440px"/>
+    <use href="#smoke" class="puff" style="--d:.7s;--x:520px"/>
+    <use href="#smoke" class="puff" style="--d:1.4s;--x:470px"/>
+    <g class="rumble"><use href="#volcano"/></g>
+    <circle class="pebble" cx="456" cy="241" r="3" fill="#9ca3af" stroke="#111" stroke-width="1.5" style="transform-origin:456px 241px"/>
+    <g class="h1"><use href="#hiker"/></g>
+    <g class="shock" transform="translate(452 190)">
+      <path d="M0 -14V0 M0 6V8" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <rect y="500" width="960" height="40" fill="#161b22"/>
+  </g>
+
+  <!-- ============ SCENE 2 (2-4s) ============ -->
+  <g class="sc2">
+    <rect width="960" height="540" fill="url(#inside)"/>
+    <g class="speed" stroke="#ffd9a0" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
+      <path d="M260 40V140 M700 120V260 M330 300V420 M640 380V500 M420 560V660 M560 620V760 M260 580V680 M700 660V800"/>
+    </g>
+    <g class="walls" fill="#2b1714" stroke="#0a0403" stroke-width="5" stroke-linejoin="round">
+      <path d="M0 0H190L150 90L210 180L140 270L200 360L150 450L190 540L150 630L210 720L140 810L200 900L150 990L190 1080H0Z"/>
+      <path d="M960 0H770L810 90L750 180L820 270L760 360L810 450L770 540L810 630L750 720L820 810L760 900L810 990L770 1080H960Z"/>
+    </g>
+    <g class="lava">
+      <g class="wave"><path d="M-40 400Q0 385 40 400T120 400T200 400T280 400T360 400T440 400T520 400T600 400T680 400T760 400T840 400T920 400T1000 400T1080 400V560H-40Z" fill="url(#magma)" stroke="#5a1a05" stroke-width="5"/></g>
+      <circle cx="300" cy="450" r="10" fill="#ffe15a" stroke="#5a1a05" stroke-width="3"/>
+      <circle cx="660" cy="470" r="14" fill="#ffe15a" stroke="#5a1a05" stroke-width="3"/>
+      <circle cx="380" cy="500" r="7" fill="#ffe15a" stroke="#5a1a05" stroke-width="3"/>
+    </g>
+    <g class="h2"><use href="#hiker"/></g>
+    <g fill="#ffb020" stroke="#5a1a05" stroke-width="2.5">
+      <circle class="drop" r="7" style="--x:420px;--y:330px"/>
+      <circle class="drop" r="6" style="--x:540px;--y:320px"/>
+      <circle class="drop" r="5" style="--x:380px;--y:370px"/>
+      <circle class="drop" r="8" style="--x:585px;--y:360px"/>
+      <circle class="drop" r="4" style="--x:480px;--y:300px"/>
+    </g>
+    <g class="bubble">
+      <circle r="70" fill="#ffc83d" stroke="#5a1a05" stroke-width="6"/>
+      <ellipse cx="-24" cy="-26" rx="16" ry="9" fill="#fff6c4" transform="rotate(-30 -24 -26)"/>
+    </g>
+    <g class="pop" stroke="#ffe15a" stroke-width="6" stroke-linecap="round">
+      <path d="M480 300V250 M400 330L365 295 M560 330L595 295 M370 400H320 M590 400H640"/>
+    </g>
+    <g class="k2"><use href="#skull"/></g>
+  </g>
+
+  <!-- ============ SCENE 3 (4s-) ============ -->
+  <g class="sc3">
+    <g class="quake">
+      <ellipse class="blast" cx="480" cy="372" rx="120" ry="70" fill="url(#craterGlow)"/>
+      <g transform="translate(0 130)"><use href="#volcano"/></g>
+      <rect y="500" width="960" height="40" fill="#161b22"/>
+      <path class="stream" style="--d:4.05s" pathLength="1" d="M480 368Q300 60 196 232"/>
+      <path class="stream" style="--d:4.1s"  pathLength="1" d="M480 368Q340 40 290 232"/>
+      <path class="stream" style="--d:4.15s" pathLength="1" d="M480 368Q400 30 382 232"/>
+      <path class="stream" style="--d:4.2s"  pathLength="1" d="M480 368Q462 40 460 232"/>
+      <path class="stream" style="--d:4.25s" pathLength="1" d="M480 368Q540 30 536 232"/>
+      <path class="stream" style="--d:4.3s"  pathLength="1" d="M480 368Q620 40 626 232"/>
+      <path class="stream" style="--d:4.35s" pathLength="1" d="M480 368Q680 60 720 232"/>
+    </g>
+
+    <g fill="url(#magma)" stroke="#5a1a05" stroke-width="3">
+      <circle class="blob" r="14" style="--d:4.2s;--x:196px"/>
+      <circle class="blob" r="14" style="--d:4.28s;--x:290px"/>
+      <circle class="blob" r="14" style="--d:4.36s;--x:382px"/>
+      <circle class="blob" r="14" style="--d:4.44s;--x:460px"/>
+      <circle class="blob" r="14" style="--d:4.52s;--x:536px"/>
+      <circle class="blob" r="14" style="--d:4.6s;--x:626px"/>
+      <circle class="blob" r="14" style="--d:4.68s;--x:720px"/>
+    </g>
+
+    <!-- logo: extrusion layer + face layer per letter; the i is dotless (U+0131) -->
+    <g class="word" font-size="120" transform="translate(18 0)" text-anchor="middle">
+      <g class="L" style="--d:4.95s"><text x="202" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">h</text><text x="196" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">h</text></g>
+      <g class="L" style="--d:5.03s"><text x="296" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">a</text><text x="290" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">a</text></g>
+      <g class="L" style="--d:5.11s"><text x="388" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">y</text><text x="382" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">y</text></g>
+      <g class="L" style="--d:5.19s"><text x="466" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">ı</text><text x="460" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">ı</text></g>
+      <g class="L" style="--d:5.27s"><text x="542" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">c</text><text x="536" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">c</text></g>
+      <g class="L" style="--d:5.35s"><text x="632" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">a</text><text x="626" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">a</text></g>
+      <g class="L" style="--d:5.43s"><text x="726" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">n</text><text x="720" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">n</text></g>
+    </g>
+
+    <g transform="translate(18 0)"><g class="impact" stroke="#ffe15a" stroke-width="4" stroke-linecap="round">
+      <path d="M426 196H408 M494 196H512 M432 172L420 160 M488 172L500 160"/>
+    </g>
+    <g class="k3"><use href="#skull" transform="scale(1.45)"/></g></g>
+
+    <g fill="#ffb020">
+      <circle class="ember" r="2.5" style="--d:6.6s;--x:180px;--y:330px"/>
+      <circle class="ember" r="2"   style="--d:7.1s;--x:280px;--y:300px;--t:3.6s"/>
+      <circle class="ember" r="3"   style="--d:7.5s;--x:400px;--y:320px"/>
+      <circle class="ember" r="2"   style="--d:6.9s;--x:520px;--y:310px;--t:2.6s"/>
+      <circle class="ember" r="2.5" style="--d:7.8s;--x:610px;--y:330px;--t:3.4s"/>
+      <circle class="ember" r="2"   style="--d:7.3s;--x:740px;--y:300px"/>
+      <circle class="ember" r="3"   style="--d:8.1s;--x:330px;--y:220px;--t:2.8s"/>
+      <circle class="ember" r="2"   style="--d:8.4s;--x:680px;--y:210px"/>
+      <circle class="ember" r="2.5" style="--d:6.8s;--x:470px;--y:360px;--t:3.2s"/>
+    </g>
+  </g>
+</svg>

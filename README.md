@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/intro.svg" alt="Fatih Abrisam - IT student, web and mobile developer" width="900" />
+<img src="assets/volcano.svg" alt="Cartoon hiker falls into a volcano; the eruption spells hayican and his skull becomes the dot on the i" width="900" />
 
 </div>
 
