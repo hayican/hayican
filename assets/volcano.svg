@@ -55,13 +55,30 @@
       <path d="M-4 9V12 M0 9V12 M4 9V12" stroke-width="2"/>
     </g>
 
+    <!-- graffiti letter centerlines: baseline y=0, x-height -62; drips are short sub-paths under the baseline -->
+    <linearGradient id="magmaL" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="40">
+      <stop offset="0" stop-color="#ffe15a"/>
+      <stop offset=".5" stop-color="#ff9a1f"/>
+      <stop offset="1" stop-color="#ff4d1a"/>
+    </linearGradient>
+    <path id="gh" d="M0 -100V0 M0 -38Q0 -62 22 -62Q44 -62 44 -38V0 M44 0V20"/>
+    <path id="ga" d="M44 -40Q44 -62 22 -62Q0 -62 0 -31Q0 0 22 0Q44 0 44 -24 M44 -58V0 M10 0V16"/>
+    <path id="gy" d="M0 -62V-30Q0 -8 22 -8Q44 -8 44 -30 M44 -62V10Q44 36 18 36Q4 36 -4 26"/>
+    <path id="gi" d="M0 -62V0 M0 0V14"/>
+    <path id="gc" d="M42 -48Q34 -62 20 -62Q0 -62 0 -31Q0 0 20 0Q34 0 42 -14"/>
+    <path id="gn" d="M0 -62V0 M0 -38Q0 -62 22 -62Q44 -62 44 -38V0 M44 0V22"/>
     <g id="smoke" fill="#4b5563" stroke="#111" stroke-width="3">
       <circle cx="0" cy="0" r="14"/><circle cx="14" cy="-6" r="11"/><circle cx="-12" cy="-4" r="9"/>
     </g>
   </defs>
 
   <style>
-    text { font-family: "Arial Black", "Segoe UI Black", Impact, "Helvetica Neue", sans-serif; font-weight: 900; }
+    .x1, .x2, .o, .m, .sh { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .x1 { stroke: #1a0700; stroke-width: 40; transform: translate(5px, 6px); }
+    .x2 { stroke: #8a2508; stroke-width: 28; transform: translate(5px, 6px); }
+    .o  { stroke: #1a0700; stroke-width: 40; }
+    .m  { stroke: url(#magmaL); stroke-width: 26; }
+    .sh { stroke: #fff3b0; stroke-width: 5; }
     .sc2, .sc3 { opacity: 0; }
     .sc1 { animation: hide .01s 2s forwards; }
     .sc2 { animation: show .01s 2s forwards, hide .01s 4s forwards; }
@@ -141,12 +158,12 @@
     .k3 { opacity: 0; animation: arc 1.5s linear 6.1s forwards; }
     @keyframes arc {
       0%   { opacity: 1; transform: translate(860px,-40px) rotate(0); animation-timing-function: ease-out; }
-      40%  { transform: translate(640px,40px) rotate(-200deg); animation-timing-function: ease-in; }
-      70%  { transform: translate(460px,184px) rotate(-360deg) scale(1,1); animation-timing-function: ease-out; }
-      76%  { transform: translate(460px,190px) rotate(-360deg) scale(1.3,.7); animation-timing-function: ease-out; }
-      86%  { transform: translate(460px,160px) rotate(-360deg) scale(.9,1.1); animation-timing-function: ease-in; }
-      94%  { transform: translate(460px,184px) rotate(-360deg) scale(1.1,.9); }
-      100% { opacity: 1; transform: translate(460px,184px) rotate(-360deg) scale(1,1); }
+      40%  { transform: translate(640px,20px) rotate(-200deg); animation-timing-function: ease-in; }
+      70%  { transform: translate(460px,153px) rotate(-360deg) scale(1,1); animation-timing-function: ease-out; }
+      76%  { transform: translate(460px,159px) rotate(-360deg) scale(1.3,.7); animation-timing-function: ease-out; }
+      86%  { transform: translate(460px,128px) rotate(-360deg) scale(.9,1.1); animation-timing-function: ease-in; }
+      94%  { transform: translate(460px,153px) rotate(-360deg) scale(1.1,.9); }
+      100% { opacity: 1; transform: translate(460px,153px) rotate(-360deg) scale(1,1); }
     }
     .impact { opacity: 0; animation: blip .25s 7.2s steps(1) forwards; }
     .ember { opacity: 0; animation: ember var(--t, 3s) ease-out var(--d) infinite; }
@@ -156,7 +173,7 @@
       * { animation: none !important; }
       .sc1, .sc2, .blob, .stream, .blast, .impact { display: none; }
       .sc3, .L, .k3 { opacity: 1 !important; }
-      .k3 { transform: translate(460px,184px); }
+      .k3 { transform: translate(460px,153px); }
     }
   </style>
 
@@ -243,19 +260,19 @@
       <circle class="blob" r="14" style="--d:4.68s;--x:720px"/>
     </g>
 
-    <!-- logo: extrusion layer + face layer per letter; the i is dotless (U+0131) -->
-    <g class="word" font-size="120" transform="translate(18 0)" text-anchor="middle">
-      <g class="L" style="--d:4.95s"><text x="202" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">h</text><text x="196" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">h</text></g>
-      <g class="L" style="--d:5.03s"><text x="296" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">a</text><text x="290" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">a</text></g>
-      <g class="L" style="--d:5.11s"><text x="388" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">y</text><text x="382" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">y</text></g>
-      <g class="L" style="--d:5.19s"><text x="466" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">ı</text><text x="460" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">ı</text></g>
-      <g class="L" style="--d:5.27s"><text x="542" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">c</text><text x="536" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">c</text></g>
-      <g class="L" style="--d:5.35s"><text x="632" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">a</text><text x="626" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">a</text></g>
-      <g class="L" style="--d:5.43s"><text x="726" y="276" fill="#7a1d00" stroke="#1a0700" stroke-width="10" stroke-linejoin="round">n</text><text x="720" y="270" fill="url(#magma)" stroke="#1a0700" stroke-width="7" stroke-linejoin="round" paint-order="stroke">n</text></g>
+    <!-- logo: hand-built graffiti letters; each centerline is stacked as extrusion, outline, magma body, shine -->
+    <g class="word" transform="translate(18 0)">
+      <g class="L" style="--d:4.95s"><g transform="translate(165 270) rotate(-6) scale(1.4)"><use href="#gh" class="x1"/><use href="#gh" class="x2"/><use href="#gh" class="o"/><use href="#gh" class="m"/><path class="sh" d="M-4 -90V-66 M-4 -52V-40"/></g></g>
+      <g class="L" style="--d:5.03s"><g transform="translate(259 264) rotate(5) scale(1.4)"><use href="#ga" class="x1"/><use href="#ga" class="x2"/><use href="#ga" class="o"/><use href="#ga" class="m"/><path class="sh" d="M-4 -40Q-3 -54 10 -57"/></g></g>
+      <g class="L" style="--d:5.11s"><g transform="translate(351 268) rotate(-4) scale(1.4)"><use href="#gy" class="x1"/><use href="#gy" class="x2"/><use href="#gy" class="o"/><use href="#gy" class="m"/><path class="sh" d="M-4 -54V-36"/></g></g>
+      <g class="L" style="--d:5.19s"><g transform="translate(460 272) scale(1.4)"><use href="#gi" class="x1"/><use href="#gi" class="x2"/><use href="#gi" class="o"/><use href="#gi" class="m"/><path class="sh" d="M-4 -54V-36"/></g></g>
+      <g class="L" style="--d:5.27s"><g transform="translate(507 266) rotate(-5) scale(1.4)"><use href="#gc" class="x1"/><use href="#gc" class="x2"/><use href="#gc" class="o"/><use href="#gc" class="m"/><path class="sh" d="M-4 -40Q-3 -54 10 -57"/></g></g>
+      <g class="L" style="--d:5.35s"><g transform="translate(595 270) rotate(6) scale(1.4)"><use href="#ga" class="x1"/><use href="#ga" class="x2"/><use href="#ga" class="o"/><use href="#ga" class="m"/><path class="sh" d="M-4 -40Q-3 -54 10 -57"/></g></g>
+      <g class="L" style="--d:5.43s"><g transform="translate(689 266) rotate(-6) scale(1.4)"><use href="#gn" class="x1"/><use href="#gn" class="x2"/><use href="#gn" class="o"/><use href="#gn" class="m"/><path class="sh" d="M-4 -54V-36"/></g></g>
     </g>
 
     <g transform="translate(18 0)"><g class="impact" stroke="#ffe15a" stroke-width="4" stroke-linecap="round">
-      <path d="M426 196H408 M494 196H512 M432 172L420 160 M488 172L500 160"/>
+      <path d="M426 165H408 M494 165H512 M432 141L420 129 M488 141L500 129"/>
     </g>
     <g class="k3"><use href="#skull" transform="scale(1.45)"/></g></g>
 
