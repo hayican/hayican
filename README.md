@@ -1,4 +1,4 @@
-<div align="center">
+<!-- <div align="center">
 
 <img src="assets/volcano.svg?v=7831da1" alt="Cartoon hiker falls into a volcano; the eruption spells hayican and his skull becomes the dot on the i" width="900" />
 
@@ -32,4 +32,4 @@ Also: Expo / React Native
 
 <img src="assets/footer.svg?v=7831da1" alt="" width="900" />
 
-</div>
+</div> -->
