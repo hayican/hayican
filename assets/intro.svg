@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-labelledby="t">
+  <title id="t">Fatih Abrisam - IT student, web and mobile developer</title>
+  <defs>
+    <pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#58a6ff" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+    <pattern id="major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0V100" fill="none" stroke="#58a6ff" stroke-opacity=".18" stroke-width="1"/>
+    </pattern>
+    <clipPath id="top"><rect x="0" y="100" width="900" height="30"/></clipPath>
+    <clipPath id="bot"><rect x="0" y="140" width="900" height="30"/></clipPath>
+  </defs>
+  <style>
+    text { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Courier New", monospace; }
+    .bg      { opacity: 0; animation: fade 1s ease-out .1s forwards; }
+    .draw    { fill: none; stroke: #58a6ff; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .frame   { animation: draw 2s cubic-bezier(.6,0,.2,1) .6s forwards; }
+    .dim     { stroke-width: 1; stroke-opacity: .7; animation: draw 1.2s ease-out 1.8s forwards; }
+    .note    { fill: #8b949e; font-size: 13px; opacity: 0; animation: fade .6s ease-out forwards; }
+    .name    { font-size: 58px; font-weight: 700; letter-spacing: 8px; text-anchor: middle; }
+    .main    { fill: #e6edf3; opacity: 0; animation: appear .01s linear 2.7s forwards; }
+    .sub     { fill: #8b949e; font-size: 16px; text-anchor: middle; opacity: 0; animation: fade .8s ease-out 3.1s forwards; }
+    .g1      { fill: #ff3b5c; opacity: 0; mix-blend-mode: screen; animation: glitch1 7s steps(1) 2.7s infinite; }
+    .g2      { fill: #22d3ee; opacity: 0; mix-blend-mode: screen; animation: glitch2 7s steps(1) 2.7s infinite; }
+    .cursor  { fill: #58a6ff; opacity: 0; animation: blink 1.1s steps(1) 3.4s infinite; }
+    .scan    { stroke: #58a6ff; stroke-opacity: .35; stroke-width: 1; animation: scan 7s linear 2.7s infinite; opacity: 0; }
+
+    @keyframes fade   { to { opacity: 1; } }
+    @keyframes appear { to { opacity: 1; } }
+    @keyframes draw   { to { stroke-dashoffset: 0; } }
+    @keyframes blink  { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes scan   { 0% { opacity: 0; transform: translateY(50px); } 2% { opacity: 1; } 12% { opacity: 1; transform: translateY(250px); } 13%,100% { opacity: 0; transform: translateY(250px); } }
+
+    /* glitch burst: only the first ~12% of each 7s cycle is active (the first burst is the intro reveal) */
+    @keyframes glitch1 {
+      0%   { opacity: 1; transform: translate(-6px, 0); }
+      3%   { opacity: 1; transform: translate(5px, 1px); }
+      6%   { opacity: 1; transform: translate(-3px, -1px); }
+      9%   { opacity: 1; transform: translate(2px, 0); }
+      12%,100% { opacity: 0; transform: translate(0,0); }
+    }
+    @keyframes glitch2 {
+      0%   { opacity: 1; transform: translate(6px, 0); }
+      3%   { opacity: 1; transform: translate(-5px, -1px); }
+      6%   { opacity: 1; transform: translate(4px, 1px); }
+      9%   { opacity: 1; transform: translate(-2px, 0); }
+      12%,100% { opacity: 0; transform: translate(0,0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .bg, .main, .sub, .note, .cursor { opacity: 1 !important; }
+      .draw { stroke-dashoffset: 0 !important; }
+      .g1, .g2, .scan { opacity: 0 !important; }
+    }
+  </style>
+
+  <rect width="900" height="300" rx="10" fill="#0d1117"/>
+  <g class="bg">
+    <rect width="900" height="300" rx="10" fill="url(#minor)"/>
+    <rect width="900" height="300" rx="10" fill="url(#major)"/>
+  </g>
+
+  <!-- frame + corner ticks -->
+  <rect class="draw frame" pathLength="1" x="60" y="60" width="780" height="180"/>
+  <path class="draw dim" pathLength="1" d="M60 40H840 M60 34V46 M840 34V46"/>
+  <path class="draw dim" pathLength="1" d="M40 60V240 M34 60H46 M34 240H46"/>
+
+  <!-- annotations -->
+  <text class="note" x="66" y="82" style="animation-delay:2.2s">// IT student</text>
+  <text class="note" x="834" y="82" text-anchor="end" style="animation-delay:2.4s">// web + mobile</text>
+  <text class="note" x="66" y="230" style="animation-delay:2.6s">// competition collaborator</text>
+  <text class="note" x="834" y="230" text-anchor="end" style="animation-delay:2.8s">fig. 01</text>
+
+  <!-- scanline sweeping the frame -->
+  <line class="scan" x1="60" x2="840" y1="0" y2="0"/>
+
+  <!-- name: glitch layers behind, main on top -->
+  <text class="name g1" x="450" y="158">FATIH ABRISAM</text>
+  <text class="name g2" x="450" y="158">FATIH ABRISAM</text>
+  <text class="name main" x="450" y="158">FATIH ABRISAM</text>
+
+  <text class="sub" x="450" y="196">web &amp; mobile developer</text>
+  <rect class="cursor" x="555" y="183" width="9" height="16"/>
+</svg>
