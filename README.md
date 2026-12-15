@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/volcano.svg" alt="Cartoon hiker falls into a volcano; the eruption spells hayican and his skull becomes the dot on the i" width="900" />
+<img src="assets/volcano.svg?v=fb950e5" alt="Cartoon hiker falls into a volcano; the eruption spells hayican and his skull becomes the dot on the i" width="900" />
 
 </div>
 
