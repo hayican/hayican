@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t">
   <title id="t">Cartoon: a hiker reaches a volcano peak, slips into the lava, and the eruption spells "hayican" with his skull landing as the dot on the i</title>
   <defs>
     <linearGradient id="magma" x1="0" y1="0" x2="0" y2="1">
@@ -110,6 +110,7 @@
       <circle cx="830" cy="80" r="31" fill="#000"/>
     </mask>
     <path id="star" d="M0 -7L1.8 -1.8L7 0L1.8 1.8L0 7L-1.8 1.8L-7 0L-1.8 -1.8Z" fill="#ffd23f" stroke="#111" stroke-width="1.2"/>
+    <clipPath id="frame"><rect width="960" height="360" rx="16"/></clipPath>
   </defs>
 
   <style>
@@ -145,7 +146,7 @@
     }
     .flash { opacity: 0; animation: show .25s ease-in 2.75s forwards; }
 
-    .h1 { transform-origin: 0 -29px; animation: climb 3s linear forwards; }
+    .h1 { transform-origin: 0 -12px; animation: climb 3s linear forwards; }
     @keyframes climb {
       0%   { transform: translate(250px,451px); }
       40%  { transform: translate(398px,262px); }
@@ -259,6 +260,7 @@
     }
   </style>
 
+  <g clip-path="url(#frame)">
   <!-- sky -->
   <rect width="960" height="540" fill="#0d1117"/>
   <g fill="#c9d1d9">
@@ -270,7 +272,7 @@
   <circle cx="830" cy="84" r="6" fill="#d8cca8"/>
 
   <!-- ============ SCENE 1 (0-3s) ============ -->
-  <g class="sc1">
+  <g class="sc1" transform="translate(0 -60)">
     <!-- sky layer: fixed -->
     <rect width="960" height="540" fill="url(#nightSky)"/>
     <use href="#star4" x="70"  y="50"  class="twinkle" style="--d:0s"/>
@@ -285,18 +287,20 @@
     <g transform="translate(250 150) scale(1.7)"><use href="#star4" class="twinkle" style="--d:1.2s"/></g>
     <g fill="#fff4cf"><circle cx="120" cy="90" r="1.5"/><circle cx="270" cy="70" r="1.2"/><circle cx="450" cy="40" r="1.5"/><circle cx="530" cy="120" r="1.2"/><circle cx="660" cy="30" r="1.4"/><circle cx="880" cy="170" r="1.2"/><circle cx="40" cy="160" r="1.2"/></g>
     <!-- crescent moon -->
+    <g transform="translate(-10 34)">
     <circle cx="812" cy="92" r="38" fill="#140c1c" mask="url(#crescent)"/>
     <g mask="url(#crescent)">
       <circle cx="812" cy="92" r="34.5" fill="#f6e7b0"/>
       <path d="M786 108A34.5 34.5 0 0 0 830 122A40 40 0 0 1 786 108Z" fill="#d9c47e"/>
       <circle cx="790" cy="86" r="4" fill="#ddc985"/><circle cx="798" cy="108" r="2.6" fill="#ddc985"/><circle cx="784" cy="100" r="2" fill="#ddc985"/>
     </g>
+    </g>
 
     <!-- far layers: slow parallax -->
     <g class="camFar">
       <g class="drift"><use href="#cloud" transform="translate(110 150) scale(.9)"/></g>
       <g class="drift" style="animation-delay:-2s"><use href="#cloud" transform="translate(640 175) scale(1.05)"/></g>
-      <use href="#cloud" transform="translate(300 90) scale(.6)"/>
+      <use href="#cloud" transform="translate(300 118) scale(.6)"/>
       <path d="M-20 400Q10 352 40 336L52 344Q66 330 84 338Q104 300 128 292Q138 296 146 312L160 306Q176 316 184 300Q200 272 218 270Q232 276 238 298L256 304Q270 318 262 330Q286 300 304 302Q320 316 336 350Q352 336 372 334Q392 350 404 378H548Q562 344 584 334Q600 338 612 350Q630 300 656 290Q668 296 676 312L692 308Q706 318 712 300Q728 264 744 262Q758 268 764 292L784 300Q796 312 790 320Q812 288 832 286Q846 294 852 318Q872 304 894 300Q914 312 922 304Q950 320 980 342V540H-20Z" fill="#171b2e" stroke="#0b0d18" stroke-width="3" stroke-linejoin="round"/>
       <path d="M146 312L166 340L190 344 M238 298L232 322 M676 312L692 342 M764 292L780 326L806 332" fill="none" stroke="#0e1122" stroke-width="3" stroke-linecap="round"/>
       <path d="M-20 450Q8 410 32 402L44 410Q60 398 74 412Q96 378 120 372Q134 378 140 394L158 398Q172 386 196 382Q214 390 222 410Q236 404 248 418Q274 432 300 440H660Q676 414 698 402Q712 404 722 420Q740 406 752 412Q770 378 792 372Q806 378 812 394L832 392Q850 366 870 362Q888 370 892 386Q910 392 920 402Q950 384 980 382V540H-20Z" fill="#22253d" stroke="#0b0d18" stroke-width="3" stroke-linejoin="round"/>
@@ -370,7 +374,7 @@
 
       <!-- hiker: bean body, noodle limbs, beanie, huge backpack; feet at origin -->
       <g class="h1">
-        <g transform="scale(.81)" stroke="#140c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="scale(.405)" stroke="#140c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <g class="legB"><path d="M-3 -12Q-6 -6 -3 0" fill="none" stroke-width="6"/><path d="M-3 -12Q-6 -6 -3 0" fill="none" stroke="#2f5bd3" stroke-width="3.4"/><ellipse cx="-1" cy="0.5" rx="4.5" ry="2.6" fill="#6b3416"/></g>
           <g class="armB"><path d="M-9 -27Q-16 -22 -15 -14" fill="none" stroke-width="5.6"/><path d="M-9 -27Q-16 -22 -15 -14" fill="none" stroke="#ffd2a1" stroke-width="3"/><circle cx="-15" cy="-13" r="2.6" fill="#ffd2a1"/></g>
           <!-- backpack + bedroll -->
@@ -415,20 +419,20 @@
       <g transform="translate(452 176)"><use href="#star" class="spark" style="--d:1.64s"/></g>
 
       <!-- slip: sweat drops, curved motion arcs, "!" -->
-      <g class="sweat" transform="translate(466 232) scale(.6) translate(-466 -232)" fill="#9be7ff" stroke="#140c1c" stroke-width="1.5">
+      <g class="sweat" transform="translate(466 232) scale(.4) translate(-466 -232)" fill="#9be7ff" stroke="#140c1c" stroke-width="1.5">
         <path d="M440 176Q436 182 440 185Q444 182 440 176Z"/>
         <path d="M432 190Q428 196 432 199Q436 196 432 190Z"/>
         <path d="M486 172Q482 178 486 181Q490 178 486 172Z"/>
       </g>
-      <g class="arcs" transform="translate(462 232) scale(.6) translate(-462 -232)" fill="none" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round">
+      <g class="arcs" transform="translate(462 232) scale(.4) translate(-462 -232)" fill="none" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round">
         <path d="M430 236Q420 214 436 196 M424 246Q408 218 424 190 M492 196Q508 210 500 232"/>
       </g>
-      <g class="shock"><g transform="translate(494 176) scale(.6) translate(-494 -176)">
+      <g class="shock"><g transform="translate(494 176) scale(.4) translate(-494 -176)">
         <path d="M478 140Q478 130 488 130H500Q510 130 510 140V158Q510 168 500 168H496L488 176V168Q478 168 478 158Z" fill="#fff" stroke="#140c1c" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M494 138V152" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
         <circle cx="494" cy="160" r="2.2" fill="#e5484d"/></g>
       </g>
-      <g class="whoosh" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round">
+      <g class="whoosh" transform="translate(476 212) scale(.5) translate(-476 -176)" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round">
         <path d="M462 170V190 M476 160V184 M490 172V192"/>
       </g>
       <g fill="#ffb020" stroke="#5a1a05" stroke-width="2">
@@ -447,7 +451,7 @@
   </g>
 
   <!-- ============ SCENE 2 (3-5s) ============ -->
-  <g class="sc2">
+  <g class="sc2" transform="translate(0 -90)">
     <rect width="960" height="540" fill="url(#inside)"/>
     <g class="speed" stroke="#ffd9a0" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
       <path d="M260 40V140 M700 120V260 M330 300V420 M640 380V500 M420 560V660 M560 620V760 M260 580V680 M700 660V800"/>
@@ -481,7 +485,7 @@
   </g>
 
   <!-- ============ SCENE 3 (5s-) ============ -->
-  <g class="sc3">
+  <g class="sc3" transform="translate(96 -40) scale(.8)">
     <g class="quake">
       <ellipse class="blast" cx="480" cy="372" rx="120" ry="70" fill="url(#craterGlow)"/>
       <g transform="translate(0 130)"><use href="#volcano"/></g>
@@ -534,5 +538,6 @@
       <circle class="ember" r="2"   style="--d:9.4s;--x:680px;--y:210px"/>
       <circle class="ember" r="2.5" style="--d:7.8s;--x:470px;--y:360px;--t:3.2s"/>
     </g>
+  </g>
   </g>
 </svg>
