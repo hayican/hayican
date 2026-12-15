@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=22&duration=3000&pause=1200&color=8B949E&center=true&vCenter=true&width=520&lines=Fatih+Abrisam;IT+student;Web+%26+mobile+developer;Competition+team+collaborator" alt="Fatih Abrisam - IT student, web and mobile developer" />
+<img src="assets/intro.svg" alt="Fatih Abrisam - IT student, web and mobile developer" width="900" />
 
 </div>
 
