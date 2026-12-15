@@ -35,25 +35,35 @@
       </g>
     </g>
 
-    <!-- hiker for scene 2 (tumbling), feet at (0,0) -->
-    <g id="hiker" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="-13" y="-30" width="10" height="16" rx="3" fill="#e85d3a"/>
-      <path d="M-2 -12L-5 0 M3 -12L6 0" fill="none"/>
-      <rect x="-6" y="-28" width="12" height="17" rx="4" fill="#3fb950"/>
-      <path d="M5 -24L13 -32 M-5 -24L-12 -18" fill="none"/>
-      <circle cx="0" cy="-36" r="8" fill="#ffd7a8"/>
-      <path d="M-8 -39Q0 -50 8 -39Z" fill="#f2cc60"/>
-      <circle cx="4" cy="-37" r="2" fill="#fff" stroke-width="1"/>
+    <!-- hero skull, Adventure Time style, centered on (0,0) -->
+    <g id="skull" stroke="#140c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-16 -2C-16 -14 -8 -20 0 -20C8 -20 16 -14 16 -2C16 4 13 7 10 8V13C10 15 8 16 6 16H-6C-8 16 -10 15 -10 13V8C-13 7 -16 4 -16 -2Z" fill="#fff"/>
+      <path d="M8 -17C15 -12 17 -3 14 4L10 8V1C12 -5 11 -12 8 -17Z" fill="#d9d2e6" stroke="none"/>
+      <ellipse cx="-6" cy="-3" rx="4.6" ry="5.2" fill="#140c1c" stroke="none"/>
+      <ellipse cx="6" cy="-3" rx="4.6" ry="5.2" fill="#140c1c" stroke="none"/>
+      <circle cx="-7.5" cy="-5" r="1.4" fill="#fff" stroke="none"/>
+      <circle cx="4.5" cy="-5" r="1.4" fill="#fff" stroke="none"/>
+      <path d="M0 3L-2 6.5H2Z" fill="#140c1c" stroke="none"/>
+      <path d="M-3 10.5V15 M3 10.5V15" stroke-width="2"/>
+      <ellipse cx="-11.5" cy="4" rx="2.6" ry="1.5" fill="#ffb3c1" stroke="none"/>
+      <ellipse cx="11.5" cy="4" rx="2.6" ry="1.5" fill="#ffb3c1" stroke="none"/>
     </g>
 
-    <!-- skull, centered on (0,0) -->
-    <g id="skull" stroke="#0d1117" stroke-width="3" stroke-linejoin="round">
-      <path d="M-15 0A15 15 0 1 1 15 0V5H9V12H-9V5H-15Z" fill="#fff"/>
-      <ellipse cx="-6" cy="-1" rx="4.5" ry="5" fill="#0d1117" stroke="none"/>
-      <ellipse cx="6" cy="-1" rx="4.5" ry="5" fill="#0d1117" stroke="none"/>
-      <path d="M0 4L-2 8H2Z" fill="#0d1117" stroke="none"/>
-      <path d="M-4 9V12 M0 9V12 M4 9V12" stroke-width="2"/>
+    <!-- scene 2: one 360-tall tile of craggy shaft wall (left side; mirrored for the right) -->
+    <g id="s2wall" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-10 0H120C140 30 96 50 104 80C112 110 160 116 150 150C142 178 100 180 110 214C118 244 168 250 156 286C148 312 108 320 116 360H-10Z" fill="#4a1f2a"/>
+      <path d="M-10 0H66C76 60 48 120 62 180C74 240 48 300 64 360H-10Z" fill="#33141e" stroke="none"/>
+      <path d="M150 150L141 176L132 158Z M156 286L147 312L138 293Z M104 82L98 100L92 86Z" fill="#4a1f2a"/>
+      <path d="M150 152C144 172 122 180 112 198 M156 288C150 308 128 318 118 336 M104 84C98 64 112 52 120 40" fill="none" stroke="#ff9a1f" stroke-width="3"/>
+      <path d="M148 158C142 172 126 178 118 190 M154 294C148 306 132 314 124 326" fill="none" stroke="#ffe15a" stroke-width="1.3"/>
+      <path d="M30 40Q46 60 34 90 M24 230Q44 250 30 280" fill="none" stroke="#24101a" stroke-width="3"/>
     </g>
+    <path id="s2needle" d="M0 0C2.4 18 2.4 44 0 74C-2.4 44 -2.4 18 0 0Z"/>
+    <linearGradient id="s2glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a0a12"/>
+      <stop offset=".55" stop-color="#8f2410"/>
+      <stop offset="1" stop-color="#ff7a1a"/>
+    </linearGradient>
 
     <!-- graffiti letter centerlines: baseline y=0, x-height -62; drips are short sub-paths under the baseline -->
     <linearGradient id="magmaL" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="40">
@@ -200,24 +210,41 @@
     .spurt { opacity: 0; animation: spurt .5s ease-out 2.55s forwards; }
     @keyframes spurt { 0% { opacity: 1; transform: translate(480px,244px); } 100% { opacity: 0; transform: translate(var(--x),var(--y)); } }
 
-    /* ---------- scene 2 (3-5s): dive into the crater ---------- */
-    .walls { animation: dive .5s linear infinite; }
-    @keyframes dive { from { transform: translateY(0); } to { transform: translateY(-540px); } }
-    .speed { animation: dive .35s linear infinite; }
-    .lava { transform: translateY(170px); animation: rise .9s cubic-bezier(.2,.8,.3,1) 3s forwards; }
-    @keyframes rise { to { transform: translateY(0); } }
-    .wave { animation: wave 1s ease-in-out infinite alternate; }
-    @keyframes wave { to { transform: translateX(-40px); } }
-    .h2 { opacity: 0; animation: plunge .9s cubic-bezier(.5,0,.9,.6) 3s forwards; transform-origin: 0 -18px; }
-    @keyframes plunge { 0% { opacity: 1; transform: translate(480px,-60px) rotate(0) scale(1.6); } 94% { opacity: 1; transform: translate(480px,402px) rotate(600deg) scale(1.6); } 100% { opacity: 0; transform: translate(480px,420px) rotate(620deg) scale(1,.3); } }
-    .drop { opacity: 0; animation: drop .55s ease-out 3.88s forwards; }
-    @keyframes drop { 0% { opacity: 1; transform: translate(480px,400px); } 100% { opacity: 0; transform: translate(var(--x),var(--y)); } }
-    .bubble { transform: translate(480px,410px) scale(0); transform-origin: 0 0; animation: swell .55s ease-in 4.1s forwards, burst .15s ease-out 4.65s forwards; }
-    @keyframes swell { to { transform: translate(480px,410px) scale(1); } }
-    @keyframes burst { to { transform: translate(480px,410px) scale(1.5); opacity: 0; } }
-    .pop { opacity: 0; animation: blip .3s 4.65s steps(1) forwards; }
-    .k2 { opacity: 0; animation: launch .4s cubic-bezier(.2,.6,.4,1) 4.65s forwards; }
-    @keyframes launch { 0% { opacity: 1; transform: translate(480px,400px) rotate(0) scale(1.6); } 100% { opacity: 1; transform: translate(480px,-80px) rotate(-240deg) scale(1.6); } }
+    /* ---------- scene 2 (3-5s): fall down the shaft, splash, bubble, skull launch ---------- */
+    .s2em { opacity: 0; animation: s2up 1.5s linear var(--d) infinite; }
+    @keyframes s2up { 0% { opacity: 0; transform: translate(var(--x),330px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) + 22px),-20px); } }
+    .s2walls { animation: s2scroll .45s linear 3s 2; }
+    .s2speed { animation: s2scroll .3s linear 3s 3, hide .01s 3.9s forwards; }
+    @keyframes s2scroll { from { transform: translateY(0); } to { transform: translateY(-360px); } }
+    .s2lava { transform: translateY(110px); animation: s2rise .9s cubic-bezier(.2,.8,.3,1) 3s forwards; }
+    @keyframes s2rise { to { transform: translateY(0); } }
+    .s2w1 { animation: s2wave 1.2s ease-in-out infinite alternate; }
+    .s2w2 { animation: s2wave .9s ease-in-out infinite alternate-reverse; }
+    @keyframes s2wave { to { transform: translateX(-36px); } }
+    .s2dome { transform-box: fill-box; transform-origin: 50% 100%; animation: s2dome 1.1s ease-in-out var(--d) infinite; }
+    @keyframes s2dome { 0% { transform: scale(.2,.1); } 60% { transform: scale(1,1.2); } 85% { transform: scale(1.12,.9); } 100% { transform: scale(.2,.05); } }
+
+    .s2h { opacity: 0; transform-origin: 0 -20px; animation: s2plunge .9s cubic-bezier(.5,0,.9,.6) 3s forwards; }
+    @keyframes s2plunge { 0% { opacity: 1; transform: translate(468px,-50px) rotate(0); } 94% { opacity: 1; transform: translate(480px,286px) rotate(720deg); } 100% { opacity: 0; transform: translate(480px,298px) rotate(740deg) scale(1,.3); } }
+    .s2legF, .s2legB { transform-origin: 0 -12px; }
+    .s2legF { animation: kick .1s 3s infinite alternate; }
+    .s2legB { animation: kick .1s 3s infinite alternate-reverse; }
+    .s2armF { transform-origin: 10px -27px; animation: flailF .09s 3s infinite alternate; }
+    .s2armB { transform-origin: -9px -27px; animation: flailB .09s 3s infinite alternate; }
+    .s2hat { animation: s2hat .18s 3s infinite alternate; }
+    @keyframes s2hat { from { transform: translate(0,-4px) rotate(-6deg); } to { transform: translate(1px,-8px) rotate(8deg); } }
+
+    .s2crown { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: s2crown .5s ease-out 3.88s forwards; }
+    @keyframes s2crown { 0% { opacity: 1; transform: scale(.2,0); } 40% { opacity: 1; transform: scale(1,1.1); } 100% { opacity: 0; transform: scale(1.2,.5); } }
+    .s2drop { opacity: 0; animation: s2drop .6s ease-out 3.88s forwards; }
+    @keyframes s2drop { 0% { opacity: 1; transform: translate(480px,286px) rotate(var(--r)) scale(1.2); } 100% { opacity: 0; transform: translate(var(--x),var(--y)) rotate(var(--r)) scale(2); } }
+
+    .s2bub { transform: translate(480px,292px) scale(0); animation: s2swell .5s ease-in 4.15s forwards, s2pop .12s ease-out 4.65s forwards; }
+    @keyframes s2swell { 0% { transform: translate(480px,292px) scale(0); } 70% { transform: translate(480px,292px) scale(1.06,.94); } 85% { transform: translate(480px,292px) scale(.97,1.04); } 100% { transform: translate(480px,292px) scale(1); } }
+    @keyframes s2pop { to { transform: translate(480px,292px) scale(1.4); opacity: 0; } }
+    .s2burst { opacity: 0; animation: blip .3s 4.65s steps(1) forwards; }
+    .s2k { opacity: 0; animation: s2launch .35s cubic-bezier(.2,.6,.4,1) 4.65s forwards; }
+    @keyframes s2launch { 0% { opacity: 1; transform: translate(480px,262px) rotate(0) scale(1.8); } 100% { opacity: 1; transform: translate(480px,-80px) rotate(-260deg) scale(1.8); } }
 
     /* ---------- scene 3 (5s-): eruption to logo ---------- */
     .quake { animation: quake .1s linear 5s 14; }
@@ -242,11 +269,11 @@
     @keyframes arc {
       0%   { opacity: 1; transform: translate(860px,-40px) rotate(0); animation-timing-function: ease-out; }
       40%  { transform: translate(640px,20px) rotate(-200deg); animation-timing-function: ease-in; }
-      70%  { transform: translate(460px,153px) rotate(-360deg) scale(1,1); animation-timing-function: ease-out; }
-      76%  { transform: translate(460px,159px) rotate(-360deg) scale(1.3,.7); animation-timing-function: ease-out; }
-      86%  { transform: translate(460px,128px) rotate(-360deg) scale(.9,1.1); animation-timing-function: ease-in; }
-      94%  { transform: translate(460px,153px) rotate(-360deg) scale(1.1,.9); }
-      100% { opacity: 1; transform: translate(460px,153px) rotate(-360deg) scale(1,1); }
+      70%  { transform: translate(460px,147px) rotate(-360deg) scale(1,1); animation-timing-function: ease-out; }
+      76%  { transform: translate(460px,153px) rotate(-360deg) scale(1.3,.7); animation-timing-function: ease-out; }
+      86%  { transform: translate(460px,122px) rotate(-360deg) scale(.9,1.1); animation-timing-function: ease-in; }
+      94%  { transform: translate(460px,147px) rotate(-360deg) scale(1.1,.9); }
+      100% { opacity: 1; transform: translate(460px,147px) rotate(-360deg) scale(1,1); }
     }
     .impact { opacity: 0; animation: blip .25s 8.2s steps(1) forwards; }
     .ember { opacity: 0; animation: ember var(--t, 3s) ease-out var(--d) infinite; }
@@ -256,7 +283,7 @@
       * { animation: none !important; }
       .sc1, .sc2, .blob, .stream, .blast, .impact { display: none; }
       .sc3, .L, .k3 { opacity: 1 !important; }
-      .k3 { transform: translate(460px,153px); }
+      .k3 { transform: translate(460px,147px); }
     }
   </style>
 
@@ -451,37 +478,121 @@
   </g>
 
   <!-- ============ SCENE 2 (3-5s) ============ -->
-  <g class="sc2" transform="translate(0 -90)">
-    <rect width="960" height="540" fill="url(#inside)"/>
-    <g class="speed" stroke="#ffd9a0" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
-      <path d="M260 40V140 M700 120V260 M330 300V420 M640 380V500 M420 560V660 M560 620V760 M260 580V680 M700 660V800"/>
+  <g class="sc2">
+    <!-- deep background: volcanic glow, distant arches, embers -->
+    <rect width="960" height="360" fill="url(#s2glow)"/>
+    <path d="M360 360C356 250 410 176 500 172C590 170 652 236 650 360H606C608 282 572 228 506 226C444 226 404 276 404 360Z" fill="#6a1e12"/>
+    <path d="M430 180L440 204L452 186L462 210L474 178Z M540 178L548 200L560 182Z" fill="#6a1e12"/>
+    <path d="M170 360L200 262L222 286L246 214L270 296L284 360Z M690 360L712 236L734 280L752 224L776 300L796 360Z" fill="#561810"/>
+    <g fill="#ffd23f">
+      <path class="s2em" d="M0 -3L2 0L0 3L-2 0Z" style="--x:300px;--d:0s"/>
+      <path class="s2em" d="M0 -3L2 0L0 3L-2 0Z" style="--x:420px;--d:.4s"/>
+      <path class="s2em" d="M0 -4L2.5 0L0 4L-2.5 0Z" style="--x:540px;--d:.8s"/>
+      <path class="s2em" d="M0 -3L2 0L0 3L-2 0Z" style="--x:640px;--d:.2s"/>
+      <path class="s2em" d="M0 -4L2.5 0L0 4L-2.5 0Z" style="--x:360px;--d:1.1s"/>
+      <path class="s2em" d="M0 -3L2 0L0 3L-2 0Z" style="--x:600px;--d:1.3s"/>
     </g>
-    <g class="walls" fill="#2b1714" stroke="#0a0403" stroke-width="5" stroke-linejoin="round">
-      <path d="M0 0H190L150 90L210 180L140 270L200 360L150 450L190 540L150 630L210 720L140 810L200 900L150 990L190 1080H0Z"/>
-      <path d="M960 0H770L810 90L750 180L820 270L760 360L810 450L770 540L810 630L750 720L820 810L760 900L810 990L770 1080H960Z"/>
+
+    <!-- tapered speed lines -->
+    <g class="s2speed" fill="#ffe6b0" fill-opacity=".55">
+      <use href="#s2needle" x="300" y="20"/><use href="#s2needle" x="380" y="190"/><use href="#s2needle" x="560" y="80"/><use href="#s2needle" x="650" y="240"/><use href="#s2needle" x="470" y="300"/>
+      <use href="#s2needle" x="300" y="380"/><use href="#s2needle" x="380" y="550"/><use href="#s2needle" x="560" y="440"/><use href="#s2needle" x="650" y="600"/><use href="#s2needle" x="470" y="660"/>
     </g>
-    <g class="lava">
-      <g class="wave"><path d="M-40 400Q0 385 40 400T120 400T200 400T280 400T360 400T440 400T520 400T600 400T680 400T760 400T840 400T920 400T1000 400T1080 400V560H-40Z" fill="url(#magma)" stroke="#5a1a05" stroke-width="5"/></g>
-      <circle cx="300" cy="450" r="10" fill="#ffe15a" stroke="#5a1a05" stroke-width="3"/>
-      <circle cx="660" cy="470" r="14" fill="#ffe15a" stroke="#5a1a05" stroke-width="3"/>
-      <circle cx="380" cy="500" r="7" fill="#ffe15a" stroke="#5a1a05" stroke-width="3"/>
+
+    <!-- midground walls, two stacked tiles so the scroll loops -->
+    <g class="s2walls">
+      <use href="#s2wall"/><use href="#s2wall" y="360"/>
+      <g transform="translate(960 0) scale(-1 1)"><use href="#s2wall" y="-120"/><use href="#s2wall" y="240"/><use href="#s2wall" y="600"/></g>
     </g>
-    <g class="h2"><use href="#hiker"/></g>
-    <g fill="#ffb020" stroke="#5a1a05" stroke-width="2.5">
-      <circle class="drop" r="7" style="--x:420px;--y:330px"/>
-      <circle class="drop" r="6" style="--x:540px;--y:320px"/>
-      <circle class="drop" r="5" style="--x:380px;--y:370px"/>
-      <circle class="drop" r="8" style="--x:585px;--y:360px"/>
-      <circle class="drop" r="4" style="--x:480px;--y:300px"/>
+
+    <!-- boiling lava pool: base, middle wave, foam crest, domed bubbles -->
+    <g class="s2lava" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-40 294Q0 278 40 294T120 294T200 294T280 294T360 294T440 294T520 294T600 294T680 294T760 294T840 294T920 294T1000 294V380H-40Z" fill="#e2421a"/>
+      <g class="s2w2" fill="none">
+        <path d="M-10 290Q10 282 30 287 M150 290Q170 282 190 287 M310 290Q330 282 350 287 M470 290Q490 282 510 287 M630 290Q650 282 670 287 M790 290Q810 282 830 287" stroke-width="8"/>
+        <path d="M-10 290Q10 282 30 287 M150 290Q170 282 190 287 M310 290Q330 282 350 287 M470 290Q490 282 510 287 M630 290Q650 282 670 287 M790 290Q810 282 830 287" stroke="#fff1a8" stroke-width="4"/>
+      </g>
+      <path class="s2w1" d="M-40 318Q10 302 60 318T160 318T260 318T360 318T460 318T560 318T660 318T760 318T860 318T960 318T1060 318V380H-40Z" fill="#ff8a1f"/>
+      <path class="s2w1" d="M40 316Q60 310 80 313 M240 316Q260 310 280 313 M440 316Q460 310 480 313 M640 316Q660 310 680 313 M840 316Q860 310 880 313" fill="none" stroke="#ffe15a" stroke-width="3"/>
+      <g transform="translate(250 322)"><g class="s2dome" style="--d:0s"><path d="M-14 0C-14 -12 -8 -18 0 -18C8 -18 14 -12 14 0Z" fill="#ffc83d"/><path d="M-8 -8Q-6 -13 -1 -14" fill="none" stroke="#fff6c4" stroke-width="2.5"/></g></g>
+      <g transform="translate(690 330)"><g class="s2dome" style="--d:.45s"><path d="M-18 0C-18 -15 -10 -22 0 -22C10 -22 18 -15 18 0Z" fill="#ffc83d"/><path d="M-10 -10Q-8 -16 -2 -18" fill="none" stroke="#fff6c4" stroke-width="2.5"/></g></g>
+      <g transform="translate(380 344)"><g class="s2dome" style="--d:.8s"><path d="M-10 0C-10 -9 -6 -13 0 -13C6 -13 10 -9 10 0Z" fill="#ffc83d"/><path d="M-5 -6Q-4 -9 0 -10" fill="none" stroke="#fff6c4" stroke-width="2"/></g></g>
     </g>
-    <g class="bubble">
-      <circle r="70" fill="#ffc83d" stroke="#5a1a05" stroke-width="6"/>
-      <ellipse cx="-24" cy="-26" rx="16" ry="9" fill="#fff6c4" transform="rotate(-30 -24 -26)"/>
+
+    <!-- beat 1: the fall -->
+    <g id="s2-fall">
+      <g class="s2h">
+        <g transform="scale(.73)" stroke="#140c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <g class="s2legB"><path d="M-3 -12Q-6 -6 -3 0" fill="none" stroke-width="6"/><path d="M-3 -12Q-6 -6 -3 0" fill="none" stroke="#2f5bd3" stroke-width="3.4"/><ellipse cx="-1" cy="0.5" rx="4.5" ry="2.6" fill="#6b3416"/></g>
+          <g class="s2armB"><path d="M-9 -27Q-16 -22 -15 -14" fill="none" stroke-width="5.6"/><path d="M-9 -27Q-16 -22 -15 -14" fill="none" stroke="#ffd2a1" stroke-width="3"/><circle cx="-15" cy="-13" r="2.6" fill="#ffd2a1"/></g>
+          <rect x="-30" y="-52" width="20" height="38" rx="7" fill="#e0613a"/>
+          <path d="M-30 -40H-10" fill="none"/>
+          <rect x="-27" y="-34" width="12" height="11" rx="3" fill="#c24a27"/>
+          <rect x="-34" y="-62" width="27" height="11" rx="5.5" fill="#a78bfa"/>
+          <path d="M-27 -62V-51 M-15 -62V-51" fill="none" stroke-width="1.8"/>
+          <path d="M2 -56C15 -56 16 -40 15 -26C14 -13 9 -10 1 -10C-9 -10 -13 -15 -13 -28C-13 -43 -11 -56 2 -56Z" fill="#3fbf7f"/>
+          <path d="M9 -20C12 -18 13 -14 11 -12" fill="none" stroke="#2a8f5c" stroke-width="2"/>
+          <path d="M14.5 -40C15.5 -28 14 -16 8 -12" fill="none" stroke="#ff9a4a" stroke-width="1.8"/>
+          <path d="M-8 -48Q-2 -40 -6 -26" fill="none" stroke="#7c2d12" stroke-width="3.2"/>
+          <path d="M-2 -46C4 -49 15 -48 15 -38C15 -30 9 -28 4 -28C-2 -28 -4 -32 -4 -38Z" fill="#ffd2a1" stroke="none"/>
+          <g class="s2hat">
+            <path d="M-12 -44C-12 -62 15 -64 16 -44Z" fill="#e5484d"/>
+            <path d="M-13 -45Q2 -49 17 -44" fill="none" stroke-width="5.4"/>
+            <path d="M-13 -45Q2 -49 17 -44" fill="none" stroke="#b3262b" stroke-width="2.8"/>
+            <circle cx="2" cy="-61" r="4.2" fill="#fde68a"/>
+          </g>
+          <path d="M4 -44L8 -45.5 M11 -45.5L14 -44" fill="none" stroke-width="1.6"/>
+          <circle cx="6" cy="-40.5" r="1.5" fill="#140c1c" stroke="none"/><circle cx="12" cy="-40.5" r="1.5" fill="#140c1c" stroke="none"/>
+          <ellipse cx="9.5" cy="-33" rx="4.2" ry="5" fill="#3b0d14" stroke-width="1.6"/>
+          <ellipse cx="9.5" cy="-30.5" rx="2.6" ry="1.6" fill="#f25f7a" stroke="none"/>
+          <path d="M-18 -52Q-21 -47 -18 -45Q-15 -47 -18 -52Z M22 -50Q19 -45 22 -43Q25 -45 22 -50Z" fill="#9be7ff" stroke-width="1.5"/>
+          <g class="s2legF"><path d="M4 -12Q7 -6 4 0" fill="none" stroke-width="6"/><path d="M4 -12Q7 -6 4 0" fill="none" stroke="#3b6ff0" stroke-width="3.4"/><ellipse cx="6" cy="0.5" rx="4.5" ry="2.6" fill="#7c3d1a"/></g>
+          <g class="s2armF"><path d="M10 -27Q17 -22 16 -14" fill="none" stroke-width="5.6"/><path d="M10 -27Q17 -22 16 -14" fill="none" stroke="#ffd2a1" stroke-width="3"/><circle cx="16" cy="-13" r="2.6" fill="#ffd2a1"/></g>
+        </g>
+      </g>
     </g>
-    <g class="pop" stroke="#ffe15a" stroke-width="6" stroke-linecap="round">
-      <path d="M480 300V250 M400 330L365 295 M560 330L595 295 M370 400H320 M590 400H640"/>
+
+    <!-- beat 2: splash crown and teardrop droplets -->
+    <g id="s2-splash" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round">
+      <g transform="translate(480 294) scale(1.7)">
+        <path class="s2crown" d="M-52 0Q-48 -30 -38 -40Q-34 -18 -24 -12Q-20 -48 -6 -58Q0 -28 8 -14Q16 -46 30 -52Q32 -22 40 -12Q46 -30 54 -38Q54 -10 52 0Z" fill="#ffb020"/>
+      </g>
+      <g fill="#ffc83d">
+        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:404px;--y:200px;--r:-35deg"/>
+        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:446px;--y:176px;--r:-12deg"/>
+        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:520px;--y:180px;--r:14deg"/>
+        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:560px;--y:212px;--r:38deg"/>
+        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:380px;--y:250px;--r:-60deg"/>
+        <path class="s2drop" d="M0 -9C4 -3 4 3 0 5C-4 3 -4 -3 0 -9Z" style="--x:586px;--y:254px;--r:60deg"/>
+      </g>
     </g>
-    <g class="k2"><use href="#skull"/></g>
+
+    <!-- beat 3: giant bubble swells and pops -->
+    <g id="s2-bubble" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+      <g class="s2bub">
+        <path d="M-72 0C-72 -52 -40 -82 0 -82C40 -82 72 -52 72 0Z" fill="#ffc83d"/>
+        <path d="M30 -72C58 -56 66 -30 64 -4H44C48 -30 44 -54 30 -72Z" fill="#ff9a1f" stroke="none"/>
+        <path d="M-44 -44Q-38 -62 -18 -68" fill="none" stroke="#fff6c4" stroke-width="6"/>
+        <path d="M-50 -24Q-50 -30 -48 -34" fill="none" stroke="#fff6c4" stroke-width="4"/>
+      </g>
+      <g class="s2burst" fill="#ffe15a" stroke-width="2.5">
+        <use href="#s2needle" transform="translate(480 214) rotate(180) scale(.6)"/>
+        <use href="#s2needle" transform="translate(420 232) rotate(135) scale(.55)"/>
+        <use href="#s2needle" transform="translate(540 232) rotate(225) scale(.55)"/>
+        <use href="#s2needle" transform="translate(400 280) rotate(100) scale(.5)"/>
+        <use href="#s2needle" transform="translate(560 280) rotate(260) scale(.5)"/>
+      </g>
+    </g>
+
+    <!-- beat 4: skull launches upward -->
+    <g id="s2-skull"><g class="s2k"><use href="#skull"/></g></g>
+
+    <!-- foreground overhangs framing the edges -->
+    <g fill="#1f0d16" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M-10 -10H96C76 34 46 54 54 100C60 140 24 164 34 214C42 262 14 296 24 370H-10Z"/>
+      <path d="M970 -10H866C890 30 918 52 908 96C900 140 938 166 926 216C916 262 946 300 934 370H970Z"/>
+      <path d="M60 -10Q70 20 56 34Q50 20 40 -10Z M900 -10Q896 26 912 40Q918 22 926 -10Z" />
+    </g>
   </g>
 
   <!-- ============ SCENE 3 (5s-) ============ -->
