@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-labelledby="t">
-  <title id="t">Blueprint drawing of a laptop and a phone with a parts list of web and mobile tools. Title block: Fatih Abrisam, IT student, web and mobile developer.</title>
+  <title id="t">Blueprint of a rocket whose seven parts detach, fly to the center and merge into the word HAYICAN</title>
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0d4192"/>
@@ -11,25 +11,49 @@
     <pattern id="major" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M50 0H0V50" fill="none" stroke="#fff" stroke-opacity=".11"/>
     </pattern>
+    <!-- the final word: one <text> per letter so each piece lands exactly on its letter -->
+    <g id="word" font-size="84" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Courier New',monospace">
+      <text x="210" y="220">H</text>
+      <text x="290" y="220">A</text>
+      <text x="370" y="220">Y</text>
+      <text x="450" y="220">I</text>
+      <text x="530" y="220">C</text>
+      <text x="610" y="220">A</text>
+      <text x="690" y="220">N</text>
+    </g>
   </defs>
   <style>
-    text { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Courier New", monospace; fill: #dbeafe; }
-    .d  { fill: none; stroke: #dbeafe; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+    .tx { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Courier New", monospace; fill: #dbeafe; }
+    .d  { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
           stroke-dasharray: 1; stroke-dashoffset: 1;
           animation: draw var(--l, 1.2s) ease-out var(--t, 0s) forwards; }
-    .t  { stroke: #93c5fd; stroke-width: 1; }
+    .th { stroke: #93c5fd; stroke-width: 1; }
     .f  { opacity: 0; animation: fade .7s ease-out var(--t, 0s) forwards; }
-    .cl { fill: none; stroke: #93c5fd; stroke-width: 1; stroke-dasharray: 14 3 2 3; opacity: 0; animation: fade 1s ease-out var(--t, 3s) forwards; }
+    .cl { fill: none; stroke: #93c5fd; stroke-width: 1; stroke-dasharray: 14 3 2 3; opacity: 0; animation: fade 1s ease-out var(--t, 2.6s) forwards; }
     .s  { font-size: 11px; fill: #93c5fd; }
-    .lbl{ font-size: 9px; fill: #93c5fd; letter-spacing: 1px; }
-    .val{ font-size: 13px; }
-    .name { font-size: 32px; font-weight: 700; letter-spacing: 3px; }
-    .main { opacity: 0; animation: fade .01s linear 5.4s forwards; }
-    .g1 { fill: #ff4d6d; opacity: 0; mix-blend-mode: screen; animation: glitch1 8s steps(1) 5.4s infinite; }
-    .g2 { fill: #22d3ee; opacity: 0; mix-blend-mode: screen; animation: glitch2 8s steps(1) 5.4s infinite; }
+    .ann { animation: out .6s ease-in 4s forwards; }
+
+    /* the seven parts */
+    .p  { fill: #fff; fill-opacity: 0; transform-box: fill-box; transform-origin: center;
+          animation: fly 2.6s linear var(--s) forwards; }
+    .p .d { fill: #fff; }
+
+    /* final word */
+    .w  { fill: #fff; opacity: 0; animation: fade .4s ease-out calc(var(--s) + 2.2s) forwards; }
+    .g1 { fill: #ff4d6d; opacity: 0; mix-blend-mode: screen; animation: glitch1 9s steps(1) 7.6s infinite; }
+    .g2 { fill: #22d3ee; opacity: 0; mix-blend-mode: screen; animation: glitch2 9s steps(1) 7.6s infinite; }
+    .cap { font-size: 15px; letter-spacing: 1px; text-anchor: middle; }
 
     @keyframes fade { to { opacity: 1; } }
+    @keyframes out  { to { opacity: 0; } }
     @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fly {
+      0%   { transform: translate(0,0) scale(1); fill-opacity: 0; opacity: 1; animation-timing-function: ease-out; }
+      18%  { transform: translate(var(--ex),var(--ey)) scale(1); fill-opacity: 0; }
+      30%  { transform: translate(var(--ex),var(--ey)) scale(1); fill-opacity: 0; animation-timing-function: cubic-bezier(.7,0,.25,1); }
+      85%  { transform: translate(var(--dx),var(--dy)) scale(.45); fill-opacity: .85; opacity: 1; }
+      100% { transform: translate(var(--dx),var(--dy)) scale(.45); fill-opacity: 1; opacity: 0; }
+    }
     @keyframes glitch1 {
       0%   { opacity: 1; transform: translate(-5px, 0); }
       3%   { opacity: 1; transform: translate(4px, 1px); }
@@ -46,8 +70,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
-      .d { stroke-dashoffset: 0 !important; }
-      .f, .cl, .main { opacity: 1 !important; }
+      .p, .ann, .cl { display: none; }
+      .w, .f, .d { opacity: 1 !important; stroke-dashoffset: 0 !important; }
       .g1, .g2 { opacity: 0 !important; }
     }
   </style>
@@ -56,97 +80,77 @@
   <rect width="900" height="380" rx="8" fill="url(#paper)"/>
   <rect class="f" style="--t:.1s" width="900" height="380" rx="8" fill="url(#minor)"/>
   <rect class="f" style="--t:.1s" width="900" height="380" rx="8" fill="url(#major)"/>
-
-  <!-- sheet border -->
   <rect class="d" style="--t:.3s;--l:1.4s" pathLength="1" x="8" y="8" width="884" height="364" rx="4"/>
-  <rect class="d t" style="--t:.5s;--l:1.4s" pathLength="1" x="20" y="20" width="860" height="340"/>
+  <rect class="d th" style="--t:.5s;--l:1.4s" pathLength="1" x="20" y="20" width="860" height="340"/>
 
-  <!-- center lines -->
-  <path class="cl" style="--t:3s" d="M230 44V272"/>
-  <path class="cl" style="--t:3s" d="M545 44V272"/>
+  <!-- annotations (fade out when the parts detach) -->
+  <g class="ann">
+    <path class="cl" d="M450 24V350"/>
+    <path class="cl" d="M392 130H508 M392 190H508 M392 250H508 M392 300H508"/>
+    <text class="tx s f" style="--t:2.8s" x="34" y="42">FIG. 02 - ASSEMBLY</text>
+    <text class="tx s f" style="--t:2.9s" x="866" y="350" text-anchor="end">SHEET 1 / 1</text>
 
-  <!-- view captions -->
-  <text class="s f" style="--t:3.4s" x="230" y="38" text-anchor="middle">VIEW A - WEB</text>
-  <text class="s f" style="--t:3.6s" x="545" y="38" text-anchor="middle">VIEW B - MOBILE</text>
+    <path class="d th" style="--t:2.4s;--l:.9s" pathLength="1" d="M300 30H318 M300 335H318 M310 30V335 M307 36L310 30L313 36 M307 329L310 335L313 329"/>
+    <text class="tx s f" style="--t:3.2s" transform="translate(300 183) rotate(-90)" text-anchor="middle">305 mm</text>
 
-  <!-- laptop: screen, bezel, base -->
-  <rect class="d" style="--t:1s;--l:1.6s" pathLength="1" x="80" y="50" width="300" height="190" rx="6"/>
-  <rect class="d t" style="--t:1.6s;--l:1.2s" pathLength="1" x="92" y="62" width="276" height="166" rx="2"/>
-  <path class="d" style="--t:1.8s;--l:1.4s" pathLength="1" d="M60 240H400V250Q400 256 394 256H66Q60 256 60 250Z"/>
-  <path class="d t" style="--t:2.4s;--l:.6s" pathLength="1" d="M190 240V245H270V240"/>
-  <circle class="d t" style="--t:2.4s;--l:.6s" pathLength="1" cx="230" cy="56" r="1.8"/>
-
-  <!-- laptop: wireframe page -->
-  <path class="d t" style="--t:2.4s;--l:.8s" pathLength="1" d="M92 80H368"/>
-  <rect class="d t" style="--t:2.5s;--l:.6s" pathLength="1" x="100" y="68" width="24" height="6"/>
-  <path class="d t" style="--t:2.5s;--l:.6s" pathLength="1" d="M300 71H318 M326 71H344 M352 71H360"/>
-  <rect class="d t" style="--t:2.7s;--l:.8s" pathLength="1" x="104" y="92" width="140" height="10"/>
-  <path class="d t" style="--t:2.9s;--l:.8s" pathLength="1" d="M104 112H220 M104 120H196"/>
-  <rect class="d t" style="--t:3s;--l:.6s" pathLength="1" x="104" y="132" width="44" height="12" rx="3"/>
-  <rect class="d t" style="--t:3s;--l:.8s" pathLength="1" x="272" y="90" width="84" height="62"/>
-  <path class="d t" style="--t:3.1s;--l:.8s" pathLength="1" d="M272 152L300 118L318 138L332 124L356 152"/>
-  <rect class="d t" style="--t:3.2s;--l:.7s" pathLength="1" x="104" y="170" width="76" height="46"/>
-  <rect class="d t" style="--t:3.3s;--l:.7s" pathLength="1" x="192" y="170" width="76" height="46"/>
-  <rect class="d t" style="--t:3.4s;--l:.7s" pathLength="1" x="280" y="170" width="76" height="46"/>
-
-  <!-- phone -->
-  <rect class="d" style="--t:1.4s;--l:1.6s" pathLength="1" x="490" y="50" width="110" height="206" rx="16"/>
-  <rect class="d t" style="--t:2s;--l:1.2s" pathLength="1" x="498" y="64" width="94" height="178" rx="8"/>
-  <rect class="d t" style="--t:2.6s;--l:.5s" pathLength="1" x="530" y="68" width="30" height="6" rx="3"/>
-  <rect class="d t" style="--t:2.8s;--l:.6s" pathLength="1" x="506" y="84" width="78" height="6"/>
-  <rect class="d t" style="--t:2.9s;--l:.7s" pathLength="1" x="506" y="98" width="78" height="48"/>
-  <path class="d t" style="--t:3s;--l:.5s" pathLength="1" d="M506 156H570 M506 164H550"/>
-  <rect class="d t" style="--t:3.2s;--l:.6s" pathLength="1" x="506" y="176" width="78" height="22"/>
-  <rect class="d t" style="--t:3.3s;--l:.6s" pathLength="1" x="506" y="204" width="78" height="22"/>
-  <path class="d t" style="--t:3.4s;--l:.4s" pathLength="1" d="M530 235H560"/>
-
-  <!-- dimensions: web -->
-  <path class="d t" style="--t:3.8s;--l:.9s" pathLength="1" d="M80 258V286 M380 258V286 M80 280H380 M86 277L80 280L86 283 M374 277L380 280L374 283"/>
-  <text class="s f" style="--t:4.4s" x="230" y="275" text-anchor="middle">1440 px</text>
-  <path class="d t" style="--t:3.9s;--l:.9s" pathLength="1" d="M78 50H32 M58 240H32 M40 50V240 M37 56L40 50L43 56 M37 234L40 240L43 234"/>
-  <text class="s f" style="--t:4.5s" transform="translate(53 145) rotate(-90)" text-anchor="middle">900 px</text>
-
-  <!-- dimensions: mobile -->
-  <path class="d t" style="--t:4s;--l:.9s" pathLength="1" d="M490 258V286 M600 258V286 M490 280H600 M496 277L490 280L496 283 M594 277L600 280L594 283"/>
-  <text class="s f" style="--t:4.6s" x="545" y="275" text-anchor="middle">390 px</text>
-  <path class="d t" style="--t:4.1s;--l:.9s" pathLength="1" d="M606 50H632 M606 256H632 M626 50V256 M623 56L626 50L629 56 M623 250L626 256L629 250"/>
-  <text class="s f" style="--t:4.7s" transform="translate(640 153) rotate(90)" text-anchor="middle">844 px</text>
-
-  <!-- parts list -->
-  <rect class="d" style="--t:3.6s;--l:1.2s" pathLength="1" x="666" y="44" width="204" height="170"/>
-  <path class="d t" style="--t:3.8s;--l:1.2s" pathLength="1" d="M666 66H870 M666 86H870 M666 106H870 M666 126H870 M666 146H870 M666 166H870 M666 186H870 M696 44V214"/>
-  <g class="f" style="--t:4.4s">
-    <text class="lbl" x="768" y="59" text-anchor="middle">PARTS LIST</text>
-    <text class="s" x="681" y="80" text-anchor="middle">01</text><text class="s" x="704" y="80">React</text>
-    <text class="s" x="681" y="100" text-anchor="middle">02</text><text class="s" x="704" y="100">Next.js</text>
-    <text class="s" x="681" y="120" text-anchor="middle">03</text><text class="s" x="704" y="120">Svelte</text>
-    <text class="s" x="681" y="140" text-anchor="middle">04</text><text class="s" x="704" y="140">Laravel / PHP</text>
-    <text class="s" x="681" y="160" text-anchor="middle">05</text><text class="s" x="704" y="160">TypeScript</text>
-    <text class="s" x="681" y="180" text-anchor="middle">06</text><text class="s" x="704" y="180">Expo / React Native</text>
-    <text class="s" x="681" y="200" text-anchor="middle">07</text><text class="s" x="704" y="200">Docker</text>
+    <g class="tx s f" style="--t:3.3s">
+      <path d="M466 60H560 M490 160H560 M490 220H560 M490 275H560 M484 330H560 M520 300H560 M380 300H340" stroke="#93c5fd" stroke-width="1" fill="none"/>
+      <text class="tx s" x="568" y="64">01 NOSE CONE</text>
+      <text class="tx s" x="568" y="164">02 FUSELAGE</text>
+      <text class="tx s" x="568" y="224">03 CABIN</text>
+      <text class="tx s" x="568" y="279">04 TANK</text>
+      <text class="tx s" x="568" y="334">05 ENGINE</text>
+      <text class="tx s" x="568" y="304">06 FIN</text>
+      <text class="tx s" x="336" y="304" text-anchor="end">06 FIN</text>
+    </g>
   </g>
 
-  <!-- title block -->
-  <path class="d" style="--t:4.2s;--l:1.2s" pathLength="1" d="M20 296H880"/>
-  <path class="d t" style="--t:4.4s;--l:1.2s" pathLength="1" d="M400 296V360 M400 328H880 M560 296V328 M700 296V328 M790 296V328 M640 328V360"/>
-  <g class="f" style="--t:4.9s">
-    <text class="lbl" x="30" y="309">NAME</text>
-    <text class="lbl" x="410" y="309">ROLE</text>
-    <text class="lbl" x="570" y="309">FOCUS</text>
-    <text class="lbl" x="710" y="309">SCALE</text>
-    <text class="lbl" x="800" y="309">SHEET</text>
-    <text class="lbl" x="410" y="341">TEAM</text>
-    <text class="lbl" x="650" y="341">DRAWN BY</text>
-    <text class="val" x="410" y="322">IT student</text>
-    <text class="val" x="570" y="322">Web + mobile</text>
-    <text class="val" x="710" y="322">1:1</text>
-    <text class="val" x="800" y="322">1 / 1</text>
-    <text class="val" x="410" y="354">Competition collaborator</text>
-    <text class="val" x="650" y="354">hayican</text>
+  <!-- 1. left fin -> H -->
+  <g class="p" style="--s:4.2s;--ex:-22px;--ey:8px;--dx:-179px;--dy:-101px">
+    <path class="d" style="--t:2.6s;--l:.9s" pathLength="1" d="M410 250L368 312V332L410 300Z"/>
+  </g>
+  <!-- 2. nose cone -> A -->
+  <g class="p" style="--s:4.25s;--ex:0px;--ey:-26px;--dx:-160px;--dy:110px">
+    <path class="d" style="--t:.9s;--l:1.2s" pathLength="1" d="M450 30C470 60 490 100 490 130H410C410 100 430 60 450 30Z"/>
+    <path class="d th" style="--t:1.8s;--l:.6s" pathLength="1" d="M432 100H468"/>
+  </g>
+  <!-- 3. upper fuselage -> Y -->
+  <g class="p" style="--s:4.3s;--ex:0px;--ey:-14px;--dx:-80px;--dy:30px">
+    <rect class="d" style="--t:1.3s;--l:1s" pathLength="1" x="410" y="130" width="80" height="60"/>
+    <path class="d th" style="--t:2.1s;--l:.6s" pathLength="1" d="M430 130V190 M470 130V190"/>
+  </g>
+  <!-- 4. cabin with porthole -> I -->
+  <g class="p" style="--s:4.35s;--ex:0px;--ey:0px;--dx:0px;--dy:-30px">
+    <rect class="d" style="--t:1.7s;--l:1s" pathLength="1" x="410" y="190" width="80" height="60"/>
+    <circle class="d" style="--t:2.3s;--l:.7s" pathLength="1" cx="450" cy="220" r="14"/>
+    <circle class="d th" style="--t:2.6s;--l:.5s" pathLength="1" cx="450" cy="220" r="9"/>
+  </g>
+  <!-- 5. tank -> C -->
+  <g class="p" style="--s:4.4s;--ex:0px;--ey:14px;--dx:80px;--dy:-85px">
+    <rect class="d" style="--t:2s;--l:1s" pathLength="1" x="410" y="250" width="80" height="50"/>
+    <path class="d th" style="--t:2.8s;--l:.6s" pathLength="1" d="M410 262H490 M410 288H490"/>
+  </g>
+  <!-- 6. engine nozzle -> A -->
+  <g class="p" style="--s:4.45s;--ex:0px;--ey:26px;--dx:160px;--dy:-127px">
+    <path class="d" style="--t:2.4s;--l:.9s" pathLength="1" d="M425 300H475L485 335H415Z"/>
+    <path class="d th" style="--t:3s;--l:.5s" pathLength="1" d="M432 316H468"/>
+  </g>
+  <!-- 7. right fin -> N -->
+  <g class="p" style="--s:4.5s;--ex:22px;--ey:8px;--dx:179px;--dy:-101px">
+    <path class="d" style="--t:2.7s;--l:.9s" pathLength="1" d="M490 250L532 312V332L490 300Z"/>
   </g>
 
-  <!-- name: glitch layers behind, main on top -->
-  <text class="name g1" x="30" y="349">FATIH ABRISAM</text>
-  <text class="name g2" x="30" y="349">FATIH ABRISAM</text>
-  <text class="name main" x="30" y="349">FATIH ABRISAM</text>
+  <!-- the word -->
+  <use href="#word" class="g1"/>
+  <use href="#word" class="g2"/>
+  <g class="w" style="--s:4.2s"><text x="210" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">H</text></g>
+  <g class="w" style="--s:4.25s"><text x="290" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">A</text></g>
+  <g class="w" style="--s:4.3s"><text x="370" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">Y</text></g>
+  <g class="w" style="--s:4.35s"><text x="450" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">I</text></g>
+  <g class="w" style="--s:4.4s"><text x="530" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">C</text></g>
+  <g class="w" style="--s:4.45s"><text x="610" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">A</text></g>
+  <g class="w" style="--s:4.5s"><text x="690" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">N</text></g>
+
+  <path class="d th" style="--t:7s;--l:1s" pathLength="1" d="M210 252H690"/>
+  <text class="tx cap f" style="--t:7.3s" x="450" y="282">IT student - web &amp; mobile developer</text>
 </svg>
