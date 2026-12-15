@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 64" width="900" height="64" role="img" aria-label="find me">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26205a"/><stop offset="1" stop-color="#171640"/></linearGradient>
+    <linearGradient id="magma" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe15a"/><stop offset=".55" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ff4d1a"/></linearGradient>
+    <path id="s4" d="M0 -6Q1 -1 6 0Q1 1 0 6Q-1 1 -6 0Q-1 -1 0 -6Z" fill="#fff4cf"/>
+  </defs>
+  <style>
+    .tw { animation: tw 1.4s ease-in-out var(--d) infinite alternate; }
+    @keyframes tw { from { opacity: .3; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <rect x="2" y="2" width="896" height="60" rx="16" fill="url(#sky)" stroke="#140c1c" stroke-width="3.5"/>
+  <use href="#s4" x="720" y="40" class="tw" style="--d:0s"/><use href="#s4" x="790" y="20" class="tw" style="--d:0.7s"/><use href="#s4" x="870" y="38" class="tw" style="--d:1.2s"/>
+  <path d="M20 52L34 30L40 33L44 26H52L56 33L62 30L76 52Z" fill="#4a2a3e" stroke="#140c1c" stroke-width="3" stroke-linejoin="round"/><ellipse cx="48" cy="27" rx="6" ry="2" fill="#ff8a1f"/><path d="M48 22Q44 14 50 8" fill="none" stroke="#ff9a1f" stroke-width="4" stroke-linecap="round"/>
+  <text x="93" y="48" font-size="28" font-family="'Arial Rounded MT Bold','Arial Black','Segoe UI Black',sans-serif" font-weight="900" text-anchor="start" fill="#140c1c" stroke="#140c1c" stroke-width="7" stroke-linejoin="round">find me</text><text x="90" y="44" font-size="28" font-family="'Arial Rounded MT Bold','Arial Black','Segoe UI Black',sans-serif" font-weight="900" text-anchor="start" fill="url(#magma)" stroke="#140c1c" stroke-width="5" stroke-linejoin="round" paint-order="stroke">find me</text>
+</svg>

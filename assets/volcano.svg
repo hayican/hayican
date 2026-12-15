@@ -223,7 +223,7 @@
     .armF { transform-origin: 10px -27px; }
     .armB { transform-origin: -9px -27px; }
     .twinkle { transform-box: fill-box; transform-origin: center; animation: twinkle 1.4s ease-in-out var(--d) infinite alternate; }
-    @keyframes twinkle { from { opacity: .35; transform: scale(.6); } to { opacity: 1; transform: scale(1.1); } }
+    @keyframes twinkle { from { opacity: .3; } to { opacity: 1; } }
     .drift { animation: drift 5s ease-in-out infinite alternate; }
     @keyframes drift { to { transform: translateX(16px); } }
     .camFar { transform-origin: 478px 246px; animation: camFar 3s forwards; }
