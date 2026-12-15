@@ -1,16 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t">
   <title id="t">Cartoon: a hiker reaches a volcano peak, slips into the lava, and the eruption spells "hayican" with his skull landing as the dot on the i</title>
   <defs>
-    <linearGradient id="magma" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe15a"/>
-      <stop offset=".45" stop-color="#ff9a1f"/>
-      <stop offset="1" stop-color="#ff4d1a"/>
-    </linearGradient>
-    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a0f0a"/>
-      <stop offset=".6" stop-color="#8a2a0c"/>
-      <stop offset="1" stop-color="#ff7a1a"/>
-    </linearGradient>
     <radialGradient id="craterGlow">
       <stop offset="0" stop-color="#ffd23f" stop-opacity=".9"/>
       <stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/>
@@ -19,21 +9,6 @@
       <feGaussianBlur stdDeviation="6" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-
-    <!-- volcano, crater opening centered at (480,244) -->
-    <g id="volcano">
-      <path d="M180 540L398 262L418 250L438 258L458 242H502L522 256L542 247L562 264L780 540Z" fill="#5b3328" stroke="#140906" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M502 242L522 256L542 247L562 264L780 540H600L560 420L540 330Z" fill="#432219"/>
-      <path d="M300 540L350 470L330 430 M640 540L610 480L628 450" fill="none" stroke="#140906" stroke-width="3" stroke-linecap="round"/>
-      <g fill="#3a1d15"><circle cx="360" cy="400" r="5"/><circle cx="420" cy="470" r="7"/><circle cx="590" cy="380" r="5"/><circle cx="680" cy="480" r="6"/></g>
-      <ellipse cx="480" cy="244" rx="24" ry="6" fill="#ff8a1f" stroke="#140906" stroke-width="4"/>
-      <g class="crack" fill="none" stroke="#ff9a1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
-        <path d="M455 262L445 300L460 335L446 380"/>
-        <path d="M512 270L525 310L512 345L530 395"/>
-        <path d="M400 380L420 410L410 445"/>
-        <path d="M492 249Q494 268 488 284Q484 296 490 306" stroke-width="6"/>
-      </g>
-    </g>
 
     <!-- hero skull, Adventure Time style, centered on (0,0) -->
     <g id="skull" stroke="#140c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -69,19 +44,6 @@
       <stop offset=".55" stop-color="#8f2410"/>
       <stop offset="1" stop-color="#ff7a1a"/>
     </linearGradient>
-
-    <!-- graffiti letter centerlines: baseline y=0, x-height -62; drips are short sub-paths under the baseline -->
-    <linearGradient id="magmaL" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="40">
-      <stop offset="0" stop-color="#ffe15a"/>
-      <stop offset=".5" stop-color="#ff9a1f"/>
-      <stop offset="1" stop-color="#ff4d1a"/>
-    </linearGradient>
-    <path id="gh" d="M0 -100V0 M0 -38Q0 -62 22 -62Q44 -62 44 -38V0 M44 0V20"/>
-    <path id="ga" d="M44 -40Q44 -62 22 -62Q0 -62 0 -31Q0 0 22 0Q44 0 44 -24 M44 -58V0 M10 0V16"/>
-    <path id="gy" d="M0 -62V-30Q0 -8 22 -8Q44 -8 44 -30 M44 -62V10Q44 36 18 36Q4 36 -4 26"/>
-    <path id="gi" d="M0 -62V0 M0 0V14"/>
-    <path id="gc" d="M42 -48Q34 -62 20 -62Q0 -62 0 -31Q0 0 20 0Q34 0 42 -14"/>
-    <path id="gn" d="M0 -62V0 M0 -38Q0 -62 22 -62Q44 -62 44 -38V0 M44 0V22"/>
 
     <!-- cel-shaded cartoon smoke puff: outline, warm underside, body, highlight -->
     <path id="smokeShape" d="M-26 8C-34 6 -34 -6 -25 -8C-26 -20 -12 -26 -4 -18C0 -30 20 -30 22 -16C32 -18 36 -4 28 2C32 10 22 16 14 12C8 18 -4 18 -8 12C-14 16 -24 14 -26 8Z"/>
@@ -126,15 +88,94 @@
     </mask>
     <path id="star" d="M0 -7L1.8 -1.8L7 0L1.8 1.8L0 7L-1.8 1.8L-7 0L-1.8 -1.8Z" fill="#ffd23f" stroke="#111" stroke-width="1.2"/>
     <clipPath id="frame"><rect width="960" height="360" rx="16"/></clipPath>
-  </defs>
+    <!-- scene 3 assets -->
+    <linearGradient id="c3-nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26205a"/>
+      <stop offset=".55" stop-color="#171640"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <radialGradient id="c3-craterGlow">
+      <stop offset="0" stop-color="#ffd23f" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="c3-eruptGlow">
+      <stop offset="0" stop-color="#ff9a1f" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="c3-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <mask id="c3-crescent">
+      <circle cx="812" cy="92" r="36" fill="#fff"/>
+      <circle cx="830" cy="80" r="31" fill="#000"/>
+    </mask>
+    <path id="c3-star4" d="M0 -7Q1 -1 7 0Q1 1 0 7Q-1 1 -7 0Q-1 -1 0 -7Z" fill="#fff4cf"/>
+
+    <!-- Cartoon Network cloud: orange underside shows below the indigo body -->
+    <g id="c3-cloud">
+      <g fill="#140c1c"><circle cx="0" cy="0" r="25.5"/><circle cx="30" cy="-14" r="30.5"/><circle cx="64" cy="-4" r="25.5"/><circle cx="92" cy="4" r="19.5"/><rect x="-6" y="0" width="104" height="23.5" rx="11"/></g>
+      <g fill="#ff9a3f"><circle cx="0" cy="0" r="22"/><circle cx="30" cy="-14" r="27"/><circle cx="64" cy="-4" r="22"/><circle cx="92" cy="4" r="16"/><rect x="-3" y="0" width="98" height="20" rx="10"/></g>
+      <g fill="#3a3466"><circle cx="0" cy="-6" r="21"/><circle cx="30" cy="-20" r="26"/><circle cx="64" cy="-10" r="21"/><circle cx="92" cy="-2" r="15"/><rect x="-3" y="-6" width="98" height="17" rx="8"/></g>
+      <g fill="#4d4680"><circle cx="22" cy="-29" r="11"/><circle cx="-6" cy="-13" r="7"/><circle cx="58" cy="-18" r="8"/></g>
+    </g>
+
+    <!-- one merged smoke silhouette: outlined glow base, body shifted up, highlight -->
+    <path id="c3-smokeShape" d="M-26 8C-34 6 -34 -6 -25 -8C-26 -20 -12 -26 -4 -18C0 -30 20 -30 22 -16C32 -18 36 -4 28 2C32 10 22 16 14 12C8 18 -4 18 -8 12C-14 16 -24 14 -26 8Z"/>
+    <g id="c3-smoke">
+      <use href="#c3-smokeShape" fill="#ff8a3a" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round"/>
+      <use href="#c3-smokeShape" fill="#5f5880" transform="translate(0 -5) scale(.92)"/>
+      <path d="M-14 -13C-12 -19 -6 -20 -3 -15 M6 -21C12 -25 18 -23 19 -18" fill="none" stroke="#8f88ab" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <path id="c3-dropShape" d="M0 -12C5 -4 6 3 0 7C-6 3 -5 -4 0 -12Z"/>
+
+    <!-- tapering lava veins; per-segment width scaled per layer by the k/a custom properties -->
+    <g id="c3-veins" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M478 254Q462 276 474 300" style="stroke-width:calc(10px * var(--k) + var(--a))"/>
+      <path d="M474 300Q486 322 468 350" style="stroke-width:calc(6.5px * var(--k) + var(--a))"/>
+      <path d="M468 350Q456 372 470 404" style="stroke-width:calc(3.5px * var(--k) + var(--a))"/>
+      <path d="M474 300Q496 312 506 340" style="stroke-width:calc(4.5px * var(--k) + var(--a))"/>
+      <path d="M496 254Q514 276 508 300" style="stroke-width:calc(8.5px * var(--k) + var(--a))"/>
+      <path d="M508 300Q502 318 522 344" style="stroke-width:calc(5.5px * var(--k) + var(--a))"/>
+      <path d="M522 344Q538 366 532 414" style="stroke-width:calc(3px * var(--k) + var(--a))"/>
+      <path d="M462 252Q426 274 410 306" style="stroke-width:calc(5px * var(--k) + var(--a))"/>
+      <path d="M410 306Q400 332 404 354" style="stroke-width:calc(3.2px * var(--k) + var(--a))"/>
+    </g>
+    <clipPath id="c3-cone"><path d="M140 540Q150 520 168 518L184 498Q200 490 214 494L250 452L262 442Q258 430 270 426L284 424L326 370Q322 356 336 354L346 352L398 262L430 252L452 244L458 236H506L514 246L540 254Q550 244 566 248Q578 252 580 268L600 296Q620 290 636 300L644 312Q660 318 662 336L668 360Q690 362 700 388Q716 396 714 412L728 440Q752 434 770 452L790 470Q808 470 814 490Q834 500 836 522L842 540Z"/></clipPath>
+
+    <!-- hero skull (same as scene 2), centered on (0,0) -->
+    <g id="c3-skull" stroke="#140c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-16 -2C-16 -14 -8 -20 0 -20C8 -20 16 -14 16 -2C16 4 13 7 10 8V13C10 15 8 16 6 16H-6C-8 16 -10 15 -10 13V8C-13 7 -16 4 -16 -2Z" fill="#fff8ec"/>
+      <path d="M8 -17C15 -12 17 -3 14 4L10 8V1C12 -5 11 -12 8 -17Z" fill="#d9d2e6" stroke="none"/>
+      <ellipse cx="-6" cy="-3" rx="4.6" ry="5.2" fill="#140c1c" stroke="none"/>
+      <ellipse cx="6" cy="-3" rx="4.6" ry="5.2" fill="#140c1c" stroke="none"/>
+      <circle cx="-7.5" cy="-5" r="1.4" fill="#fff" stroke="none"/>
+      <circle cx="4.5" cy="-5" r="1.4" fill="#fff" stroke="none"/>
+      <path d="M0 3L-2 6.5H2Z" fill="#140c1c" stroke="none"/>
+      <path d="M-3 10.5V15 M3 10.5V15" stroke-width="2"/>
+      <ellipse cx="-11.5" cy="4" rx="2.6" ry="1.5" fill="#ffb3c1" stroke="none"/>
+      <ellipse cx="11.5" cy="4" rx="2.6" ry="1.5" fill="#ffb3c1" stroke="none"/>
+    </g>
+
+    <!-- graffiti letter centerlines: baseline y=0, x-height -62; the i is dotless -->
+    <linearGradient id="c3-magmaL" gradientUnits="userSpaceOnUse" x1="0" y1="-110" x2="0" y2="40">
+      <stop offset="0" stop-color="#ffe15a"/>
+      <stop offset=".5" stop-color="#ff9a1f"/>
+      <stop offset="1" stop-color="#ff4d1a"/>
+    </linearGradient>
+    <path id="c3-gh" d="M0 -100V0 M0 -38Q0 -62 22 -62Q44 -62 44 -38V0 M44 0V20"/>
+    <path id="c3-ga" d="M44 -40Q44 -62 22 -62Q0 -62 0 -31Q0 0 22 0Q44 0 44 -24 M44 -58V0 M10 0V16"/>
+    <path id="c3-gy" d="M0 -62V-30Q0 -8 22 -8Q44 -8 44 -30 M44 -62V10Q44 36 18 36Q4 36 -4 26"/>
+    <path id="c3-gi" d="M0 -62V0 M0 0V14"/>
+    <path id="c3-gc" d="M42 -48Q34 -62 20 -62Q0 -62 0 -31Q0 0 20 0Q34 0 42 -14"/>
+    <path id="c3-gn" d="M0 -62V0 M0 -38Q0 -62 22 -62Q44 -62 44 -38V0 M44 0V22"/>
+
+    <!-- eruption column: liquid body, base at (0,0) -->
+    <path id="c3-plume" d="M-22 4C-26 -30 -40 -56 -30 -86C-22 -110 -40 -128 -28 -150C-18 -168 -2 -160 0 -176C6 -160 22 -170 30 -152C42 -128 22 -110 30 -86C40 -56 24 -30 22 4Z"/>
+    </defs>
 
   <style>
-    .x1, .x2, .o, .m, .sh { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .x1 { stroke: #1a0700; stroke-width: 40; transform: translate(5px, 6px); }
-    .x2 { stroke: #8a2508; stroke-width: 28; transform: translate(5px, 6px); }
-    .o  { stroke: #1a0700; stroke-width: 40; }
-    .m  { stroke: url(#magmaL); stroke-width: 26; }
-    .sh { stroke: #fff3b0; stroke-width: 5; }
 
     .sc2, .sc3 { opacity: 0; }
     .sc1 { animation: hide .01s 3s forwards; }
@@ -257,44 +298,91 @@
     .s2k { opacity: 0; animation: s2launch .35s cubic-bezier(.2,.6,.4,1) 4.65s forwards; }
     @keyframes s2launch { 0% { opacity: 1; transform: translate(480px,262px) rotate(0) scale(1.8); } 100% { opacity: 1; transform: translate(480px,-80px) rotate(-260deg) scale(1.8); } }
 
-    /* ---------- scene 3 (5s-): eruption to logo ---------- */
-    .quake { animation: quake .1s linear 5s 14; }
-    @keyframes quake { 0%,100% { transform: translate(0,0); } 25% { transform: translate(4px,-3px); } 75% { transform: translate(-4px,3px); } }
-    .blast { opacity: 0; transform-origin: 480px 372px; animation: blast 1.6s ease-out 5s forwards; }
-    @keyframes blast { 0% { opacity: 1; transform: scale(.2); } 40% { opacity: 1; transform: scale(1.3); } 100% { opacity: .55; transform: scale(1); } }
-    .stream { fill: none; stroke: url(#magma); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
-              animation: draw .7s ease-out var(--d) forwards, fade .5s ease-in calc(var(--d) + .9s) forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-    @keyframes fade { to { opacity: 0; } }
-    .blob { opacity: 0; animation: blob .8s cubic-bezier(.3,.7,.4,1) var(--d) forwards; }
-    @keyframes blob {
-      0%   { opacity: 1; transform: translate(480px,372px) scale(.5); }
-      55%  { opacity: 1; transform: translate(calc((480px + var(--x)) / 2), 110px) scale(1.2); }
-      85%  { opacity: 1; transform: translate(var(--x),232px) scale(1.6); }
-      100% { opacity: 0; transform: translate(var(--x),232px) scale(2); }
+    /* ---------- scene 3 (5s-): eruption, title, skull landing (prefixed c3-) ---------- */
+    .sc3 { opacity: 0; animation: show .01s 5s forwards; }
+    .c3-x1, .c3-x2, .c3-o, .c3-m, .c3-sh { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .c3-x1 { stroke: #140c1c; stroke-width: 40; transform: translate(5px, 6px); }
+    .c3-x2 { stroke: #8a2508; stroke-width: 28; transform: translate(5px, 6px); }
+    .c3-o  { stroke: #140c1c; stroke-width: 40; }
+    .c3-m  { stroke: url(#c3-magmaL); stroke-width: 26; }
+    .c3-sh { stroke: #fff3c4; stroke-width: 5; }
+    @keyframes c3-blip { 0% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes c3-show { to { opacity: 1; } }
+
+    .c3-twinkle { transform-box: fill-box; transform-origin: center; animation: c3-twinkle 1.4s ease-in-out var(--d) infinite alternate; }
+    @keyframes c3-twinkle { from { opacity: .35; transform: scale(.6); } to { opacity: 1; transform: scale(1.1); } }
+    .c3-drift { animation: c3-drift 5s ease-in-out infinite alternate; }
+    @keyframes c3-drift { to { transform: translateX(14px); } }
+
+    /* eruption: shake, glow, rim light */
+    .c3-quake { animation: c3-quake .09s linear 5.2s 16; }
+    @keyframes c3-quake { 0%,100% { transform: translate(0,0); } 25% { transform: translate(3px,-2px); } 75% { transform: translate(-3px,2px); } }
+    .c3-erGlow { opacity: 0; animation: c3-erGlow 2.4s ease-out 5.3s forwards; }
+    @keyframes c3-erGlow { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: .55; } }
+    .c3-rim { opacity: 0; animation: c3-erGlow 2.4s ease-out 5.3s forwards; }
+    .c3-crack { animation: c3-pulse 1s ease-in-out infinite alternate; }
+    @keyframes c3-pulse { from { opacity: .55; } to { opacity: 1; } }
+
+    /* lava column grows, wobbles, sinks back */
+    .c3-col { transform: translate(481px,242px) scale(.2,0); animation: c3-col 2.5s 5.35s forwards; }
+    @keyframes c3-col {
+      0%   { transform: translate(481px,242px) scale(.4,0); animation-timing-function: cubic-bezier(.2,.9,.3,1.2); }
+      16%  { transform: translate(481px,242px) scale(1,1.05); }
+      30%  { transform: translate(481px,242px) scale(1.1,.95); }
+      46%  { transform: translate(481px,242px) scale(.95,1.02); }
+      70%  { transform: translate(481px,242px) scale(1,1); animation-timing-function: ease-in; }
+      100% { transform: translate(481px,242px) scale(.5,0); }
     }
-    .L { opacity: 0; transform-box: fill-box; transform-origin: 50% 70%; animation: letter .55s cubic-bezier(.3,1.6,.5,1) var(--d) forwards; }
-    @keyframes letter { 0% { opacity: 1; transform: scale(.15) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
-    .word { filter: url(#glow); }
-    .k3 { opacity: 0; animation: arc 1.5s linear 7.1s forwards; }
-    @keyframes arc {
-      0%   { opacity: 1; transform: translate(860px,-40px) rotate(0); animation-timing-function: ease-out; }
-      40%  { transform: translate(640px,20px) rotate(-200deg); animation-timing-function: ease-in; }
-      70%  { transform: translate(460px,147px) rotate(-360deg) scale(1,1); animation-timing-function: ease-out; }
-      76%  { transform: translate(460px,153px) rotate(-360deg) scale(1.3,.7); animation-timing-function: ease-out; }
-      86%  { transform: translate(460px,122px) rotate(-360deg) scale(.9,1.1); animation-timing-function: ease-in; }
-      94%  { transform: translate(460px,147px) rotate(-360deg) scale(1.1,.9); }
-      100% { opacity: 1; transform: translate(460px,147px) rotate(-360deg) scale(1,1); }
+
+    /* billowing smoke */
+    .c3-puff { opacity: 0; animation: c3-puff 2.4s ease-out var(--d) forwards; }
+    @keyframes c3-puff { 0% { opacity: 1; transform: translate(481px,236px) scale(.4); } 100% { opacity: 1; transform: translate(var(--x),var(--y)) scale(var(--s)); } }
+    .puffDrift { animation: c3-drift 4s ease-in-out 8s infinite alternate; }
+
+    /* lava drops and letter blobs (word-group coordinates; crater at 482,359) */
+    .c3-drop { opacity: 0; animation: c3-drop .9s var(--d) forwards; }
+    @keyframes c3-drop {
+      0%   { opacity: 1; transform: translate(481px,236px) rotate(var(--r)) scale(1.4); animation-timing-function: ease-out; }
+      55%  { opacity: 1; transform: translate(var(--x),var(--y)) rotate(var(--r)) scale(1.7); animation-timing-function: ease-in; }
+      100% { opacity: 0; transform: translate(var(--x),calc(var(--y) + 70px)) rotate(calc(var(--r) + 160deg)) scale(1.4); }
     }
-    .impact { opacity: 0; animation: blip .25s 8.2s steps(1) forwards; }
-    .ember { opacity: 0; animation: ember var(--t, 3s) ease-out var(--d) infinite; }
-    @keyframes ember { 0% { opacity: 0; transform: translate(var(--x),var(--y)); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) + 18px), calc(var(--y) - 90px)); } }
+    .c3-blob { opacity: 0; animation: c3-blob .75s cubic-bezier(.3, .7, .4, 1) var(--d) forwards; }
+    @keyframes c3-blob {
+      0%   { opacity: 1; transform: translate(482px,359px) rotate(0) scale(1.6); }
+      55%  { opacity: 1; transform: translate(calc((482px + var(--x)) / 2), 60px) rotate(180deg) scale(2.4); }
+      88%  { opacity: 1; transform: translate(var(--x),232px) rotate(340deg) scale(2.8); }
+      100% { opacity: 0; transform: translate(var(--x),232px) rotate(360deg) scale(3.4); }
+    }
+    .c3-L { opacity: 0; transform-box: fill-box; transform-origin: 50% 70%; animation: c3-letter .55s cubic-bezier(.3, 1.6, .5, 1) var(--d) forwards; }
+    @keyframes c3-letter { 0% { opacity: 1; transform: scale(.15) rotate(-12deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+    .c3-word { filter: url(#c3-glow); }
+
+    /* skull: launch from the crater, c3-arc, land on the dotless i with squash and stretch */
+    .c3-skull { opacity: 0; animation: c3-arc 1.3s linear 7.45s forwards; }
+    @keyframes c3-arc {
+      0%   { opacity: 1; transform: translate(482px,359px) rotate(0) scale(1.45); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
+      38%  { transform: translate(560px,-70px) rotate(-220deg) scale(1.45); animation-timing-function: cubic-bezier(.6,0,.9,.5); }
+      70%  { transform: translate(478px,156px) rotate(-360deg) scale(1.45,1.45); animation-timing-function: ease-out; }
+      76%  { transform: translate(478px,163px) rotate(-360deg) scale(1.95,1.05); animation-timing-function: ease-out; }
+      86%  { transform: translate(478px,133px) rotate(-360deg) scale(1.3,1.65); animation-timing-function: ease-in; }
+      94%  { transform: translate(478px,156px) rotate(-360deg) scale(1.6,1.32); }
+      100% { opacity: 1; transform: translate(478px,156px) rotate(-360deg) scale(1.45,1.45); }
+    }
+    .c3-impact { opacity: 0; animation: c3-blip .3s 8.36s steps(1) forwards; }
+
+    .c3-ember { opacity: 0; animation: c3-ember var(--t, 3s) ease-out var(--d) infinite; }
+    @keyframes c3-ember { 0% { opacity: 0; transform: translate(var(--x),var(--y)); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) + 16px), calc(var(--y) - 80px)); } }
 
     @media (prefers-reduced-motion: reduce) {
+      .sc3 { opacity: 1 !important; }
       * { animation: none !important; }
-      .sc1, .sc2, .blob, .stream, .blast, .impact { display: none; }
-      .sc3, .L, .k3 { opacity: 1 !important; }
-      .k3 { transform: translate(460px,147px); }
+      .c3-col, .c3-puff, .c3-drop, .c3-blob, .c3-impact, .c3-ember { display: none; }
+      .c3-L, .c3-skull, .c3-erGlow, .c3-rim { opacity: 1 !important; }
+      .c3-skull { transform: translate(478px,156px) scale(1.45); }
+    }
+      @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .sc1, .sc2 { display: none; }
     }
   </style>
 
@@ -617,59 +705,136 @@
   </g>
 
   <!-- ============ SCENE 3 (5s-) ============ -->
-  <g class="sc3" transform="translate(96 -40) scale(.8)">
-    <g class="quake">
-      <ellipse class="blast" cx="480" cy="372" rx="120" ry="70" fill="url(#craterGlow)"/>
-      <g transform="translate(0 130)"><use href="#volcano"/></g>
-      <rect y="500" width="960" height="40" fill="#161b22"/>
-      <path class="stream" style="--d:5.05s" pathLength="1" d="M480 368Q300 60 196 232"/>
-      <path class="stream" style="--d:5.1s"  pathLength="1" d="M480 368Q340 40 290 232"/>
-      <path class="stream" style="--d:5.15s" pathLength="1" d="M480 368Q400 30 382 232"/>
-      <path class="stream" style="--d:5.2s"  pathLength="1" d="M480 368Q462 40 460 232"/>
-      <path class="stream" style="--d:5.25s" pathLength="1" d="M480 368Q540 30 536 232"/>
-      <path class="stream" style="--d:5.3s"  pathLength="1" d="M480 368Q620 40 626 232"/>
-      <path class="stream" style="--d:5.35s" pathLength="1" d="M480 368Q680 60 720 232"/>
-    </g>
+  <g class="sc3">
+    <!-- sky -->
+    <rect width="960" height="360" fill="url(#c3-nightSky)"/>
+    <use href="#c3-star4" x="70"  y="46"  class="c3-twinkle" style="--d:5s"/>
+    <use href="#c3-star4" x="200" y="120" class="c3-twinkle" style="--d:5.5s"/>
+    <use href="#c3-star4" x="905" y="40"  class="c3-twinkle" style="--d:5.7s"/>
+    <use href="#c3-star4" x="700" y="150" class="c3-twinkle" style="--d:6.1s"/>
+    <g transform="translate(130 210) scale(1.7)"><use href="#c3-star4" class="c3-twinkle" style="--d:5.2s"/></g>
+    <g transform="translate(860 200) scale(1.6)"><use href="#c3-star4" class="c3-twinkle" style="--d:5.8s"/></g>
+    <g transform="translate(300 30) scale(1.5)"><use href="#c3-star4" class="c3-twinkle" style="--d:6.2s"/></g>
+    <g fill="#fff4cf"><circle cx="120" cy="90" r="1.5"/><circle cx="40" cy="160" r="1.2"/><circle cx="780" cy="20" r="1.4"/><circle cx="900" cy="120" r="1.2"/><circle cx="640" cy="24" r="1.2"/></g>
 
-    <g fill="url(#magma)" stroke="#5a1a05" stroke-width="3">
-      <circle class="blob" r="14" style="--d:5.2s;--x:196px"/>
-      <circle class="blob" r="14" style="--d:5.28s;--x:290px"/>
-      <circle class="blob" r="14" style="--d:5.36s;--x:382px"/>
-      <circle class="blob" r="14" style="--d:5.44s;--x:460px"/>
-      <circle class="blob" r="14" style="--d:5.52s;--x:536px"/>
-      <circle class="blob" r="14" style="--d:5.6s;--x:626px"/>
-      <circle class="blob" r="14" style="--d:5.68s;--x:720px"/>
-    </g>
-
-    <!-- logo: hand-built graffiti letters; each centerline is stacked as extrusion, outline, magma body, shine -->
-    <g class="word" transform="translate(18 0)">
-      <g class="L" style="--d:5.95s"><g transform="translate(165 270) rotate(-6) scale(1.4)"><use href="#gh" class="x1"/><use href="#gh" class="x2"/><use href="#gh" class="o"/><use href="#gh" class="m"/><path class="sh" d="M-4 -90V-66 M-4 -52V-40"/></g></g>
-      <g class="L" style="--d:6.03s"><g transform="translate(259 264) rotate(5) scale(1.4)"><use href="#ga" class="x1"/><use href="#ga" class="x2"/><use href="#ga" class="o"/><use href="#ga" class="m"/><path class="sh" d="M-4 -40Q-3 -54 10 -57"/></g></g>
-      <g class="L" style="--d:6.11s"><g transform="translate(351 268) rotate(-4) scale(1.4)"><use href="#gy" class="x1"/><use href="#gy" class="x2"/><use href="#gy" class="o"/><use href="#gy" class="m"/><path class="sh" d="M-4 -54V-36"/></g></g>
-      <g class="L" style="--d:6.19s"><g transform="translate(460 272) scale(1.4)"><use href="#gi" class="x1"/><use href="#gi" class="x2"/><use href="#gi" class="o"/><use href="#gi" class="m"/><path class="sh" d="M-4 -54V-36"/></g></g>
-      <g class="L" style="--d:6.27s"><g transform="translate(507 266) rotate(-5) scale(1.4)"><use href="#gc" class="x1"/><use href="#gc" class="x2"/><use href="#gc" class="o"/><use href="#gc" class="m"/><path class="sh" d="M-4 -40Q-3 -54 10 -57"/></g></g>
-      <g class="L" style="--d:6.35s"><g transform="translate(595 270) rotate(6) scale(1.4)"><use href="#ga" class="x1"/><use href="#ga" class="x2"/><use href="#ga" class="o"/><use href="#ga" class="m"/><path class="sh" d="M-4 -40Q-3 -54 10 -57"/></g></g>
-      <g class="L" style="--d:6.43s"><g transform="translate(689 266) rotate(-6) scale(1.4)"><use href="#gn" class="x1"/><use href="#gn" class="x2"/><use href="#gn" class="o"/><use href="#gn" class="m"/><path class="sh" d="M-4 -54V-36"/></g></g>
-    </g>
-
-    <g transform="translate(18 0)">
-      <g class="impact" stroke="#ffe15a" stroke-width="4" stroke-linecap="round">
-        <path d="M426 165H408 M494 165H512 M432 141L420 129 M488 141L500 129"/>
+    <!-- crescent moon, tucked top-right -->
+    <g transform="translate(70 -38) scale(.9) translate(90 10)">
+      <circle cx="812" cy="92" r="38" fill="#140c1c" mask="url(#c3-crescent)"/>
+      <g mask="url(#c3-crescent)">
+        <circle cx="812" cy="92" r="34.5" fill="#f6e7b0"/>
+        <path d="M786 108A34.5 34.5 0 0 0 830 122A40 40 0 0 1 786 108Z" fill="#d9c47e"/>
+        <circle cx="790" cy="86" r="4" fill="#ddc985"/><circle cx="798" cy="108" r="2.6" fill="#ddc985"/>
       </g>
-      <g class="k3"><use href="#skull" transform="scale(1.45)"/></g>
     </g>
 
-    <g fill="#ffb020">
-      <circle class="ember" r="2.5" style="--d:7.6s;--x:180px;--y:330px"/>
-      <circle class="ember" r="2"   style="--d:8.1s;--x:280px;--y:300px;--t:3.6s"/>
-      <circle class="ember" r="3"   style="--d:8.5s;--x:400px;--y:320px"/>
-      <circle class="ember" r="2"   style="--d:7.9s;--x:520px;--y:310px;--t:2.6s"/>
-      <circle class="ember" r="2.5" style="--d:8.8s;--x:610px;--y:330px;--t:3.4s"/>
-      <circle class="ember" r="2"   style="--d:8.3s;--x:740px;--y:300px"/>
-      <circle class="ember" r="3"   style="--d:9.1s;--x:330px;--y:220px;--t:2.8s"/>
-      <circle class="ember" r="2"   style="--d:9.4s;--x:680px;--y:210px"/>
-      <circle class="ember" r="2.5" style="--d:7.8s;--x:470px;--y:360px;--t:3.2s"/>
+    <!-- side clouds, undersides lit by the eruption -->
+    <g class="c3-drift"><use href="#c3-cloud" transform="translate(40 120) scale(.9)"/></g>
+    <g class="c3-drift" style="animation-delay:-2s"><use href="#c3-cloud" transform="translate(790 150) scale(.95)"/></g>
+
+    <g class="c3-quake">
+      <ellipse class="c3-erGlow" cx="481" cy="250" rx="320" ry="140" fill="url(#c3-eruptGlow)"/>
+
+      <!-- distant mountain ranges -->
+      <g transform="translate(0 -40)">
+        <path d="M-20 400Q10 352 40 336L52 344Q66 330 84 338Q104 300 128 292Q138 296 146 312L160 306Q176 316 184 300Q200 272 218 270Q232 276 238 298L256 304Q270 318 262 330Q286 300 304 302Q320 316 336 350Q352 336 372 334Q392 350 404 378H548Q562 344 584 334Q600 338 612 350Q630 300 656 290Q668 296 676 312L692 308Q706 318 712 300Q728 264 744 262Q758 268 764 292L784 300Q796 312 790 320Q812 288 832 286Q846 294 852 318Q872 304 894 300Q914 312 922 304Q950 320 980 342V540H-20Z" fill="#171b2e" stroke="#0b0d18" stroke-width="3" stroke-linejoin="round"/>
+        <path class="c3-rim" d="M-20 400Q10 352 40 336L52 344Q66 330 84 338Q104 300 128 292Q138 296 146 312L160 306Q176 316 184 300Q200 272 218 270Q232 276 238 298L256 304Q270 318 262 330Q286 300 304 302Q320 316 336 350Q352 336 372 334Q392 350 404 378 M548 378Q562 344 584 334Q600 338 612 350Q630 300 656 290Q668 296 676 312L692 308Q706 318 712 300Q728 264 744 262Q758 268 764 292L784 300Q796 312 790 320Q812 288 832 286Q846 294 852 318Q872 304 894 300Q914 312 922 304Q950 320 980 342" fill="none" stroke="#ff9a1f" stroke-width="2.5" stroke-linejoin="round" filter="url(#c3-glow)"/>
+        <path d="M-20 450Q8 410 32 402L44 410Q60 398 74 412Q96 378 120 372Q134 378 140 394L158 398Q172 386 196 382Q214 390 222 410Q236 404 248 418Q274 432 300 440H660Q676 414 698 402Q712 404 722 420Q740 406 752 412Q770 378 792 372Q806 378 812 394L832 392Q850 366 870 362Q888 370 892 386Q910 392 920 402Q950 384 980 382V540H-20Z" fill="#22253d" stroke="#0b0d18" stroke-width="3" stroke-linejoin="round"/>
+        <path class="c3-rim" d="M-20 450Q8 410 32 402L44 410Q60 398 74 412Q96 378 120 372Q134 378 140 394L158 398Q172 386 196 382Q214 390 222 410Q236 404 248 418Q274 432 300 440 M660 440Q676 414 698 402Q712 404 722 420Q740 406 752 412Q770 378 792 372Q806 378 812 394L832 392Q850 366 870 362Q888 370 892 386Q910 392 920 402Q950 384 980 382" fill="none" stroke="#ffb347" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+
+      <!-- smoke billows rising beside the column -->
+      <use href="#c3-smoke" class="c3-puff" style="--d:5.4s;--x:380px;--y:196px;--s:2.4"/>
+      <use href="#c3-smoke" class="c3-puff" style="--d:5.5s;--x:590px;--y:188px;--s:2.6"/>
+      <use href="#c3-smoke" class="c3-puff" style="--d:5.7s;--x:300px;--y:236px;--s:1.8"/>
+      <use href="#c3-smoke" class="c3-puff" style="--d:5.8s;--x:668px;--y:230px;--s:2"/>
+
+      <!-- lava column -->
+      <g class="c3-col" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#c3-plume" fill="#ff7a1a"/>
+        <use href="#c3-plume" fill="#ffc83d" stroke="none" transform="scale(.55 .9)"/>
+        <use href="#c3-plume" fill="#fff1a8" stroke="none" transform="scale(.22 .75)"/>
+        <path d="M-14 -40Q-18 -60 -12 -78 M14 -110Q18 -124 12 -138" fill="none" stroke="#fff6c4" stroke-width="3"/>
+      </g>
+
+      <!-- hero volcano from scene 1, lower frame -->
+      <g transform="translate(481 240) scale(.5) translate(-482 -244)" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="481" cy="236" rx="90" ry="40" fill="url(#c3-craterGlow)" stroke="none"/>
+        <path d="M140 540Q150 520 168 518L184 498Q200 490 214 494L250 452L262 442Q258 430 270 426L284 424L326 370Q322 356 336 354L346 352L398 262L430 252L452 244L458 236H506L514 246L540 254Q550 244 566 248Q578 252 580 268L600 296Q620 290 636 300L644 312Q660 318 662 336L668 360Q690 362 700 388Q716 396 714 412L728 440Q752 434 770 452L790 470Q808 470 814 490Q834 500 836 522L842 540Z" fill="#4a2a3e"/>
+        <path d="M506 236L514 246L540 254Q550 244 566 248Q578 252 580 268L600 296Q620 290 636 300L644 312Q660 318 662 336L668 360Q690 362 700 388Q716 396 714 412L728 440Q752 434 770 452L790 470Q808 470 814 490Q834 500 836 522L842 540H612L590 470L566 404L548 338L528 286Z" fill="#2c1826"/>
+        <path d="M262 442L300 444L326 430L284 424Z" fill="#7a4458"/>
+        <path d="M346 352L380 356L392 340L356 330Z" fill="#7a4458"/>
+        <path d="M600 296L626 312L644 312L636 300Z" fill="#1d0f1a"/>
+        <path d="M700 388L716 412L728 440L704 420Z" fill="#1d0f1a"/>
+        <path d="M566 248Q562 236 574 232Q588 232 586 248Q580 256 566 248Z" fill="#3a2033"/>
+        <path d="M398 262L430 252L452 244L446 284L420 300L392 296Z" fill="#6b3a4e"/>
+        <path d="M330 350L372 330L392 360L366 392L328 384Z" fill="#5d3346"/>
+        <path d="M420 410L460 392L478 430L452 460L414 452Z" fill="#5d3346"/>
+        <path d="M566 248L600 296L576 312L552 286Z" fill="#26142a"/>
+        <path d="M644 312L668 360L640 376L620 340Z" fill="#26142a"/>
+        <g class="c3-crack" clip-path="url(#c3-cone)" stroke-width="0">
+          <use href="#c3-veins" stroke="#6e230b" style="--k:1;--a:4px"/>
+          <use href="#c3-veins" stroke="#ff8a1f" style="--k:1;--a:0px" filter="url(#c3-glow)"/>
+          <use href="#c3-veins" stroke="#ffe680" style="--k:.38;--a:0px"/>
+        </g>
+        <path d="M452 244Q482 226 514 246Q484 256 452 244Z" fill="#140c1c"/>
+        <ellipse cx="482" cy="243" rx="25" ry="6.5" fill="#ff8a1f"/>
+        <ellipse cx="482" cy="242" rx="13" ry="3" fill="#ffe15a" stroke="none"/>
+        <!-- intense rim light along the ridge during the eruption -->
+        <g fill="none" stroke="#ffb347" stroke-width="4" stroke-linecap="round" filter="url(#c3-glow)">
+          <path d="M346 352L398 262L430 252L452 244 M514 246L540 254Q550 244 566 248Q578 252 580 268L600 296"/>
+          <path d="M455 247Q482 258 511 248"/>
+        </g>
+      </g>
+
+      <!-- chunky teardrop lava drops -->
+      <g fill="#ffc83d" stroke="#140c1c" stroke-width="2.6" stroke-linejoin="round">
+        <use class="c3-drop" href="#c3-dropShape" style="--d:5.55s;--x:400px;--y:120px;--r:-40deg"/>
+        <use class="c3-drop" href="#c3-dropShape" style="--d:5.6s;--x:560px;--y:110px;--r:35deg"/>
+        <use class="c3-drop" href="#c3-dropShape" style="--d:5.7s;--x:340px;--y:170px;--r:-65deg"/>
+        <use class="c3-drop" href="#c3-dropShape" style="--d:5.75s;--x:626px;--y:160px;--r:60deg"/>
+        <use class="c3-drop" href="#c3-dropShape" style="--d:5.85s;--x:450px;--y:70px;--r:-10deg"/>
+        <use class="c3-drop" href="#c3-dropShape" style="--d:5.9s;--x:520px;--y:80px;--r:15deg"/>
+      </g>
     </g>
-  </g>
+
+    <!-- title, skull and impact share one coordinate group (original logo space, scaled to the banner) -->
+    <g transform="translate(478 170) scale(.786) translate(-478 -270)">
+      <!-- lava blobs that become the letters -->
+      <g fill="#ffb020" stroke="#140c1c" stroke-width="2" stroke-linejoin="round">
+        <use class="c3-blob" href="#c3-dropShape" style="--d:5.95s;--x:196px"/>
+        <use class="c3-blob" href="#c3-dropShape" style="--d:6.03s;--x:290px"/>
+        <use class="c3-blob" href="#c3-dropShape" style="--d:6.11s;--x:382px"/>
+        <use class="c3-blob" href="#c3-dropShape" style="--d:6.19s;--x:478px"/>
+        <use class="c3-blob" href="#c3-dropShape" style="--d:6.27s;--x:536px"/>
+        <use class="c3-blob" href="#c3-dropShape" style="--d:6.35s;--x:626px"/>
+        <use class="c3-blob" href="#c3-dropShape" style="--d:6.43s;--x:720px"/>
+      </g>
+
+      <g class="c3-word" transform="translate(18 0)">
+        <g class="c3-L" style="--d:6.6s"><g transform="translate(165 270) rotate(-6) scale(1.4)"><use href="#c3-gh" class="c3-x1"/><use href="#c3-gh" class="c3-x2"/><use href="#c3-gh" class="c3-o"/><use href="#c3-gh" class="c3-m"/><path class="c3-sh" d="M-4 -90V-66 M-4 -52V-40"/></g></g>
+        <g class="c3-L" style="--d:6.68s"><g transform="translate(259 264) rotate(5) scale(1.4)"><use href="#c3-ga" class="c3-x1"/><use href="#c3-ga" class="c3-x2"/><use href="#c3-ga" class="c3-o"/><use href="#c3-ga" class="c3-m"/><path class="c3-sh" d="M-4 -40Q-3 -54 10 -57"/></g></g>
+        <g class="c3-L" style="--d:6.76s"><g transform="translate(351 268) rotate(-4) scale(1.4)"><use href="#c3-gy" class="c3-x1"/><use href="#c3-gy" class="c3-x2"/><use href="#c3-gy" class="c3-o"/><use href="#c3-gy" class="c3-m"/><path class="c3-sh" d="M-4 -54V-36"/></g></g>
+        <g class="c3-L" style="--d:6.84s"><g transform="translate(460 272) scale(1.4)"><use href="#c3-gi" class="c3-x1"/><use href="#c3-gi" class="c3-x2"/><use href="#c3-gi" class="c3-o"/><use href="#c3-gi" class="c3-m"/><path class="c3-sh" d="M-4 -54V-36"/></g></g>
+        <g class="c3-L" style="--d:6.92s"><g transform="translate(507 266) rotate(-5) scale(1.4)"><use href="#c3-gc" class="c3-x1"/><use href="#c3-gc" class="c3-x2"/><use href="#c3-gc" class="c3-o"/><use href="#c3-gc" class="c3-m"/><path class="c3-sh" d="M-4 -40Q-3 -54 10 -57"/></g></g>
+        <g class="c3-L" style="--d:7s"><g transform="translate(595 270) rotate(6) scale(1.4)"><use href="#c3-ga" class="c3-x1"/><use href="#c3-ga" class="c3-x2"/><use href="#c3-ga" class="c3-o"/><use href="#c3-ga" class="c3-m"/><path class="c3-sh" d="M-4 -40Q-3 -54 10 -57"/></g></g>
+        <g class="c3-L" style="--d:7.08s"><g transform="translate(689 266) rotate(-6) scale(1.4)"><use href="#c3-gn" class="c3-x1"/><use href="#c3-gn" class="c3-x2"/><use href="#c3-gn" class="c3-o"/><use href="#c3-gn" class="c3-m"/><path class="c3-sh" d="M-4 -54V-36"/></g></g>
+      </g>
+
+      <g class="c3-impact" stroke="#ffe15a" stroke-width="5" stroke-linecap="round">
+        <path d="M444 177H424 M512 177H532 M450 149L436 135 M506 149L520 135 M478 125V111"/>
+      </g>
+      <g class="c3-skull"><use href="#c3-skull"/></g>
+    </g>
+
+    <!-- drifting embers for the hold -->
+    <g fill="#ffd23f">
+      <path class="c3-ember" d="M0 -3L2 0L0 3L-2 0Z" style="--d:7.6s;--x:200px;--y:250px"/>
+      <path class="c3-ember" d="M0 -3L2 0L0 3L-2 0Z" style="--d:8s;--x:330px;--y:230px;--t:3.6s"/>
+      <path class="c3-ember" d="M0 -4L2.5 0L0 4L-2.5 0Z" style="--d:8.4s;--x:440px;--y:250px"/>
+      <path class="c3-ember" d="M0 -3L2 0L0 3L-2 0Z" style="--d:7.8s;--x:540px;--y:240px;--t:2.6s"/>
+      <path class="c3-ember" d="M0 -4L2.5 0L0 4L-2.5 0Z" style="--d:8.7s;--x:640px;--y:250px;--t:3.4s"/>
+      <path class="c3-ember" d="M0 -3L2 0L0 3L-2 0Z" style="--d:8.2s;--x:760px;--y:230px"/>
+    </g>
+    </g>
   </g>
 </svg>
