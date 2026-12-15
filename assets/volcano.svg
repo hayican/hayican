@@ -310,7 +310,7 @@
     @keyframes c3-show { to { opacity: 1; } }
 
     .c3-twinkle { transform-box: fill-box; transform-origin: center; animation: c3-twinkle 1.4s ease-in-out var(--d) infinite alternate; }
-    @keyframes c3-twinkle { from { opacity: .35; transform: scale(.6); } to { opacity: 1; transform: scale(1.1); } }
+    @keyframes c3-twinkle { from { opacity: .3; } to { opacity: 1; } }
     .c3-drift { animation: c3-drift 5s ease-in-out infinite alternate; }
     @keyframes c3-drift { to { transform: translateX(14px); } }
 
