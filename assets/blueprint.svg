@@ -1,156 +1,314 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img" aria-labelledby="t">
-  <title id="t">Blueprint of a rocket whose seven parts detach, fly to the center and merge into the word HAYICAN</title>
+  <title id="t">Blueprint of a 7-stage rocket whose parts detach, lock onto drafting guides, and assemble into HAYICAN</title>
   <defs>
-    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d4192"/>
-      <stop offset="1" stop-color="#082a63"/>
+    <radialGradient id="paper" cx="50%" cy="48%" r="70%">
+      <stop offset="0%" stop-color="#0f4aa6" />
+      <stop offset="58%" stop-color="#0a367d" />
+      <stop offset="100%" stop-color="#051e4a" />
+    </radialGradient>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#7dd3fc" stop-opacity=".22" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
     </linearGradient>
     <pattern id="minor" width="10" height="10" patternUnits="userSpaceOnUse">
-      <path d="M10 0H0V10" fill="none" stroke="#fff" stroke-opacity=".05"/>
+      <path d="M10 0H0V10" fill="none" stroke="#bae6fd" stroke-opacity=".055" stroke-width=".8" />
     </pattern>
     <pattern id="major" width="50" height="50" patternUnits="userSpaceOnUse">
-      <path d="M50 0H0V50" fill="none" stroke="#fff" stroke-opacity=".11"/>
+      <path d="M50 0H0V50" fill="none" stroke="#bae6fd" stroke-opacity=".13" stroke-width="1" />
+      <path d="M47 50H53 M50 47V53" fill="none" stroke="#e0f2fe" stroke-opacity=".22" stroke-width=".9" />
     </pattern>
-    <!-- the final word: one <text> per letter so each piece lands exactly on its letter -->
-    <g id="word" font-size="84" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Courier New',monospace">
-      <text x="210" y="220">H</text>
-      <text x="290" y="220">A</text>
-      <text x="370" y="220">Y</text>
-      <text x="450" y="220">I</text>
-      <text x="530" y="220">C</text>
-      <text x="610" y="220">A</text>
-      <text x="690" y="220">N</text>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#93c5fd" stroke-opacity=".22" stroke-width="1" />
+    </pattern>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="900" height="380" rx="10" />
+    </clipPath>
+
+    
+    <path id="ch-H" d="M-26 -23 L-19 -30 H-15 V30 H-26 Z M15 -30 H26 V23 L19 30 H15 Z M-11 -5.5 H11 V5.5 H-11 Z" />
+    <path id="ch-A" d="M-26 30 V-14 L-10 -30 H10 L26 -14 V30 H15 V-9.5 L5.5 -19 H-5.5 L-15 -9.5 V30 Z M-11 4 H11 V15 H-11 Z" />
+    <path id="ch-Y" d="M-26 -30 H-12.5 V-24 L0 -7.5 L12.5 -24 V-30 H26 V-23 L5.5 4 V30 H-5.5 V4 L-26 -23 Z" />
+    <path id="ch-I" d="M-18 -25 L-13 -30 H18 V-19 H-18 Z M-18 19 H18 V25 L13 30 H-18 Z M-5.5 -15 H5.5 V15 H-5.5 Z" />
+    <path id="ch-C" d="M21 -30 L26 -25 V-19 H-7.5 L-15 -11.5 V11.5 L-7.5 19 H26 V25 L21 30 H-12 L-26 16 V-16 L-12 -30 Z" />
+    <path id="ch-N" d="M-26 30 V-24 L-20 -30 H-13 L15 12 V-30 H26 V24 L20 30 H13 L-15 -12 V30 Z" />
+
+    
+    <g id="word">
+      <use href="#ch-H" transform="translate(210,188)" />
+      <use href="#ch-A" transform="translate(290,188)" />
+      <use href="#ch-Y" transform="translate(370,188)" />
+      <use href="#ch-I" transform="translate(450,188)" />
+      <use href="#ch-C" transform="translate(530,188)" />
+      <use href="#ch-A" transform="translate(610,188)" />
+      <use href="#ch-N" transform="translate(690,188)" />
+    </g>
+
+    
+    <g id="reticle" fill="none" stroke="#38bdf8" stroke-width="1.3">
+      <path d="M-32 -23V-35H-20 M20 -35H32V-23 M-32 23V35H-20 M20 35H32V23" />
+      <path d="M-5 0H5 M0 -5V5" stroke-opacity=".7" />
     </g>
   </defs>
+
   <style>
-    .tx { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Courier New", monospace; fill: #dbeafe; }
-    .d  { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
-          stroke-dasharray: 1; stroke-dashoffset: 1;
-          animation: draw var(--l, 1.2s) ease-out var(--t, 0s) forwards; }
-    .th { stroke: #93c5fd; stroke-width: 1; }
-    .f  { opacity: 0; animation: fade .7s ease-out var(--t, 0s) forwards; }
-    .cl { fill: none; stroke: #93c5fd; stroke-width: 1; stroke-dasharray: 14 3 2 3; opacity: 0; animation: fade 1s ease-out var(--t, 2.6s) forwards; }
-    .s  { font-size: 11px; fill: #93c5fd; }
-    .ann { animation: out .6s ease-in 4s forwards; }
+    .tx  { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Courier New", monospace; fill: #e0f2fe; }
+    .s   { font-size: 10px; fill: #93c5fd; letter-spacing: .6px; }
+    .xs  { font-size: 8.5px; fill: #7dd3fc; letter-spacing: .8px; }
+    .d   { fill: none; stroke: #ffffff; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+           stroke-dasharray: 1; stroke-dashoffset: 1;
+           animation: draw var(--l, 1.1s) ease-out var(--t, 0s) forwards; }
+    .th  { stroke: #93c5fd; stroke-width: 1; }
+    .cy  { stroke: #38bdf8; stroke-width: 1; }
+    .f   { opacity: 0; animation: fade .65s ease-out var(--t, 0s) forwards; }
+    .cl  { fill: none; stroke: #7dd3fc; stroke-width: .9; stroke-dasharray: 12 3 2 3; opacity: 0;
+           animation: fade .9s ease-out var(--t, 2.3s) forwards; }
+    .ann { animation: out .55s ease-in 4.05s forwards; }
 
-    /* the seven parts */
-    .p  { fill: #fff; fill-opacity: 0; transform-box: fill-box; transform-origin: center;
-          animation: fly 2.6s linear var(--s) forwards; }
-    .p .d { fill: #fff; }
+    /* Rocket parts */
+    .p   { transform-box: fill-box; transform-origin: center;
+           animation: fly 2.45s linear var(--s) forwards; }
+    .hull { fill: #ffffff; fill-opacity: 0;
+            animation: draw var(--l, 1.1s) ease-out var(--t, 0s) forwards,
+                       hullFill 2.45s linear var(--s) forwards; }
+    .hatched { fill: url(#hatch); opacity: 0;
+               animation: fade .6s ease-out var(--t, 2.4s) forwards; }
 
-    /* final word */
-    .w  { fill: #fff; opacity: 0; animation: fade .4s ease-out calc(var(--s) + 2.2s) forwards; }
-    .g1 { fill: #ff4d6d; opacity: 0; mix-blend-mode: screen; animation: glitch1 9s steps(1) 7.6s infinite; }
-    .g2 { fill: #22d3ee; opacity: 0; mix-blend-mode: screen; animation: glitch2 9s steps(1) 7.6s infinite; }
-    .cap { font-size: 15px; letter-spacing: 1px; text-anchor: middle; }
+    /* Typography drafting guides &amp; lock-on reticles */
+    .gd  { fill: none; stroke: #7dd3fc; stroke-opacity: .35; stroke-width: 1;
+           stroke-dasharray: 6 4; opacity: 0;
+           animation: fade .6s ease-out var(--t, 5.5s) forwards; }
+    .ret { opacity: 0; transform-origin: 0 0;
+           animation: lock .7s ease-out calc(var(--s) + 1.95s) forwards; }
+
+    /* Final assembled custom vector letters */
+    .w   { fill: #ffffff; opacity: 0; transform-origin: 0 0;
+           animation: snapIn .4s cubic-bezier(.2,.9,.3,1.2) calc(var(--s) + 2.05s) forwards; }
+    .wGlow { fill: #38bdf8; opacity: 0; filter: url(#glow);
+             animation: fade .8s ease-out 6.65s forwards; }
+    .g1  { fill: #fb7185; opacity: 0; mix-blend-mode: screen; animation: glitch1 8.5s steps(1) 8s infinite; }
+    .g2  { fill: #22d3ee; opacity: 0; mix-blend-mode: screen; animation: glitch2 8.5s steps(1) 8s infinite; }
+    .cap { font-size: 11.5px; letter-spacing: 3.2px; text-anchor: middle; fill: #bae6fd; }
+    .scan { opacity: 0; animation: sweep 1.3s ease-in-out 6.85s forwards; }
 
     @keyframes fade { to { opacity: 1; } }
     @keyframes out  { to { opacity: 0; } }
     @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes hullFill {
+      0%, 34%   { fill-opacity: 0; }
+      82%, 100% { fill-opacity: .92; }
+    }
     @keyframes fly {
-      0%   { transform: translate(0,0) scale(1); fill-opacity: 0; opacity: 1; animation-timing-function: ease-out; }
-      18%  { transform: translate(var(--ex),var(--ey)) scale(1); fill-opacity: 0; }
-      30%  { transform: translate(var(--ex),var(--ey)) scale(1); fill-opacity: 0; animation-timing-function: cubic-bezier(.7,0,.25,1); }
-      85%  { transform: translate(var(--dx),var(--dy)) scale(.45); fill-opacity: .85; opacity: 1; }
-      100% { transform: translate(var(--dx),var(--dy)) scale(.45); fill-opacity: 1; opacity: 0; }
+      0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; animation-timing-function: ease-out; }
+      20%  { transform: translate(var(--ex), var(--ey)) rotate(var(--er, 0deg)) scale(1.03); opacity: 1; }
+      32%  { transform: translate(var(--ex), var(--ey)) rotate(var(--er, 0deg)) scale(1.03); opacity: 1;
+             animation-timing-function: cubic-bezier(.72, 0, .22, 1); }
+      84%  { transform: translate(var(--dx), var(--dy)) rotate(0deg) scale(.42); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(0deg) scale(.34); opacity: 0; }
+    }
+    @keyframes lock {
+      0%   { opacity: 0; transform: scale(1.3); }
+      35%  { opacity: .95; transform: scale(1); }
+      100% { opacity: 0; transform: scale(.92); }
+    }
+    @keyframes snapIn {
+      0%   { opacity: 0; transform: scale(1.12); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes sweep {
+      0%   { opacity: 0; transform: translateX(-120px); }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { opacity: 0; transform: translateX(920px); }
     }
     @keyframes glitch1 {
-      0%   { opacity: 1; transform: translate(-5px, 0); }
-      3%   { opacity: 1; transform: translate(4px, 1px); }
-      6%   { opacity: 1; transform: translate(-3px, -1px); }
-      9%   { opacity: 1; transform: translate(2px, 0); }
-      11%,100% { opacity: 0; transform: translate(0, 0); }
+      0%     { opacity: .85; transform: translate(-4px, 0); }
+      2.5%   { opacity: .85; transform: translate(3px, 1px); }
+      5%     { opacity: .85; transform: translate(-2px, -1px); }
+      7.5%   { opacity: .85; transform: translate(2px, 0); }
+      9%,100%{ opacity: 0; transform: translate(0, 0); }
     }
     @keyframes glitch2 {
-      0%   { opacity: 1; transform: translate(5px, 0); }
-      3%   { opacity: 1; transform: translate(-4px, -1px); }
-      6%   { opacity: 1; transform: translate(3px, 1px); }
-      9%   { opacity: 1; transform: translate(-2px, 0); }
-      11%,100% { opacity: 0; transform: translate(0, 0); }
+      0%     { opacity: .85; transform: translate(4px, 0); }
+      2.5%   { opacity: .85; transform: translate(-3px, -1px); }
+      5%     { opacity: .85; transform: translate(2px, 1px); }
+      7.5%   { opacity: .85; transform: translate(-2px, 0); }
+      9%,100%{ opacity: 0; transform: translate(0, 0); }
     }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
-      .p, .ann, .cl { display: none; }
-      .w, .f, .d { opacity: 1 !important; stroke-dashoffset: 0 !important; }
-      .g1, .g2 { opacity: 0 !important; }
+      .p, .ann, .cl, .ret, .scan { display: none; }
+      .w, .f, .d, .gd { opacity: 1 !important; stroke-dashoffset: 0 !important; transform: none !important; }
+      .g1, .g2, .wGlow { opacity: 0 !important; }
     }
   </style>
 
-  <!-- paper -->
-  <rect width="900" height="380" rx="8" fill="url(#paper)"/>
-  <rect class="f" style="--t:.1s" width="900" height="380" rx="8" fill="url(#minor)"/>
-  <rect class="f" style="--t:.1s" width="900" height="380" rx="8" fill="url(#major)"/>
-  <rect class="d" style="--t:.3s;--l:1.4s" pathLength="1" x="8" y="8" width="884" height="364" rx="4"/>
-  <rect class="d th" style="--t:.5s;--l:1.4s" pathLength="1" x="20" y="20" width="860" height="340"/>
+  <g clip-path="url(#frameClip)">
+    
+    <rect width="900" height="380" fill="url(#paper)" />
+    <rect class="f" style="--t:.1s" width="900" height="380" fill="url(#minor)" />
+    <rect class="f" style="--t:.15s" width="900" height="380" fill="url(#major)" />
 
-  <!-- annotations (fade out when the parts detach) -->
-  <g class="ann">
-    <path class="cl" d="M450 24V350"/>
-    <path class="cl" d="M392 130H508 M392 190H508 M392 250H508 M392 300H508"/>
-    <text class="tx s f" style="--t:2.8s" x="34" y="42">FIG. 02 - ASSEMBLY</text>
-    <text class="tx s f" style="--t:2.9s" x="866" y="350" text-anchor="end">SHEET 1 / 1</text>
+    
+    <rect class="d" style="--t:.2s;--l:1.3s" pathLength="1" x="8" y="8" width="884" height="364" rx="5" />
+    <rect class="d th" style="--t:.35s;--l:1.3s" pathLength="1" x="18" y="18" width="864" height="344" />
 
-    <path class="d th" style="--t:2.4s;--l:.9s" pathLength="1" d="M300 30H318 M300 335H318 M310 30V335 M307 36L310 30L313 36 M307 329L310 335L313 329"/>
-    <text class="tx s f" style="--t:3.2s" transform="translate(300 183) rotate(-90)" text-anchor="middle">305 mm</text>
-
-    <g class="tx s f" style="--t:3.3s">
-      <path d="M466 60H560 M490 160H560 M490 220H560 M490 275H560 M484 330H560 M520 300H560 M380 300H340" stroke="#93c5fd" stroke-width="1" fill="none"/>
-      <text class="tx s" x="568" y="64">01 NOSE CONE</text>
-      <text class="tx s" x="568" y="164">02 FUSELAGE</text>
-      <text class="tx s" x="568" y="224">03 CABIN</text>
-      <text class="tx s" x="568" y="279">04 TANK</text>
-      <text class="tx s" x="568" y="334">05 ENGINE</text>
-      <text class="tx s" x="568" y="304">06 FIN</text>
-      <text class="tx s" x="336" y="304" text-anchor="end">06 FIN</text>
+    
+    <g class="f" style="--t:.7s" stroke="#93c5fd" stroke-opacity=".45" stroke-width="1" fill="none">
+      <path d="M100 18v5 M200 18v5 M300 18v5 M400 18v5 M450 18v8 M500 18v5 M600 18v5 M700 18v5 M800 18v5" />
+      <path d="M100 362v-5 M200 362v-5 M300 362v-5 M400 362v-5 M450 362v-8 M500 362v-5 M600 362v-5" />
+      <path d="M18 100h5 M18 190h8 M18 280h5 M882 100h-5 M882 190h-8 M882 280h-5" />
+      <path d="M26 26h10 M26 26v10 M874 26h-10 M874 26v10 M26 354h10 M26 354v-10" />
     </g>
-  </g>
 
-  <!-- 1. left fin -> H -->
-  <g class="p" style="--s:4.2s;--ex:-22px;--ey:8px;--dx:-179px;--dy:-101px">
-    <path class="d" style="--t:2.6s;--l:.9s" pathLength="1" d="M410 250L368 312V332L410 300Z"/>
-  </g>
-  <!-- 2. nose cone -> A -->
-  <g class="p" style="--s:4.25s;--ex:0px;--ey:-26px;--dx:-160px;--dy:110px">
-    <path class="d" style="--t:.9s;--l:1.2s" pathLength="1" d="M450 30C470 60 490 100 490 130H410C410 100 430 60 450 30Z"/>
-    <path class="d th" style="--t:1.8s;--l:.6s" pathLength="1" d="M432 100H468"/>
-  </g>
-  <!-- 3. upper fuselage -> Y -->
-  <g class="p" style="--s:4.3s;--ex:0px;--ey:-14px;--dx:-80px;--dy:30px">
-    <rect class="d" style="--t:1.3s;--l:1s" pathLength="1" x="410" y="130" width="80" height="60"/>
-    <path class="d th" style="--t:2.1s;--l:.6s" pathLength="1" d="M430 130V190 M470 130V190"/>
-  </g>
-  <!-- 4. cabin with porthole -> I -->
-  <g class="p" style="--s:4.35s;--ex:0px;--ey:0px;--dx:0px;--dy:-30px">
-    <rect class="d" style="--t:1.7s;--l:1s" pathLength="1" x="410" y="190" width="80" height="60"/>
-    <circle class="d" style="--t:2.3s;--l:.7s" pathLength="1" cx="450" cy="220" r="14"/>
-    <circle class="d th" style="--t:2.6s;--l:.5s" pathLength="1" cx="450" cy="220" r="9"/>
-  </g>
-  <!-- 5. tank -> C -->
-  <g class="p" style="--s:4.4s;--ex:0px;--ey:14px;--dx:80px;--dy:-85px">
-    <rect class="d" style="--t:2s;--l:1s" pathLength="1" x="410" y="250" width="80" height="50"/>
-    <path class="d th" style="--t:2.8s;--l:.6s" pathLength="1" d="M410 262H490 M410 288H490"/>
-  </g>
-  <!-- 6. engine nozzle -> A -->
-  <g class="p" style="--s:4.45s;--ex:0px;--ey:26px;--dx:160px;--dy:-127px">
-    <path class="d" style="--t:2.4s;--l:.9s" pathLength="1" d="M425 300H475L485 335H415Z"/>
-    <path class="d th" style="--t:3s;--l:.5s" pathLength="1" d="M432 316H468"/>
-  </g>
-  <!-- 7. right fin -> N -->
-  <g class="p" style="--s:4.5s;--ex:22px;--ey:8px;--dx:179px;--dy:-101px">
-    <path class="d" style="--t:2.7s;--l:.9s" pathLength="1" d="M490 250L532 312V332L490 300Z"/>
-  </g>
+    
+    <g class="f" style="--t:.9s">
+      <text class="tx xs" x="34" y="38">DWG NO. HYC-07 // MODULAR ASSEMBLY</text>
+      <text class="tx xs" x="866" y="38" text-anchor="end">SCALE 1:24  |  UNIT: MM</text>
 
-  <!-- the word -->
-  <use href="#word" class="g1"/>
-  <use href="#word" class="g2"/>
-  <g class="w" style="--s:4.2s"><text x="210" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">H</text></g>
-  <g class="w" style="--s:4.25s"><text x="290" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">A</text></g>
-  <g class="w" style="--s:4.3s"><text x="370" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">Y</text></g>
-  <g class="w" style="--s:4.35s"><text x="450" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">I</text></g>
-  <g class="w" style="--s:4.4s"><text x="530" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">C</text></g>
-  <g class="w" style="--s:4.45s"><text x="610" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">A</text></g>
-  <g class="w" style="--s:4.5s"><text x="690" y="220" font-size="84" font-weight="700" text-anchor="middle" class="tx" style="fill:inherit">N</text></g>
+      
+      <g transform="translate(34, 336)" stroke="#93c5fd" stroke-width="1" fill="none" opacity=".75">
+        <path d="M0 -8 L18 -13 V13 L0 8 Z" />
+        <circle cx="38" cy="0" r="11" />
+        <circle cx="38" cy="0" r="6" />
+        <path d="M-4 0H54 M38 -15V15" stroke-dasharray="4 2" stroke-opacity=".6" />
+      </g>
+      <text class="tx xs" x="98" y="340" opacity=".75">3RD ANGLE PROJ.</text>
 
-  <path class="d th" style="--t:7s;--l:1s" pathLength="1" d="M210 252H690"/>
-  <text class="tx cap f" style="--t:7.3s" x="450" y="282">IT student - web &amp; mobile developer</text>
+      
+      <g transform="translate(678, 310)">
+        <rect x="0" y="0" width="204" height="52" fill="#06214f" fill-opacity=".65" stroke="#93c5fd" stroke-width="1" />
+        <path d="M0 19H204 M0 36H204 M118 19V52" stroke="#93c5fd" stroke-width=".9" fill="none" />
+        <text class="tx xs" x="8" y="13">PROJECT: HAYICAN // PROFILE</text>
+        <text class="tx xs" x="8" y="31">PARTS: 07</text>
+        <text class="tx xs" x="126" y="31">REV: 2.1</text>
+        <text class="tx xs" x="8" y="47">STATUS: ACTIVE</text>
+        <text class="tx xs" x="126" y="47">SHEET: 1/1</text>
+      </g>
+    </g>
+
+    
+    <g class="ann">
+      <path class="cl" d="M450 22V354" />
+      <path class="cl" d="M388 126H512 M388 182H512 M388 244H512 M388 294H512" />
+      <path class="cl" style="--t:2.7s" d="M422 338L410 356 M478 338L490 356 M436 338L430 354 M464 338L470 354" />
+
+      <path class="d th" style="--t:2.2s;--l:.9s" pathLength="1" d="M294 28H314 M294 338H314 M304 28V338 M301 34L304 28L307 34 M301 332L304 338L307 332" />
+      <text class="tx s f" style="--t:2.9s" transform="translate(295 183) rotate(-90)" text-anchor="middle">310.0 mm</text>
+
+      <path class="d th" style="--t:2.4s;--l:.7s" pathLength="1" d="M410 64V52 M490 64V52 M410 56H428 M472 56H490" />
+      <text class="tx xs f" style="--t:2.95s" x="498" y="59">Ø 80</text>
+
+      <g class="f" style="--t:3s">
+        <g stroke="#93c5fd" stroke-width="1" fill="none">
+          <path d="M476 84H568 M496 154H568 M490 213H568 M490 269H568 M482 320H568 M524 294H568 M376 294H332" />
+        </g>
+        <g fill="#38bdf8">
+          <circle cx="476" cy="84" r="2.2" /><circle cx="496" cy="154" r="2.2" />
+          <circle cx="490" cy="213" r="2.2" /><circle cx="490" cy="269" r="2.2" />
+          <circle cx="482" cy="320" r="2.2" /><circle cx="524" cy="294" r="2.2" />
+          <circle cx="376" cy="294" r="2.2" />
+        </g>
+        <text class="tx s" x="574" y="87">01 FAIRING / NOSE</text>
+        <text class="tx s" x="574" y="157">02 AVIONICS BAY</text>
+        <text class="tx s" x="574" y="216">03 CREW MODULE</text>
+        <text class="tx s" x="574" y="272">04 CRYO TANK</text>
+        <text class="tx s" x="574" y="297">05 STBD FIN</text>
+        <text class="tx s" x="574" y="323">06 BELL NOZZLE</text>
+        <text class="tx s" x="326" y="297" text-anchor="end">07 PORT FIN</text>
+      </g>
+    </g>
+
+    
+    <g class="p" style="--s:4.3s;--ex:-28px;--ey:10px;--er:-10deg;--dx:-176px;--dy:-99px">
+      <path class="hatched" style="--t:2.6s" d="M410 244L366 296L362 330H374L410 300Z" />
+      <path class="d hull" style="--t:2.35s;--l:.9s" pathLength="1" d="M410 244L366 296L362 330H374L410 300Z" />
+      <path class="d th" style="--t:2.7s;--l:.6s" pathLength="1" d="M410 268L370 314 M392 288V315 M363 310H374" />
+    </g>
+
+    <g class="p" style="--s:4.36s;--ex:0px;--ey:-26px;--er:-5deg;--dx:-160px;--dy:111px">
+      <path class="hatched" style="--t:1.6s" d="M450 44C472 68 490 98 490 126H410C410 98 428 68 450 44Z" />
+      <path class="d hull" style="--t:.75s;--l:1.1s" pathLength="1" d="M450 44C472 68 490 98 490 126H410C410 98 428 68 450 44Z" />
+      <path class="d" style="--t:1.1s;--l:.5s" pathLength="1" d="M450 28V44 M445 36H455" />
+      <path class="d th" style="--t:1.55s;--l:.65s" pathLength="1" d="M433 84H467 M418 106H482 M450 44V126" />
+    </g>
+
+    <g class="p" style="--s:4.42s;--ex:-10px;--ey:-14px;--er:7deg;--dx:-80px;--dy:34px">
+      <rect class="d hull" style="--t:1.15s;--l:1s" pathLength="1" x="410" y="126" width="80" height="56" />
+      <path class="d" style="--t:1.7s;--l:.5s" pathLength="1" d="M404 148H410V160H404Z M490 148H496V160H490Z" />
+      <path class="d th" style="--t:1.85s;--l:.7s" pathLength="1" d="M426 126V182 M474 126V182 M426 126L474 182 M474 126L426 182" />
+    </g>
+
+    <g class="p" style="--s:4.48s;--ex:0px;--ey:-4px;--er:0deg;--dx:0px;--dy:-25px">
+      <rect class="d hull" style="--t:1.5s;--l:1s" pathLength="1" x="410" y="182" width="80" height="62" />
+      <circle class="d" style="--t:2.05s;--l:.7s" pathLength="1" cx="450" cy="213" r="17" />
+      <circle class="d th" style="--t:2.35s;--l:.55s" pathLength="1" cx="450" cy="213" r="11" />
+      <path class="d th" style="--t:2.55s;--l:.55s" pathLength="1" d="M443 207L449 201 M410 194H424 M476 194H490 M410 232H424 M476 232H490" />
+    </g>
+
+    <g class="p" style="--s:4.54s;--ex:10px;--ey:14px;--er:-7deg;--dx:80px;--dy:-81px">
+      <path class="hatched" style="--t:2.3s" d="M410 256H490V282H410Z" />
+      <rect class="d hull" style="--t:1.85s;--l:1s" pathLength="1" x="410" y="244" width="80" height="50" />
+      <path class="d th" style="--t:2.45s;--l:.65s" pathLength="1" d="M410 256H490 M410 282H490 M430 244V294 M470 244V294 M430 269Q450 255 470 269Q450 283 430 269" />
+    </g>
+
+    <g class="p" style="--s:4.6s;--ex:0px;--ey:26px;--er:5deg;--dx:160px;--dy:-128px">
+      <path class="d hull" style="--t:2.2s;--l:.95s" pathLength="1" d="M428 294H472L466 306C478 314 484 326 486 338H414C416 326 422 314 434 306Z" />
+      <path class="d th" style="--t:2.75s;--l:.6s" pathLength="1" d="M434 306H466 M422 322H478 M450 306V338 M437 306L429 338 M463 306L471 338" />
+    </g>
+
+    <g class="p" style="--s:4.66s;--ex:28px;--ey:10px;--er:10deg;--dx:176px;--dy:-99px">
+      <path class="hatched" style="--t:2.65s" d="M490 244L534 296L538 330H526L490 300Z" />
+      <path class="d hull" style="--t:2.45s;--l:.9s" pathLength="1" d="M490 244L534 296L538 330H526L490 300Z" />
+      <path class="d th" style="--t:2.8s;--l:.6s" pathLength="1" d="M490 268L530 314 M508 288V315 M526 310H537" />
+    </g>
+
+    
+    <g class="gd" style="--t:5.65s">
+      <line x1="154" y1="158" x2="746" y2="158" />
+      <line x1="154" y1="218" x2="746" y2="218" />
+      <path d="M210 150v8 M290 150v8 M370 150v8 M450 150v8 M530 150v8 M610 150v8 M690 150v8" />
+      <path d="M210 218v8 M290 218v8 M370 218v8 M450 218v8 M530 218v8 M610 218v8 M690 218v8" />
+    </g>
+    <g class="f" style="--t:6.1s">
+      <path d="M164 158V218 M160 158H168 M160 218H168" stroke="#7dd3fc" stroke-opacity=".5" stroke-width="1" />
+      <text class="tx xs" transform="translate(157 188) rotate(-90)" text-anchor="middle" opacity=".7">60px</text>
+    </g>
+
+    
+    <g transform="translate(210,188)"><use href="#reticle" class="ret" style="--s:4.3s" /></g>
+    <g transform="translate(290,188)"><use href="#reticle" class="ret" style="--s:4.36s" /></g>
+    <g transform="translate(370,188)"><use href="#reticle" class="ret" style="--s:4.42s" /></g>
+    <g transform="translate(450,188)"><use href="#reticle" class="ret" style="--s:4.48s" /></g>
+    <g transform="translate(530,188)"><use href="#reticle" class="ret" style="--s:4.54s" /></g>
+    <g transform="translate(610,188)"><use href="#reticle" class="ret" style="--s:4.6s" /></g>
+    <g transform="translate(690,188)"><use href="#reticle" class="ret" style="--s:4.66s" /></g>
+
+    
+    <use href="#word" class="wGlow" />
+    <use href="#word" class="g1" />
+    <use href="#word" class="g2" />
+    <g transform="translate(210,188)"><use href="#ch-H" class="w" style="--s:4.3s" /></g>
+    <g transform="translate(290,188)"><use href="#ch-A" class="w" style="--s:4.36s" /></g>
+    <g transform="translate(370,188)"><use href="#ch-Y" class="w" style="--s:4.42s" /></g>
+    <g transform="translate(450,188)"><use href="#ch-I" class="w" style="--s:4.48s" /></g>
+    <g transform="translate(530,188)"><use href="#ch-C" class="w" style="--s:4.54s" /></g>
+    <g transform="translate(610,188)"><use href="#ch-A" class="w" style="--s:4.6s" /></g>
+    <g transform="translate(690,188)"><use href="#ch-N" class="w" style="--s:4.66s" /></g>
+
+    
+    <path class="d cy" style="--t:6.8s;--l:.9s" pathLength="1" d="M184 246H716" />
+    <text class="tx cap f" style="--t:7.1s" x="450" y="274">IT STUDENT  //  WEB &amp; MOBILE DEVELOPER</text>
+
+    
+    <rect class="scan" x="0" y="0" width="110" height="380" fill="url(#scanGrad)" />
+  </g>
 </svg>
