@@ -69,11 +69,28 @@
     <path id="gn" d="M0 -62V0 M0 -38Q0 -62 22 -62Q44 -62 44 -38V0 M44 0V22"/>
 
     <!-- cel-shaded cartoon smoke puff: outline, warm underside, body, highlight -->
+    <path id="smokeShape" d="M-26 8C-34 6 -34 -6 -25 -8C-26 -20 -12 -26 -4 -18C0 -30 20 -30 22 -16C32 -18 36 -4 28 2C32 10 22 16 14 12C8 18 -4 18 -8 12C-14 16 -24 14 -26 8Z"/>
+    <!-- one merged cloud silhouette: outlined glow base, body shifted up, one highlight -->
     <g id="smoke">
-      <g fill="#140c1c"><circle r="17.5"/><circle cx="16" cy="-7" r="14.5"/><circle cx="-14" cy="-3" r="12.5"/></g>
-      <g fill="#c2683a"><circle r="14"/><circle cx="16" cy="-7" r="11"/><circle cx="-14" cy="-3" r="9"/></g>
-      <g fill="#6d6688"><circle cy="-4" r="13"/><circle cx="16" cy="-10" r="10"/><circle cx="-14" cy="-6" r="8"/></g>
-      <g fill="#8f88ab"><circle cx="-4" cy="-9" r="6"/><circle cx="13" cy="-14" r="4.5"/></g>
+      <use href="#smokeShape" fill="#e07a3f" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round"/>
+      <use href="#smokeShape" fill="#5f5880" transform="translate(0 -4) scale(.93)"/>
+      <path d="M-14 -12C-12 -18 -6 -19 -3 -14 M6 -20C12 -24 18 -22 19 -17" fill="none" stroke="#8f88ab" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <!-- tapering lava veins; width per segment, scaled per layer by the k/a custom properties on each use -->
+    <g id="veins" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M474 248Q462 276 474 300" style="stroke-width:calc(10px * var(--k) + var(--a))"/>
+      <path d="M474 300Q486 322 468 350" style="stroke-width:calc(6.5px * var(--k) + var(--a))"/>
+      <path d="M468 350Q456 372 470 404" style="stroke-width:calc(3.5px * var(--k) + var(--a))"/>
+      <path d="M474 300Q496 312 506 340" style="stroke-width:calc(4.5px * var(--k) + var(--a))"/>
+      <path d="M506 340Q512 356 510 372" style="stroke-width:calc(2.2px * var(--k) + var(--a))"/>
+      <path d="M468 350Q446 360 432 388" style="stroke-width:calc(3px * var(--k) + var(--a))"/>
+      <path d="M500 250Q514 276 508 300" style="stroke-width:calc(8.5px * var(--k) + var(--a))"/>
+      <path d="M508 300Q502 318 522 344" style="stroke-width:calc(5.5px * var(--k) + var(--a))"/>
+      <path d="M522 344Q538 366 532 414" style="stroke-width:calc(3px * var(--k) + var(--a))"/>
+      <path d="M522 344Q548 350 562 378" style="stroke-width:calc(2.4px * var(--k) + var(--a))"/>
+      <path d="M440 262Q414 286 410 306" style="stroke-width:calc(5px * var(--k) + var(--a))"/>
+      <path d="M410 306Q400 332 404 354" style="stroke-width:calc(3.2px * var(--k) + var(--a))"/>
+      <path d="M404 354Q410 372 394 398" style="stroke-width:calc(2px * var(--k) + var(--a))"/>
     </g>
     <!-- Cartoon Network style cloud; the orange underside shows below the indigo body -->
     <g id="cloud">
@@ -116,7 +133,7 @@
     .crack { animation: pulse 1s ease-in-out infinite alternate; }
     @keyframes pulse { from { opacity: .55; } to { opacity: 1; } }
     .puff { opacity: 0; animation: puff 2.2s ease-out var(--d) infinite; }
-    @keyframes puff { 0% { opacity: 0; transform: translate(480px,236px) scale(.4); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--x),110px) scale(1.5); } }
+    @keyframes puff { 0% { opacity: 1; transform: translate(480px,236px) scale(.35); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x),100px) scale(1.5); } }
 
     /* ---------- scene 1 (0-3s): wide shot, push in on the peak, the slip, dive into the crater ---------- */
     .cam { transform-origin: 478px 246px; animation: cam 3s forwards; }
@@ -134,13 +151,13 @@
       40%  { transform: translate(398px,262px); }
       46%  { transform: translate(440px,253px); }
       48%  { transform: translate(452px,244px); animation-timing-function: ease-out; }
-      52%  { transform: translate(452px,214px); animation-timing-function: ease-in; }
+      52%  { transform: translate(452px,226px); animation-timing-function: ease-in; }
       56%  { transform: translate(452px,244px); animation-timing-function: ease-out; }
-      59%  { transform: translate(452px,228px); animation-timing-function: ease-in; }
+      59%  { transform: translate(452px,236px); animation-timing-function: ease-in; }
       62%  { transform: translate(452px,244px); }
       65%  { transform: translate(456px,244px) rotate(-20deg); animation-timing-function: ease-out; }
-      70%  { transform: translate(462px,206px) rotate(-95deg); }
-      78%  { transform: translate(464px,202px) rotate(-100deg); animation-timing-function: ease-in; }
+      70%  { transform: translate(462px,222px) rotate(-95deg); }
+      78%  { transform: translate(464px,218px) rotate(-100deg); animation-timing-function: ease-in; }
       84%  { transform: translate(478px,250px) rotate(-200deg) scale(.8); opacity: 1; }
       86%, 100% { transform: translate(479px,258px) rotate(-220deg) scale(.5); opacity: 0; }
     }
@@ -263,6 +280,9 @@
     <use href="#star4" x="700" y="140" class="twinkle" style="--d:1.1s"/>
     <use href="#star4" x="905" y="40"  class="twinkle" style="--d:.7s"/>
     <use href="#star4" x="150" y="190" class="twinkle" style="--d:1.3s"/>
+    <g transform="translate(400 70) scale(1.9)"><use href="#star4" class="twinkle" style="--d:.2s"/></g>
+    <g transform="translate(560 30) scale(1.6)"><use href="#star4" class="twinkle" style="--d:.8s"/></g>
+    <g transform="translate(250 150) scale(1.7)"><use href="#star4" class="twinkle" style="--d:1.2s"/></g>
     <g fill="#fff4cf"><circle cx="120" cy="90" r="1.5"/><circle cx="270" cy="70" r="1.2"/><circle cx="450" cy="40" r="1.5"/><circle cx="530" cy="120" r="1.2"/><circle cx="660" cy="30" r="1.4"/><circle cx="880" cy="170" r="1.2"/><circle cx="40" cy="160" r="1.2"/></g>
     <!-- crescent moon -->
     <circle cx="812" cy="92" r="38" fill="#140c1c" mask="url(#crescent)"/>
@@ -277,9 +297,10 @@
       <g class="drift"><use href="#cloud" transform="translate(110 150) scale(.9)"/></g>
       <g class="drift" style="animation-delay:-2s"><use href="#cloud" transform="translate(640 175) scale(1.05)"/></g>
       <use href="#cloud" transform="translate(300 90) scale(.6)"/>
-      <path d="M-20 400L40 330L80 350L130 290L170 320L215 270L260 330L300 300L340 360L380 330L420 380L540 380L580 330L620 350L660 290L700 320L740 260L790 310L830 285L880 330L920 300L980 340V540H-20Z" fill="#171b2e" stroke="#0b0d18" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M-20 450L30 400L70 420L120 370L160 400L200 380L240 420L300 440L660 440L700 400L740 420L790 370L830 395L870 360L920 400L980 380V540H-20Z" fill="#22253d" stroke="#0b0d18" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M130 290L150 318L170 320 M740 260L760 300L790 310 M660 290L672 320" fill="none" stroke="#2a2f4d" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-20 400Q10 352 40 336L52 344Q66 330 84 338Q104 300 128 292Q138 296 146 312L160 306Q176 316 184 300Q200 272 218 270Q232 276 238 298L256 304Q270 318 262 330Q286 300 304 302Q320 316 336 350Q352 336 372 334Q392 350 404 378H548Q562 344 584 334Q600 338 612 350Q630 300 656 290Q668 296 676 312L692 308Q706 318 712 300Q728 264 744 262Q758 268 764 292L784 300Q796 312 790 320Q812 288 832 286Q846 294 852 318Q872 304 894 300Q914 312 922 304Q950 320 980 342V540H-20Z" fill="#171b2e" stroke="#0b0d18" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M146 312L166 340L190 344 M238 298L232 322 M676 312L692 342 M764 292L780 326L806 332" fill="none" stroke="#0e1122" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-20 450Q8 410 32 402L44 410Q60 398 74 412Q96 378 120 372Q134 378 140 394L158 398Q172 386 196 382Q214 390 222 410Q236 404 248 418Q274 432 300 440H660Q676 414 698 402Q712 404 722 420Q740 406 752 412Q770 378 792 372Q806 378 812 394L832 392Q850 366 870 362Q888 370 892 386Q910 392 920 402Q950 384 980 382V540H-20Z" fill="#22253d" stroke="#0b0d18" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M120 372L132 400L156 412 M792 372L804 404L830 410" fill="none" stroke="#181b2e" stroke-width="3" stroke-linecap="round"/>
     </g>
 
     <g class="cam">
@@ -293,9 +314,18 @@
       <g class="rumble" stroke="#140c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
         <ellipse cx="481" cy="236" rx="70" ry="34" fill="url(#craterGlow)" stroke="none"/>
         <!-- silhouette: straight left ridge the hiker walks on, broken right shoulder -->
-        <path d="M150 540L250 452L398 262L430 252L452 244L458 236H506L514 246L540 254L566 248L600 296L644 312L668 360L700 388L728 440L790 470L830 540Z" fill="#4a2a3e"/>
-        <!-- cel shadow side -->
-        <path d="M506 236L514 246L540 254L566 248L600 296L644 312L668 360L700 388L728 440L790 470L830 540H600L580 460L560 400L536 330L520 280Z" fill="#331c2c"/>
+        <path d="M140 540Q150 520 168 518L184 498Q200 490 214 494L250 452L262 442Q258 430 270 426L284 424L326 370Q322 356 336 354L346 352L398 262L430 252L452 244L458 236H506L514 246L540 254Q550 244 566 248Q578 252 580 268L600 296Q620 290 636 300L644 312Q660 318 662 336L668 360Q690 362 700 388Q716 396 714 412L728 440Q752 434 770 452L790 470Q808 470 814 490Q834 500 836 522L842 540Z" fill="#4a2a3e"/>
+        <!-- hard cel shadow block on the right -->
+        <path d="M506 236L514 246L540 254Q550 244 566 248Q578 252 580 268L600 296Q620 290 636 300L644 312Q660 318 662 336L668 360Q690 362 700 388Q716 396 714 412L728 440Q752 434 770 452L790 470Q808 470 814 490Q834 500 836 522L842 540H612L590 470L566 404L548 338L528 286Z" fill="#2c1826"/>
+        <!-- ledges along the left ridge -->
+        <path d="M262 442L300 444L326 430L284 424Z" fill="#7a4458"/>
+        <path d="M346 352L380 356L392 340L356 330Z" fill="#7a4458"/>
+        <path d="M600 296L626 312L644 312L636 300Z" fill="#1d0f1a"/>
+        <path d="M700 388L716 412L728 440L704 420Z" fill="#1d0f1a"/>
+        <!-- boulders sitting on the silhouette -->
+        <path d="M566 248Q562 236 574 232Q588 232 586 248Q580 256 566 248Z" fill="#3a2033"/>
+        <path d="M770 452Q768 438 782 436Q796 438 794 454Q784 462 770 452Z" fill="#2c1826"/>
+        <path d="M168 518Q164 502 180 500Q196 500 196 516Q186 526 168 518Z" fill="#5d3346"/>
         <!-- lit slabs on the left face -->
         <path d="M398 262L430 252L452 244L446 284L420 300L392 296Z" fill="#6b3a4e"/>
         <path d="M330 350L372 330L392 360L366 392L328 384Z" fill="#5d3346"/>
@@ -314,27 +344,20 @@
         <path d="M452 244Q482 226 514 246Q484 256 452 244Z" fill="#140c1c"/>
         <ellipse cx="482" cy="243" rx="25" ry="6.5" fill="#ff8a1f"/>
         <ellipse cx="482" cy="242" rx="13" ry="3" fill="#ffe15a" stroke="none"/>
+        <!-- orange rim light: crater lip and rocks nearest the glow -->
+        <g fill="none" stroke="#ff9a4a" stroke-width="2.2" stroke-linecap="round">
+          <path d="M455 247Q482 258 511 248"/>
+          <path d="M432 254L450 247 M516 249L538 256"/>
+          <path d="M402 266L428 257 M446 252L444 280"/>
+          <path d="M569 238Q576 236 582 242"/>
+        </g>
       </g>
 
       <!-- lava cracks: dark channel, molten body, bright core -->
-      <g class="crack" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <g stroke="#7a2a0c" stroke-width="10">
-          <path d="M470 250Q462 280 474 300Q486 322 468 350Q456 372 470 400M474 300Q496 312 506 340M468 350Q446 360 430 388"/>
-          <path d="M500 252Q514 276 508 300Q502 318 522 344Q538 366 532 410M522 344Q548 350 560 376"/>
-          <path d="M410 300Q396 330 404 352Q412 370 396 396"/>
-        </g>
-        <g stroke="#ff8a1f" stroke-width="6" filter="url(#glow)">
-          <path d="M470 250Q462 280 474 300Q486 322 468 350Q456 372 470 400M474 300Q496 312 506 340M468 350Q446 360 430 388"/>
-          <path d="M500 252Q514 276 508 300Q502 318 522 344Q538 366 532 410M522 344Q548 350 560 376"/>
-          <path d="M410 300Q396 330 404 352Q412 370 396 396"/>
-        </g>
-        <g stroke="#ffe680" stroke-width="2.2">
-          <path d="M470 250Q462 280 474 300Q486 322 468 350Q456 372 470 400M474 300Q496 312 506 340M468 350Q446 360 430 388"/>
-          <path d="M500 252Q514 276 508 300Q502 318 522 344Q538 366 532 410M522 344Q548 350 560 376"/>
-          <path d="M410 300Q396 330 404 352Q412 370 396 396"/>
-        </g>
-        <!-- warm rim light on rock edges beside the lava -->
-        <path d="M460 262Q452 284 462 300 M490 362Q478 380 484 398 M516 262Q524 286 516 302" stroke="#e0763f" stroke-width="2.5"/>
+      <g class="crack">
+        <use href="#veins" stroke="#6e230b" style="--k:1;--a:4px"/>
+        <use href="#veins" stroke="#ff8a1f" style="--k:1;--a:0px" filter="url(#glow)"/>
+        <use href="#veins" stroke="#ffe680" style="--k:.38;--a:0px"/>
       </g>
 
       <!-- pebbles -->
@@ -347,7 +370,7 @@
 
       <!-- hiker: bean body, noodle limbs, beanie, huge backpack; feet at origin -->
       <g class="h1">
-        <g transform="scale(1.25)" stroke="#140c1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="scale(.81)" stroke="#140c1c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <g class="legB"><path d="M-3 -12Q-6 -6 -3 0" fill="none" stroke-width="6"/><path d="M-3 -12Q-6 -6 -3 0" fill="none" stroke="#2f5bd3" stroke-width="3.4"/><ellipse cx="-1" cy="0.5" rx="4.5" ry="2.6" fill="#6b3416"/></g>
           <g class="armB"><path d="M-9 -27Q-16 -22 -15 -14" fill="none" stroke-width="5.6"/><path d="M-9 -27Q-16 -22 -15 -14" fill="none" stroke="#ffd2a1" stroke-width="3"/><circle cx="-15" cy="-13" r="2.6" fill="#ffd2a1"/></g>
           <!-- backpack + bedroll -->
@@ -359,6 +382,7 @@
           <!-- bean body -->
           <path d="M2 -56C15 -56 16 -40 15 -26C14 -13 9 -10 1 -10C-9 -10 -13 -15 -13 -28C-13 -43 -11 -56 2 -56Z" fill="#3fbf7f"/>
           <path d="M9 -20C12 -18 13 -14 11 -12" fill="none" stroke="#2a8f5c" stroke-width="2"/>
+          <path d="M14.5 -40C15.5 -28 14 -16 8 -12" fill="none" stroke="#ff9a4a" stroke-width="1.8"/>
           <path d="M-8 -48Q-2 -40 -6 -26" fill="none" stroke="#7c2d12" stroke-width="3.2"/>
           <!-- face patch -->
           <path d="M-2 -46C4 -49 15 -48 15 -38C15 -30 9 -28 4 -28C-2 -28 -4 -32 -4 -38Z" fill="#ffd2a1" stroke="none"/>
@@ -391,18 +415,18 @@
       <g transform="translate(452 176)"><use href="#star" class="spark" style="--d:1.64s"/></g>
 
       <!-- slip: sweat drops, curved motion arcs, "!" -->
-      <g class="sweat" fill="#9be7ff" stroke="#140c1c" stroke-width="1.5">
+      <g class="sweat" transform="translate(466 232) scale(.6) translate(-466 -232)" fill="#9be7ff" stroke="#140c1c" stroke-width="1.5">
         <path d="M440 176Q436 182 440 185Q444 182 440 176Z"/>
         <path d="M432 190Q428 196 432 199Q436 196 432 190Z"/>
         <path d="M486 172Q482 178 486 181Q490 178 486 172Z"/>
       </g>
-      <g class="arcs" fill="none" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round">
+      <g class="arcs" transform="translate(462 232) scale(.6) translate(-462 -232)" fill="none" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round">
         <path d="M430 236Q420 214 436 196 M424 246Q408 218 424 190 M492 196Q508 210 500 232"/>
       </g>
-      <g class="shock">
+      <g class="shock"><g transform="translate(494 176) scale(.6) translate(-494 -176)">
         <path d="M478 140Q478 130 488 130H500Q510 130 510 140V158Q510 168 500 168H496L488 176V168Q478 168 478 158Z" fill="#fff" stroke="#140c1c" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M494 138V152" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="494" cy="160" r="2.2" fill="#e5484d"/>
+        <circle cx="494" cy="160" r="2.2" fill="#e5484d"/></g>
       </g>
       <g class="whoosh" stroke="#e6edf3" stroke-width="2.5" stroke-linecap="round">
         <path d="M462 170V190 M476 160V184 M490 172V192"/>
