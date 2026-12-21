@@ -161,16 +161,14 @@ function buildContribSvg(total, allWeeks) {
     }
   }
 
-  // Animation timeline (12s total cycle):
-  //   0%  - 10% : Intact grid (1.2s)
-  //  10%  - 76% : Diamond Pickaxe mines every active block one by one (7.9s)
-  //  76%  - 85% : All blocks mined / empty grid (~1.08s, ~1 second!)
-  //  85%  - 89% : Emerald respawn flash -> all blocks pop back
-  //  89%  - 100%: Restored & stable (1.3s)
-  const durationSec = 12;
-  const mineStart = 10;
-  const mineEnd = 76;
-  const respawnAt = 85.5;
+  // Continuous per-block mining & 1.0s per-block respawn timeline (10s cycle):
+  //   2%  - 86% : Diamond Pickaxe mines each active block one by one
+  //   Each block stays empty for EXACTLY 1.0s (10% of 10s), then pops back up!
+  //   Last block hit at 86% -> respawns at 96% -> seamless loop at 100%.
+  const durationSec = 10;
+  const mineStart = 2;
+  const mineEnd = 86;
+  const respawnDelayPct = 10; // 10% of 10s = 1.0 second per block!
   const count = activeBlocks.length;
 
   const blockCss = [];
@@ -181,47 +179,42 @@ function buildContribSvg(total, allWeeks) {
     const first = activeBlocks[0];
     const last = activeBlocks[count - 1];
 
-    pickaxeStops.push(`      0%, ${(mineStart - 1).toFixed(2)}% { transform: translate(${first.x}px, ${first.y - 12}px); opacity: 0; }`);
+    pickaxeStops.push(`      0%, ${(mineStart - 0.5).toFixed(2)}% { transform: translate(${first.x}px, ${first.y - 12}px); opacity: 0; }`);
     pickaxeStops.push(`      ${mineStart.toFixed(2)}% { transform: translate(${first.x}px, ${first.y - 12}px); opacity: 1; }`);
 
-    // Sample up to 60 smooth waypoints for the pickaxe path so CSS stays compact & buttery
     const stepStride = Math.max(1, Math.ceil(count / 60));
 
     for (let i = 0; i < count; i++) {
       const b = activeBlocks[i];
-      const pct = mineStart + ((i + 0.5) / count) * (mineEnd - mineStart);
-      const before = Math.max(mineStart, pct - 0.15).toFixed(2);
-      const hit = pct.toFixed(2);
+      const hitNum = mineStart + (i / Math.max(1, count - 1)) * (mineEnd - mineStart);
+      const before = Math.max(0.1, hitNum - 0.25).toFixed(2);
+      const hit = hitNum.toFixed(2);
+      const respawnStart = (hitNum + respawnDelayPct).toFixed(2);
+      const respawnDone = Math.min(99.5, hitNum + respawnDelayPct + 0.6).toFixed(2);
 
       blockCss.push(
         `    .b${i} { animation: m${i} ${durationSec}s linear infinite; }\n` +
-        `    @keyframes m${i} { 0%, ${before}% { opacity: 1; } ${hit}%, ${respawnAt}% { opacity: 0; } ${(respawnAt + 1.5).toFixed(1)}%, 100% { opacity: 1; } }`
+        `    @keyframes m${i} { 0%, ${before}% { opacity: 1; } ${hit}%, ${respawnStart}% { opacity: 0; } ${respawnDone}%, 100% { opacity: 1; } }`
       );
       blockRects.push(`      <rect x="${b.x}" y="${b.y}" width="${cellW}" height="${cellH}" fill="${b.fill}" class="b${i}"/>`);
 
       if (i % stepStride === 0 || i === count - 1) {
-        pickaxeStops.push(`      ${pct.toFixed(2)}% { transform: translate(${b.x}px, ${b.y - 12}px); opacity: 1; }`);
+        pickaxeStops.push(`      ${hit}% { transform: translate(${b.x}px, ${b.y - 12}px); opacity: 1; }`);
       }
     }
 
-    pickaxeStops.push(`      ${(mineEnd + 1).toFixed(2)}%, 100% { transform: translate(${last.x}px, ${last.y - 12}px); opacity: 0; }`);
+    pickaxeStops.push(`      ${(mineEnd + 1.5).toFixed(2)}%, 100% { transform: translate(${last.x}px, ${last.y - 12}px); opacity: 0; }`);
   } else {
     pickaxeStops.push(`      0%, 100% { transform: translate(420px, 110px); opacity: 0; }`);
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 236" width="900" height="236" role="img" aria-label="Minecraft Contribution Grid: ${total} live contributions mined by a Diamond Pickaxe and restored 1 second later">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 236" width="900" height="236" role="img" aria-label="Minecraft Contribution Grid: ${total} live contributions mined block-by-block by a Diamond Pickaxe, each block regenerating 1 second later">
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
     .px-tight { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; }
 
     .pickaxe-pos { animation: pickaxePath ${durationSec}s linear infinite; opacity: 0; }
-    .pickaxe-swing { transform-box: fill-box; transform-origin: 4px 26px; animation: swing 0.28s steps(2) infinite; }
-    .respawn-flash { animation: respawnAnim ${durationSec}s ease-out infinite; opacity: 0; }
-
-    .st-normal { animation: stNormal ${durationSec}s steps(1) infinite; }
-    .st-mining { animation: stMining ${durationSec}s steps(1) infinite; opacity: 0; }
-    .st-empty  { animation: stEmpty  ${durationSec}s steps(1) infinite; opacity: 0; }
-    .st-saved  { animation: stSaved  ${durationSec}s steps(1) infinite; opacity: 0; }
+    .pickaxe-swing { transform-box: fill-box; transform-origin: 4px 26px; animation: swing 0.24s steps(2) infinite; }
 
     @keyframes pickaxePath {
 ${pickaxeStops.join('\n')}
@@ -230,23 +223,12 @@ ${pickaxeStops.join('\n')}
       0%   { transform: rotate(-18deg); }
       100% { transform: rotate(22deg); }
     }
-    @keyframes respawnAnim {
-      0%, 84% { opacity: 0; }
-      86% { opacity: 0.35; }
-      91%, 100% { opacity: 0; }
-    }
-
-    @keyframes stNormal { 0%, 9.9%  { opacity: 1; } 10%, 100% { opacity: 0; } }
-    @keyframes stMining { 0%, 9.9%  { opacity: 0; } 10%, 75.9% { opacity: 1; } 76%, 100% { opacity: 0; } }
-    @keyframes stEmpty  { 0%, 75.9% { opacity: 0; } 76%, 85.4% { opacity: 1; } 85.5%, 100% { opacity: 0; } }
-    @keyframes stSaved  { 0%, 85.4% { opacity: 0; } 85.5%, 100% { opacity: 1; } }
 
 ${blockCss.join('\n')}
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
-      .pickaxe-pos, .respawn-flash, .st-mining, .st-empty, .st-saved { opacity: 0 !important; }
-      .st-normal { opacity: 1 !important; }
+      .pickaxe-pos { opacity: 0 !important; }
     }
   </style>
 
@@ -286,9 +268,6 @@ ${baseSlots.join('\n')}
     <!-- Active Green Contribution Blocks (Live GitHub Data) -->
 ${blockRects.join('\n')}
 
-    <!-- Emerald Respawn Flash Overlay -->
-    <rect x="48" y="58" width="804" height="138" fill="#4ade80" class="respawn-flash"/>
-
     <!-- Animated Minecraft Diamond Pickaxe Sprite -->
     <g class="pickaxe-pos">
       <g class="pickaxe-swing">
@@ -311,17 +290,14 @@ ${blockRects.join('\n')}
     <rect x="20" y="200" width="860" height="20" fill="#1f1f1f"/>
   </g>
 
-  <!-- Dynamic status messages synced with Diamond Pickaxe mining loop -->
-  <text x="32" y="36" class="px st-normal" font-size="12" font-weight="700" fill="#facc15">OVERWORLD CONTRIBUTION GRID — ${total} PUBLIC BLOCKS</text>
-  <text x="32" y="36" class="px st-mining" font-size="12" font-weight="700" fill="#38bdf8">DIAMOND PICKAXE MINING CONTRIBUTIONS...</text>
-  <text x="32" y="36" class="px st-empty"  font-size="12" font-weight="700" fill="#f97316">ALL BLOCKS MINED! RESPAWNING IN 1s...</text>
-  <text x="32" y="36" class="px st-saved"  font-size="12" font-weight="700" fill="#22c55e">CHUNK RESTORED! ALL ${total} BLOCKS RECOVERED</text>
+  <!-- Status bar -->
+  <text x="32" y="36" class="px" font-size="12" font-weight="700" fill="#38bdf8">DIAMOND PICKAXE MINING — ${total} PUBLIC BLOCKS</text>
 
   <text x="744" y="36" text-anchor="end" class="px-tight" font-size="10.5" fill="#cbd5e1">Less</text>
   <text x="826" y="36" class="px-tight" font-size="10.5" fill="#cbd5e1">More</text>
 
   <text x="32" y="214" class="px-tight" font-size="10.5" fill="#94a3b8">LIVE SYNC: ${total} PUBLIC CONTRIBUTIONS (LAST YEAR)</text>
-  <text x="868" y="214" text-anchor="end" class="px-tight" font-size="10.5" fill="#4ade80">AUTO-RESPAWN SHIELD: ACTIVE (1.0s)</text>
+  <text x="868" y="214" text-anchor="end" class="px-tight" font-size="10.5" fill="#4ade80">PER-BLOCK AUTO-REGEN: 1.0s</text>
 </svg>
 `;
 }
