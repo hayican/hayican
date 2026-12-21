@@ -33,8 +33,8 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 
 <br>
 
-<img src="https://github-readme-stats.vercel.app/api?username=hayican&show_icons=true&bg_color=121026&border_color=f8fafc&border_radius=0&title_color=facc15&text_color=e2e8f0&icon_color=22c55e" alt="hayican GitHub Stats" width="455" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hayican&layout=compact&exclude_repo=hayican&bg_color=121026&border_color=f8fafc&border_radius=0&title_color=facc15&text_color=e2e8f0" alt="hayican Top Languages" width="407" />
+<img src="https://github-readme-stats.vercel.app/api?username=hayican&show_icons=true&hide=issues,stars&card_width=420&bg_color=121026&border_color=f8fafc&border_radius=0&title_color=facc15&text_color=e2e8f0&icon_color=22c55e" alt="hayican GitHub Stats" width="408" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hayican&layout=compact&card_width=380&exclude_repo=hayican&bg_color=121026&border_color=f8fafc&border_radius=0&title_color=facc15&text_color=e2e8f0" alt="hayican Top Languages" width="380" />
 
 <sub><i>Note: Live GitHub cards track public repos owned by <code>@hayican</code>; most competition &amp; hackathon commits live in collaborator repos below.</i></sub>
 
