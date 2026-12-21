@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 52" width="900" height="52" role="img" aria-label="Section: Character Sheet">
+  <style>.px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }</style>
+  <g shape-rendering="crispEdges">
+    <rect x="4" y="0" width="892" height="52" fill="#f8fafc"/>
+    <rect x="0" y="4" width="900" height="44" fill="#f8fafc"/>
+    <rect x="4" y="4" width="892" height="44" fill="#121026"/>
+    <rect x="8" y="8" width="884" height="36" fill="#1a1638"/>
+    <rect x="10" y="10" width="4" height="4" fill="#facc15"/>
+    <rect x="886" y="10" width="4" height="4" fill="#facc15"/>
+    <!-- Pixel Scroll Icon -->
+    <rect x="24" y="14" width="20" height="24" fill="#fde68a"/>
+    <rect x="22" y="14" width="24" height="4" fill="#d97706"/>
+    <rect x="22" y="34" width="24" height="4" fill="#d97706"/>
+    <rect x="28" y="22" width="12" height="2" fill="#78350f"/>
+    <rect x="28" y="26" width="10" height="2" fill="#78350f"/>
+  </g>
+  <text x="62" y="33" class="px" font-size="17" font-weight="700" fill="#0b091a">CHARACTER SHEET</text>
+  <text x="60" y="31" class="px" font-size="17" font-weight="700" fill="#facc15">CHARACTER SHEET</text>
+  <text x="874" y="31" text-anchor="end" class="px" font-size="12.5" font-weight="700" fill="#38bdf8">[STATUS]</text>
+</svg>

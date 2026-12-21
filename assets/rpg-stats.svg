@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="Hackathon RPG Skill Tree showing primary stacks across personal and team quests">
+  <style>
+    .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
+    .px-tight { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; }
+  </style>
+
+  <g shape-rendering="crispEdges">
+    <!-- Outer double pixel frame -->
+    <rect x="4" y="0" width="892" height="260" fill="#f8fafc"/>
+    <rect x="0" y="4" width="900" height="252" fill="#f8fafc"/>
+    <rect x="4" y="4" width="892" height="252" fill="#121026"/>
+    <rect x="8" y="8" width="884" height="244" fill="#181434"/>
+    <rect x="12" y="12" width="6" height="6" fill="#facc15"/>
+    <rect x="882" y="12" width="6" height="6" fill="#facc15"/>
+
+    <!-- Top header strip -->
+    <rect x="20" y="16" width="860" height="28" fill="#231d4a"/>
+    <rect x="20" y="44" width="860" height="2" fill="#3b336b"/>
+
+    <!-- Row 1: TS / JS (9/10 cyan blocks) -->
+    <rect x="480" y="60" width="26" height="16" fill="#38bdf8"/>
+    <rect x="510" y="60" width="26" height="16" fill="#38bdf8"/>
+    <rect x="540" y="60" width="26" height="16" fill="#38bdf8"/>
+    <rect x="570" y="60" width="26" height="16" fill="#38bdf8"/>
+    <rect x="600" y="60" width="26" height="16" fill="#38bdf8"/>
+    <rect x="630" y="60" width="26" height="16" fill="#38bdf8"/>
+    <rect x="660" y="60" width="26" height="16" fill="#38bdf8"/>
+    <rect x="690" y="60" width="26" height="16" fill="#38bdf8"/>
+    <rect x="720" y="60" width="26" height="16" fill="#38bdf8"/>
+    <rect x="750" y="60" width="26" height="16" fill="#2d2654"/>
+
+    <!-- Row 2: REACT / NEXT / SVELTE (9/10 emerald blocks) -->
+    <rect x="480" y="92" width="26" height="16" fill="#22c55e"/>
+    <rect x="510" y="92" width="26" height="16" fill="#22c55e"/>
+    <rect x="540" y="92" width="26" height="16" fill="#22c55e"/>
+    <rect x="570" y="92" width="26" height="16" fill="#22c55e"/>
+    <rect x="600" y="92" width="26" height="16" fill="#22c55e"/>
+    <rect x="630" y="92" width="26" height="16" fill="#22c55e"/>
+    <rect x="660" y="92" width="26" height="16" fill="#22c55e"/>
+    <rect x="690" y="92" width="26" height="16" fill="#22c55e"/>
+    <rect x="720" y="92" width="26" height="16" fill="#22c55e"/>
+    <rect x="750" y="92" width="26" height="16" fill="#2d2654"/>
+
+    <!-- Row 3: REACT NATIVE / EXPO (8/10 cyan blocks) -->
+    <rect x="480" y="124" width="26" height="16" fill="#38bdf8"/>
+    <rect x="510" y="124" width="26" height="16" fill="#38bdf8"/>
+    <rect x="540" y="124" width="26" height="16" fill="#38bdf8"/>
+    <rect x="570" y="124" width="26" height="16" fill="#38bdf8"/>
+    <rect x="600" y="124" width="26" height="16" fill="#38bdf8"/>
+    <rect x="630" y="124" width="26" height="16" fill="#38bdf8"/>
+    <rect x="660" y="124" width="26" height="16" fill="#38bdf8"/>
+    <rect x="690" y="124" width="26" height="16" fill="#38bdf8"/>
+    <rect x="720" y="124" width="26" height="16" fill="#2d2654"/>
+    <rect x="750" y="124" width="26" height="16" fill="#2d2654"/>
+
+    <!-- Row 4: PHP / LARAVEL (7/10 gold blocks) -->
+    <rect x="480" y="156" width="26" height="16" fill="#facc15"/>
+    <rect x="510" y="156" width="26" height="16" fill="#facc15"/>
+    <rect x="540" y="156" width="26" height="16" fill="#facc15"/>
+    <rect x="570" y="156" width="26" height="16" fill="#facc15"/>
+    <rect x="600" y="156" width="26" height="16" fill="#facc15"/>
+    <rect x="630" y="156" width="26" height="16" fill="#facc15"/>
+    <rect x="660" y="156" width="26" height="16" fill="#facc15"/>
+    <rect x="690" y="156" width="26" height="16" fill="#2d2654"/>
+    <rect x="720" y="156" width="26" height="16" fill="#2d2654"/>
+    <rect x="750" y="156" width="26" height="16" fill="#2d2654"/>
+
+    <!-- Row 5: DOCKER / DEVOPS (7/10 purple blocks) -->
+    <rect x="480" y="188" width="26" height="16" fill="#c084fc"/>
+    <rect x="510" y="188" width="26" height="16" fill="#c084fc"/>
+    <rect x="540" y="188" width="26" height="16" fill="#c084fc"/>
+    <rect x="570" y="188" width="26" height="16" fill="#c084fc"/>
+    <rect x="600" y="188" width="26" height="16" fill="#c084fc"/>
+    <rect x="630" y="188" width="26" height="16" fill="#c084fc"/>
+    <rect x="660" y="188" width="26" height="16" fill="#c084fc"/>
+    <rect x="690" y="188" width="26" height="16" fill="#2d2654"/>
+    <rect x="720" y="188" width="26" height="16" fill="#2d2654"/>
+    <rect x="750" y="188" width="26" height="16" fill="#2d2654"/>
+
+    <!-- Funny Bottom RPG Stat Bar -->
+    <rect x="20" y="218" width="860" height="28" fill="#121026"/>
+    <rect x="20" y="216" width="860" height="2" fill="#3b336b"/>
+  </g>
+
+  <!-- Header text -->
+  <text x="32" y="34" class="px" font-size="12.5" font-weight="700" fill="#facc15">PRIMARY SKILL TREE — PERSONAL + PARTY QUESTS</text>
+  <text x="868" y="34" text-anchor="end" class="px" font-size="11.5" font-weight="700" fill="#22c55e">RANK: S-TIER COLLAB</text>
+
+  <!-- Skill labels & LV values -->
+  <text x="28" y="73" class="px" font-size="13.5" font-weight="700" fill="#f8fafc">TS / JAVASCRIPT</text>
+  <text x="260" y="73" class="px-tight" font-size="12" fill="#94a3b8">Core Weapon (Web &amp; Mobile)</text>
+  <text x="868" y="73" text-anchor="end" class="px" font-size="13.5" font-weight="700" fill="#38bdf8">LV.92</text>
+
+  <text x="28" y="105" class="px" font-size="13.5" font-weight="700" fill="#f8fafc">REACT / NEXT / SVELTE</text>
+  <text x="260" y="105" class="px-tight" font-size="12" fill="#94a3b8">Frontend Magic</text>
+  <text x="868" y="105" text-anchor="end" class="px" font-size="13.5" font-weight="700" fill="#22c55e">LV.88</text>
+
+  <text x="28" y="137" class="px" font-size="13.5" font-weight="700" fill="#f8fafc">REACT NATIVE / EXPO</text>
+  <text x="260" y="137" class="px-tight" font-size="12" fill="#94a3b8">Mobile Summon</text>
+  <text x="868" y="137" text-anchor="end" class="px" font-size="13.5" font-weight="700" fill="#38bdf8">LV.80</text>
+
+  <text x="28" y="169" class="px" font-size="13.5" font-weight="700" fill="#f8fafc">PHP / LARAVEL</text>
+  <text x="260" y="169" class="px-tight" font-size="12" fill="#94a3b8">Backend Armor</text>
+  <text x="868" y="169" text-anchor="end" class="px" font-size="13.5" font-weight="700" fill="#facc15">LV.74</text>
+
+  <text x="28" y="201" class="px" font-size="13.5" font-weight="700" fill="#f8fafc">DOCKER / DEVOPS</text>
+  <text x="260" y="201" class="px-tight" font-size="12" fill="#94a3b8">Deploy Scroll</text>
+  <text x="868" y="201" text-anchor="end" class="px" font-size="13.5" font-weight="700" fill="#c084fc">LV.65</text>
+
+  <!-- Funny bottom row -->
+  <text x="32" y="236" class="px-tight" font-size="12" font-weight="700" fill="#ef4444">SLEEP: LV.00 [□□□□□□□□□□]</text>
+  <text x="278" y="236" class="px-tight" font-size="11.5" fill="#94a3b8">(deferred until after demo)</text>
+  <text x="868" y="236" text-anchor="end" class="px-tight" font-size="11.5" fill="#facc15">OWN REPOS: 12% · PARTY REPOS: 88%</text>
+</svg>
