@@ -30,11 +30,8 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 <br>
 
 <img src="assets/rpg-stats.svg?v=mc1" alt="Player Skill Tree showing primary stacks across personal and team projects" width="900" />
-
-<br>
-
-<img src="https://github-readme-stats.vercel.app/api?username=hayican&show_icons=true&hide=issues,stars&card_width=420&bg_color=c6c6c6&border_color=555555&border_radius=0&title_color=18181b&text_color=27272a&icon_color=15803d" alt="hayican GitHub Stats" width="408" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hayican&layout=compact&card_width=380&exclude_repo=hayican&bg_color=c6c6c6&border_color=555555&border_radius=0&title_color=18181b&text_color=27272a" alt="hayican Top Languages" width="380" />
+<img src="https://github-readme-stats.vercel.app/api?username=hayican&show_icons=true&hide=issues,stars&card_width=420&bg_color=2b2b2b&border_color=c6c6c6&border_radius=0&title_color=facc15&text_color=f4f4f5&icon_color=22c55e&ring_color=facc15" alt="hayican GitHub Stats" width="408" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hayican&layout=compact&card_width=380&exclude_repo=hayican&bg_color=2b2b2b&border_color=c6c6c6&border_radius=0&title_color=facc15&text_color=f4f4f5" alt="hayican Top Languages" width="380" />
 
 <sub><i>Note: Live GitHub cards track public repos owned by <code>@hayican</code>; most competition &amp; hackathon commits live in collaborator repos below.</i></sub>
 
