@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img" aria-label="Hackathon RPG Battle Encounter: A Wild hayican Appeared! Lv.21 Hackathon Mercenary — Fatih Abrisam Utomo">
+  <style>
+    .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
+    .px-tight { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; }
+    .bob { animation: bob 0.9s steps(2, end) infinite; }
+    .blink { animation: blink 0.9s steps(1) infinite; }
+    .tw1 { animation: tw 1.6s steps(2) infinite; }
+    .tw2 { animation: tw 2.1s steps(2) 0.5s infinite; }
+    .flame { animation: flame 0.55s steps(2) infinite; }
+    @keyframes bob { 0% { transform: translateY(0); } 100% { transform: translateY(-4px); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes tw { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+    @keyframes flame { 0% { transform: translateY(0); } 100% { transform: translateY(-2px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .bob, .blink, .tw1, .tw2, .flame { animation: none !important; transform: none !important; opacity: 1 !important; }
+    }
+  </style>
+
+  <!-- Outer stepped pixel frame (zero rounded corners) -->
+  <g shape-rendering="crispEdges">
+    <rect x="4" y="0" width="892" height="340" fill="#f8fafc"/>
+    <rect x="0" y="4" width="900" height="332" fill="#f8fafc"/>
+    <rect x="4" y="4" width="892" height="332" fill="#0b091a"/>
+    <rect x="8" y="8" width="884" height="324" fill="#121026"/>
+    <!-- Gold pixel corner rivets -->
+    <rect x="12" y="12" width="6" height="6" fill="#facc15"/>
+    <rect x="882" y="12" width="6" height="6" fill="#facc15"/>
+    <rect x="12" y="322" width="6" height="6" fill="#facc15"/>
+    <rect x="882" y="322" width="6" height="6" fill="#facc15"/>
+
+    <!-- Dungeon night sky + brick wall silhouette -->
+    <rect x="16" y="16" width="868" height="208" fill="#171333"/>
+    <!-- Subtle dungeon stone brick rows -->
+    <rect x="16" y="140" width="868" height="84" fill="#1d1840"/>
+    <rect x="16" y="140" width="868" height="4" fill="#2a2359"/>
+    <rect x="16" y="168" width="868" height="4" fill="#231d4a"/>
+    <rect x="16" y="196" width="868" height="4" fill="#231d4a"/>
+    <!-- Battlement notches -->
+    <rect x="16" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="80" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="144" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="208" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="272" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="336" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="400" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="464" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="528" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="592" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="656" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="720" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="784" y="128" width="32" height="12" fill="#1d1840"/>
+    <rect x="848" y="128" width="36" height="12" fill="#1d1840"/>
+
+    <!-- Twinkling pixel stars -->
+    <rect x="64" y="34" width="4" height="4" fill="#fde047" class="tw1"/>
+    <rect x="138" y="56" width="4" height="4" fill="#e2e8f0" class="tw2"/>
+    <rect x="224" y="28" width="4" height="4" fill="#38bdf8" class="tw1"/>
+    <rect x="310" y="48" width="4" height="4" fill="#fde047" class="tw2"/>
+    <rect x="392" y="32" width="4" height="4" fill="#e2e8f0" class="tw1"/>
+    <rect x="46" y="88" width="4" height="4" fill="#c084fc" class="tw2"/>
+
+    <!-- Wall Pixel Torch (left) -->
+    <rect x="56" y="160" width="8" height="24" fill="#78350f"/>
+    <rect x="52" y="156" width="16" height="6" fill="#92400e"/>
+    <g class="flame">
+      <rect x="54" y="144" width="12" height="12" fill="#f97316"/>
+      <rect x="56" y="138" width="8" height="8" fill="#facc15"/>
+      <rect x="58" y="146" width="4" height="6" fill="#fef08a"/>
+    </g>
+
+    <!-- Stone pedestal under hero -->
+    <rect x="138" y="196" width="152" height="16" fill="#312a5e"/>
+    <rect x="146" y="192" width="136" height="6" fill="#4c438a"/>
+    <rect x="164" y="196" width="96" height="6" fill="#0b091a" fill-opacity="0.45"/>
+
+    <!-- HANDCRAFTED 16-BIT PIXEL HERO SPRITE: HAYICAN (Coder-Knight) -->
+    <g class="bob" transform="translate(166, 62)">
+      <!-- Cape / Hoodie back -->
+      <rect x="18" y="54" width="52" height="44" fill="#312e81"/>
+      <rect x="12" y="66" width="64" height="32" fill="#3730a3"/>
+      <!-- Spiky dark hair -->
+      <rect x="24" y="8" width="40" height="8" fill="#0f172a"/>
+      <rect x="18" y="16" width="52" height="14" fill="#1e293b"/>
+      <rect x="18" y="10" width="8" height="8" fill="#1e293b"/>
+      <rect x="58" y="6" width="8" height="10" fill="#1e293b"/>
+      <rect x="38" y="4" width="10" height="8" fill="#334155"/>
+      <!-- Face -->
+      <rect x="24" y="28" width="40" height="24" fill="#fed7aa"/>
+      <!-- Glowing cyan pixel visor / glasses -->
+      <rect x="22" y="34" width="44" height="10" fill="#0f172a"/>
+      <rect x="26" y="36" width="14" height="6" fill="#38bdf8"/>
+      <rect x="48" y="36" width="14" height="6" fill="#38bdf8"/>
+      <rect x="28" y="36" width="4" height="2" fill="#e0f2fe"/>
+      <rect x="50" y="36" width="4" height="2" fill="#e0f2fe"/>
+      <!-- Smile -->
+      <rect x="38" y="46" width="12" height="3" fill="#9a3412"/>
+      <!-- Torso armor / hoodie with gold emblem -->
+      <rect x="22" y="54" width="44" height="36" fill="#4338ca"/>
+      <rect x="26" y="54" width="36" height="6" fill="#facc15"/>
+      <rect x="38" y="64" width="12" height="12" fill="#facc15"/>
+      <rect x="41" y="67" width="6" height="6" fill="#38bdf8"/>
+      <!-- Belt -->
+      <rect x="22" y="84" width="44" height="6" fill="#1e1b4b"/>
+      <rect x="40" y="84" width="8" height="6" fill="#facc15"/>
+      <!-- Boots -->
+      <rect x="26" y="92" width="14" height="18" fill="#1e293b"/>
+      <rect x="48" y="92" width="14" height="18" fill="#1e293b"/>
+      <rect x="24" y="106" width="18" height="6" fill="#0f172a"/>
+      <rect x="46" y="106" width="18" height="6" fill="#0f172a"/>
+      <!-- Pixel Sword (right hand, emerald-cyan code blade!) -->
+      <rect x="74" y="70" width="12" height="8" fill="#fed7aa"/>
+      <rect x="82" y="62" width="16" height="6" fill="#facc15"/>
+      <rect x="88" y="68" width="6" height="14" fill="#92400e"/>
+      <rect x="86" y="22" width="8" height="40" fill="#38bdf8"/>
+      <rect x="88" y="16" width="4" height="8" fill="#e0f2fe"/>
+      <rect x="88" y="24" width="4" height="34" fill="#bae6fd"/>
+      <!-- Pixel Mini Shield (left hand) -->
+      <rect x="4" y="64" width="16" height="22" fill="#facc15"/>
+      <rect x="7" y="67" width="10" height="16" fill="#1e1b4b"/>
+      <rect x="10" y="71" width="4" height="8" fill="#34d399"/>
+    </g>
+
+    <!-- Floating LV.21 tag above sprite -->
+    <rect x="176" y="34" width="76" height="22" fill="#facc15"/>
+    <rect x="179" y="37" width="70" height="16" fill="#121026"/>
+
+    <!-- RIGHT SIDE: CLASSIC RPG BATTLE STATUS HUD BOX -->
+    <rect x="414" y="28" width="452" height="184" fill="#f8fafc"/>
+    <rect x="418" y="32" width="444" height="176" fill="#121026"/>
+    <rect x="422" y="36" width="436" height="168" fill="#191536"/>
+
+    <!-- HP Bar (10 chunky pixel blocks: 8 filled, 2 empty) -->
+    <!-- Pixel Heart -->
+    <rect x="440" y="104" width="6" height="4" fill="#ef4444"/>
+    <rect x="450" y="104" width="6" height="4" fill="#ef4444"/>
+    <rect x="438" y="108" width="20" height="6" fill="#ef4444"/>
+    <rect x="441" y="114" width="14" height="4" fill="#ef4444"/>
+    <rect x="445" y="118" width="6" height="4" fill="#ef4444"/>
+    <!-- HP segments -->
+    <rect x="506" y="104" width="20" height="16" fill="#ef4444"/>
+    <rect x="530" y="104" width="20" height="16" fill="#ef4444"/>
+    <rect x="554" y="104" width="20" height="16" fill="#ef4444"/>
+    <rect x="578" y="104" width="20" height="16" fill="#ef4444"/>
+    <rect x="602" y="104" width="20" height="16" fill="#ef4444"/>
+    <rect x="626" y="104" width="20" height="16" fill="#ef4444"/>
+    <rect x="650" y="104" width="20" height="16" fill="#ef4444"/>
+    <rect x="674" y="104" width="20" height="16" fill="#ef4444"/>
+    <rect x="698" y="104" width="20" height="16" fill="#2d2654"/>
+    <rect x="722" y="104" width="20" height="16" fill="#2d2654"/>
+
+    <!-- MP Bar (10 chunky pixel blocks: 9 filled, 1 empty) -->
+    <!-- Pixel Mana Diamond -->
+    <rect x="445" y="132" width="6" height="4" fill="#38bdf8"/>
+    <rect x="441" y="136" width="14" height="8" fill="#38bdf8"/>
+    <rect x="445" y="144" width="6" height="4" fill="#38bdf8"/>
+    <rect x="445" y="136" width="4" height="4" fill="#e0f2fe"/>
+    <!-- MP segments -->
+    <rect x="506" y="132" width="20" height="16" fill="#38bdf8"/>
+    <rect x="530" y="132" width="20" height="16" fill="#38bdf8"/>
+    <rect x="554" y="132" width="20" height="16" fill="#38bdf8"/>
+    <rect x="578" y="132" width="20" height="16" fill="#38bdf8"/>
+    <rect x="602" y="132" width="20" height="16" fill="#38bdf8"/>
+    <rect x="626" y="132" width="20" height="16" fill="#38bdf8"/>
+    <rect x="650" y="132" width="20" height="16" fill="#38bdf8"/>
+    <rect x="674" y="132" width="20" height="16" fill="#38bdf8"/>
+    <rect x="698" y="132" width="20" height="16" fill="#38bdf8"/>
+    <rect x="722" y="132" width="20" height="16" fill="#2d2654"/>
+
+    <!-- XP Bar (10 chunky pixel blocks: 7 filled, 3 empty) -->
+    <!-- Pixel Star -->
+    <rect x="445" y="160" width="6" height="16" fill="#22c55e"/>
+    <rect x="440" y="165" width="16" height="6" fill="#22c55e"/>
+    <!-- XP segments -->
+    <rect x="506" y="160" width="20" height="16" fill="#22c55e"/>
+    <rect x="530" y="160" width="20" height="16" fill="#22c55e"/>
+    <rect x="554" y="160" width="20" height="16" fill="#22c55e"/>
+    <rect x="578" y="160" width="20" height="16" fill="#22c55e"/>
+    <rect x="602" y="160" width="20" height="16" fill="#22c55e"/>
+    <rect x="626" y="160" width="20" height="16" fill="#22c55e"/>
+    <rect x="650" y="160" width="20" height="16" fill="#22c55e"/>
+    <rect x="674" y="160" width="20" height="16" fill="#2d2654"/>
+    <rect x="698" y="160" width="20" height="16" fill="#2d2654"/>
+    <rect x="722" y="160" width="20" height="16" fill="#2d2654"/>
+
+    <!-- BOTTOM CLASSIC RPG DIALOGUE BOX -->
+    <rect x="16" y="232" width="868" height="92" fill="#f8fafc"/>
+    <rect x="20" y="236" width="860" height="84" fill="#121026"/>
+    <rect x="24" y="240" width="852" height="76" fill="#181434"/>
+  </g>
+
+  <!-- Crisp retro pixel-shadow typography -->
+  <text x="214" y="49" text-anchor="middle" class="px" font-size="12" font-weight="700" fill="#facc15">LV.21</text>
+
+  <!-- Status HUD text -->
+  <text x="442" y="66" class="px" font-size="24" font-weight="700" fill="#0b091a">HAYICAN</text>
+  <text x="440" y="64" class="px" font-size="24" font-weight="700" fill="#facc15">HAYICAN</text>
+  <text x="846" y="62" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#22c55e">[ONLINE]</text>
+  <text x="440" y="86" class="px-tight" font-size="12.5" font-weight="700" fill="#cbd5e1">CLASS: HACKATHON MERCENARY · IT STUDENT</text>
+
+  <text x="468" y="117" class="px" font-size="13" font-weight="700" fill="#f8fafc">HP</text>
+  <text x="846" y="117" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#fca5a5">82/100</text>
+
+  <text x="468" y="145" class="px" font-size="13" font-weight="700" fill="#f8fafc">MP</text>
+  <text x="846" y="145" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#7dd3fc">94/100</text>
+
+  <text x="468" y="173" class="px" font-size="13" font-weight="700" fill="#f8fafc">XP</text>
+  <text x="846" y="173" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#86efac">70% →</text>
+
+  <text x="440" y="196" class="px-tight" font-size="11" fill="#94a3b8">GUILD: WEB &amp; MOBILE APPS · BUFF: TEAM COLLAB +99</text>
+
+  <!-- Dialogue box text -->
+  <text x="42" y="266" class="px" font-size="16" font-weight="700" fill="#facc15">▸ A WILD HAYICAN APPEARED!</text>
+  <text x="366" y="266" class="px-tight" font-size="14" font-weight="700" fill="#f8fafc">(Fatih Abrisam Utomo)</text>
+  <text x="64" y="290" class="px-tight" font-size="13.5" fill="#cbd5e1">IT student crafting web &amp; mobile apps with hackathon teams.</text>
+  <text x="64" y="308" class="px-tight" font-size="11.5" fill="#94a3b8">TIP: Switch GitHub to Light Mode to cast [BLIND] in this dungeon...</text>
+  <text x="856" y="306" text-anchor="end" class="px blink" font-size="16" font-weight="700" fill="#facc15">▼</text>
+</svg>

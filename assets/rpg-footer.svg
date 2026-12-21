@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 48" width="900" height="48" role="img" aria-label="Hackathon RPG Save Point Footer">
+  <style>
+    .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
+    .blink { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .blink { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <rect x="4" y="0" width="892" height="48" fill="#f8fafc"/>
+    <rect x="0" y="4" width="900" height="40" fill="#f8fafc"/>
+    <rect x="4" y="4" width="892" height="40" fill="#121026"/>
+    <!-- Pixel Save Star -->
+    <rect x="26" y="16" width="4" height="16" fill="#facc15"/>
+    <rect x="20" y="22" width="16" height="4" fill="#facc15"/>
+    <rect x="24" y="20" width="8" height="8" fill="#fef08a"/>
+  </g>
+  <text x="48" y="29" class="px" font-size="13" font-weight="700" fill="#facc15">SAVE POINT REACHED</text>
+  <text x="450" y="29" text-anchor="middle" class="px" font-size="12" fill="#cbd5e1">HACKATHON RPG v1.0 · ZERO JS</text>
+  <text x="876" y="29" text-anchor="end" class="px blink" font-size="12.5" font-weight="700" fill="#22c55e">PRESS START TO COLLAB ▸</text>
+</svg>
