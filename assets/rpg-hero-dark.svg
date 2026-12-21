@@ -34,31 +34,98 @@
     <rect x="20" y="16" width="860" height="30" fill="#4a4a4a"/>
     <rect x="20" y="46" width="860" height="2" fill="#7a7a7a"/>
 
-    <!-- Left Character Portrait Box -->
+    <!-- Left Character Portrait Box (Minecraft Overworld Scene) -->
     <rect x="20" y="58" width="320" height="196" fill="#c6c6c6"/>
-    <rect x="24" y="62" width="312" height="188" fill="#242424"/>
-    <!-- Brick backdrop inside portrait -->
-    <rect x="24" y="182" width="312" height="68" fill="#33333c"/>
-    <rect x="24" y="182" width="312" height="4" fill="#52525c"/>
-    <rect x="24" y="212" width="312" height="4" fill="#4a4a4a"/>
-    <!-- Stars -->
-    <rect x="52" y="80" width="4" height="4" fill="#fde047" class="tw1"/>
-    <rect x="290" y="92" width="4" height="4" fill="#38bdf8" class="tw2"/>
-    <rect x="260" y="74" width="4" height="4" fill="#e2e8f0" class="tw1"/>
-    <!-- Wall Torch -->
-    <rect x="46" y="196" width="8" height="22" fill="#78350f"/>
-    <rect x="42" y="192" width="16" height="6" fill="#92400e"/>
-    <g class="flame">
-      <rect x="44" y="180" width="12" height="12" fill="#f97316"/>
-      <rect x="46" y="174" width="8" height="8" fill="#facc15"/>
-      <rect x="48" y="182" width="4" height="6" fill="#fef08a"/>
-    </g>
-    <!-- Stone pedestal -->
-    <rect x="108" y="220" width="152" height="16" fill="#474752"/>
-    <rect x="116" y="216" width="136" height="6" fill="#71717d"/>
+    <!-- Sky background (Overworld daylight blue, NOT gray) -->
+    <rect x="24" y="62" width="312" height="148" fill="#6ea8fe"/>
+    <rect x="24" y="138" width="312" height="72" fill="#93c5fd"/>
 
-    <!-- Pixel Hero Sprite anchored cleanly on pedestal -->
-    <g transform="translate(136, 104)">
+    <!-- Square Pixel Minecraft Sun (top-right) -->
+    <rect x="290" y="72" width="28" height="28" fill="#fef08a"/>
+    <rect x="294" y="76" width="20" height="20" fill="#fde047"/>
+
+    <!-- Blocky White Minecraft Pixel Clouds -->
+    <rect x="38" y="78" width="52" height="12" fill="#ffffff"/>
+    <rect x="48" y="72" width="32" height="6" fill="#ffffff"/>
+    <rect x="38" y="90" width="52" height="4" fill="#dbeafe"/>
+
+    <rect x="218" y="106" width="56" height="10" fill="#ffffff"/>
+    <rect x="228" y="100" width="34" height="6" fill="#ffffff"/>
+    <rect x="218" y="116" width="56" height="4" fill="#dbeafe"/>
+
+    <!-- Distant Rolling Pixel Hills -->
+    <rect x="24" y="182" width="84" height="28" fill="#4f9a3c"/>
+    <rect x="40" y="174" width="52" height="8" fill="#4f9a3c"/>
+    <rect x="236" y="180" width="100" height="30" fill="#4f9a3c"/>
+    <rect x="256" y="172" width="64" height="8" fill="#4f9a3c"/>
+
+    <!-- Green Pixel Bushes (Semak-semak hijau kiri & kanan) -->
+    <!-- Left Bush Cluster -->
+    <rect x="28" y="188" width="76" height="24" fill="#256029"/>
+    <rect x="36" y="178" width="56" height="16" fill="#2e7d32"/>
+    <rect x="44" y="172" width="36" height="10" fill="#43a047"/>
+    <rect x="32" y="192" width="24" height="12" fill="#388e3c"/>
+    <rect x="64" y="186" width="32" height="14" fill="#4caf50"/>
+    <rect x="48" y="178" width="16" height="8" fill="#66bb6a"/>
+    <rect x="84" y="194" width="14" height="8" fill="#66bb6a"/>
+    <!-- Tiny pixel flowers/berries on left bush -->
+    <rect x="42" y="186" width="4" height="4" fill="#ef4444"/>
+    <rect x="74" y="192" width="4" height="4" fill="#facc15"/>
+
+    <!-- Right Bush Cluster -->
+    <rect x="254" y="186" width="78" height="26" fill="#256029"/>
+    <rect x="262" y="176" width="62" height="16" fill="#2e7d32"/>
+    <rect x="274" y="168" width="38" height="12" fill="#43a047"/>
+    <rect x="258" y="192" width="28" height="12" fill="#388e3c"/>
+    <rect x="290" y="184" width="36" height="14" fill="#4caf50"/>
+    <rect x="282" y="174" width="20" height="8" fill="#66bb6a"/>
+    <rect x="264" y="196" width="16" height="8" fill="#66bb6a"/>
+    <!-- Tiny pixel flowers/berries on right bush -->
+    <rect x="272" y="186" width="4" height="4" fill="#facc15"/>
+    <rect x="306" y="182" width="4" height="4" fill="#ef4444"/>
+    <rect x="316" y="196" width="4" height="4" fill="#ef4444"/>
+
+    <!-- Minecraft Grass Block & Dirt Ground (NOT gray!) -->
+    <!-- Brown Dirt Base -->
+    <rect x="24" y="216" width="312" height="34" fill="#8b5a2b"/>
+    <!-- Dirt Pixel Texture Specks -->
+    <rect x="36" y="226" width="10" height="8" fill="#6e441f"/>
+    <rect x="72" y="236" width="12" height="8" fill="#6e441f"/>
+    <rect x="118" y="228" width="10" height="6" fill="#543215"/>
+    <rect x="156" y="238" width="14" height="8" fill="#6e441f"/>
+    <rect x="204" y="226" width="12" height="8" fill="#6e441f"/>
+    <rect x="248" y="236" width="10" height="8" fill="#543215"/>
+    <rect x="292" y="228" width="14" height="8" fill="#6e441f"/>
+    <rect x="54" y="234" width="6" height="6" fill="#a06d3b"/>
+    <rect x="136" y="234" width="8" height="6" fill="#a06d3b"/>
+    <rect x="226" y="236" width="8" height="6" fill="#a06d3b"/>
+    <rect x="314" y="240" width="8" height="6" fill="#a06d3b"/>
+
+    <!-- Lush Green Grass Top Layer + Stepped Overhang Teeth -->
+    <rect x="24" y="208" width="312" height="10" fill="#5da338"/>
+    <rect x="24" y="208" width="312" height="4" fill="#76c442"/>
+    <rect x="32" y="218" width="16" height="4" fill="#4b872c"/>
+    <rect x="64" y="218" width="24" height="6" fill="#4b872c"/>
+    <rect x="108" y="218" width="20" height="4" fill="#4b872c"/>
+    <rect x="148" y="218" width="28" height="6" fill="#4b872c"/>
+    <rect x="196" y="218" width="18" height="4" fill="#4b872c"/>
+    <rect x="234" y="218" width="24" height="6" fill="#4b872c"/>
+    <rect x="278" y="218" width="20" height="4" fill="#4b872c"/>
+    <rect x="312" y="218" width="16" height="6" fill="#4b872c"/>
+
+    <!-- Ground shadow under hero's boots -->
+    <rect x="150" y="212" width="62" height="4" fill="#2e5c1e"/>
+
+    <!-- Pixel Torch planted in the grass -->
+    <rect x="106" y="192" width="6" height="20" fill="#78350f"/>
+    <g class="flame">
+      <rect x="104" y="182" width="10" height="10" fill="#f97316"/>
+      <rect x="106" y="178" width="6" height="6" fill="#facc15"/>
+      <rect x="107" y="184" width="4" height="4" fill="#fef08a"/>
+    </g>
+
+    <!-- Pixel Hero Sprite anchored cleanly on green grass -->
+    <g transform="translate(136, 102)">
       <g class="bob">
         <!-- Cape / Hoodie back -->
         <rect x="18" y="54" width="52" height="44" fill="#52525b"/>

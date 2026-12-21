@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/rpg-hero-dark.svg?v=mc1" alt="Player Status Window: hayican — Fatih Abrisam Utomo, IT Student &amp; Web and Mobile Developer" width="900" />
+<img src="assets/rpg-hero-dark.svg?v=mc2" alt="Player Status Window: hayican — Fatih Abrisam Utomo, IT Student &amp; Web and Mobile Developer" width="900" />
 
 <br><br>
 
