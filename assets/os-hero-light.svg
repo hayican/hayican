@@ -27,11 +27,11 @@
 
     <!-- Alert title bar -->
     <rect x="2" y="2" width="896" height="40" fill="url(#warnBar)"/>
-    <circle cx="24" cy="22" r="6" fill="#ffffff" fill-opacity="0.9"/>
-    <circle cx="44" cy="22" r="6" fill="#ffffff" fill-opacity="0.7"/>
-    <circle cx="64" cy="22" r="6" fill="#ffffff" fill-opacity="0.5"/>
-    <text x="450" y="26" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#ffffff">SYSTEM ALERT  —  hayicanOS v2.0 (LIGHT MODE)</text>
-    <text x="876" y="26" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#ffffff">LUX: 9999%</text>
+    <circle cx="24" cy="22" r="6" fill="#0f172a" fill-opacity="0.85"/>
+    <circle cx="44" cy="22" r="6" fill="#0f172a" fill-opacity="0.55"/>
+    <circle cx="64" cy="22" r="6" fill="#0f172a" fill-opacity="0.35"/>
+    <text x="450" y="26" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#0f172a">SYSTEM ALERT  —  hayicanOS v2.0 (LIGHT MODE)</text>
+    <text x="876" y="26" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#0f172a">LUX: 9999%</text>
 
     <!-- Main flashbang dialog -->
     <rect x="36" y="62" width="828" height="162" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
