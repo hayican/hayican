@@ -16,27 +16,27 @@
 
   <!-- Outer stepped pixel frame -->
   <g shape-rendering="crispEdges">
-    <rect x="4" y="0" width="892" height="320" fill="#f8fafc"/>
-    <rect x="0" y="4" width="900" height="312" fill="#f8fafc"/>
-    <rect x="4" y="4" width="892" height="312" fill="#0b091a"/>
-    <rect x="8" y="8" width="884" height="304" fill="#121026"/>
+    <rect x="4" y="0" width="892" height="320" fill="#b4b4be"/>
+    <rect x="0" y="4" width="900" height="312" fill="#b4b4be"/>
+    <rect x="4" y="4" width="892" height="312" fill="#111114"/>
+    <rect x="8" y="8" width="884" height="304" fill="#1c1c21"/>
     <!-- Gold pixel corner rivets -->
-    <rect x="12" y="12" width="6" height="6" fill="#facc15"/>
-    <rect x="882" y="12" width="6" height="6" fill="#facc15"/>
-    <rect x="12" y="302" width="6" height="6" fill="#facc15"/>
-    <rect x="882" y="302" width="6" height="6" fill="#facc15"/>
+    <rect x="12" y="12" width="6" height="6" fill="#d4d4d8"/>
+    <rect x="882" y="12" width="6" height="6" fill="#d4d4d8"/>
+    <rect x="12" y="302" width="6" height="6" fill="#d4d4d8"/>
+    <rect x="882" y="302" width="6" height="6" fill="#d4d4d8"/>
 
     <!-- Top Player Status header strip -->
-    <rect x="20" y="16" width="860" height="30" fill="#231d4a"/>
-    <rect x="20" y="46" width="860" height="2" fill="#3b336b"/>
+    <rect x="20" y="16" width="860" height="30" fill="#3b3b45"/>
+    <rect x="20" y="46" width="860" height="2" fill="#575763"/>
 
     <!-- Left Character Portrait Box -->
-    <rect x="20" y="58" width="320" height="196" fill="#f8fafc"/>
-    <rect x="24" y="62" width="312" height="188" fill="#171333"/>
+    <rect x="20" y="58" width="320" height="196" fill="#b4b4be"/>
+    <rect x="24" y="62" width="312" height="188" fill="#222228"/>
     <!-- Brick backdrop inside portrait -->
-    <rect x="24" y="182" width="312" height="68" fill="#1d1840"/>
-    <rect x="24" y="182" width="312" height="4" fill="#2a2359"/>
-    <rect x="24" y="212" width="312" height="4" fill="#231d4a"/>
+    <rect x="24" y="182" width="312" height="68" fill="#33333c"/>
+    <rect x="24" y="182" width="312" height="4" fill="#52525c"/>
+    <rect x="24" y="212" width="312" height="4" fill="#3b3b45"/>
     <!-- Stars -->
     <rect x="52" y="80" width="4" height="4" fill="#fde047" class="tw1"/>
     <rect x="290" y="92" width="4" height="4" fill="#38bdf8" class="tw2"/>
@@ -50,15 +50,15 @@
       <rect x="48" y="182" width="4" height="6" fill="#fef08a"/>
     </g>
     <!-- Stone pedestal -->
-    <rect x="108" y="220" width="152" height="16" fill="#312a5e"/>
-    <rect x="116" y="216" width="136" height="6" fill="#4c438a"/>
+    <rect x="108" y="220" width="152" height="16" fill="#474752"/>
+    <rect x="116" y="216" width="136" height="6" fill="#71717d"/>
 
     <!-- Pixel Hero Sprite anchored cleanly on pedestal -->
     <g transform="translate(136, 104)">
       <g class="bob">
         <!-- Cape / Hoodie back -->
-        <rect x="18" y="54" width="52" height="44" fill="#312e81"/>
-        <rect x="12" y="66" width="64" height="32" fill="#3730a3"/>
+        <rect x="18" y="54" width="52" height="44" fill="#52525b"/>
+        <rect x="12" y="66" width="64" height="32" fill="#63636e"/>
         <!-- Spiky dark hair -->
         <rect x="24" y="8" width="40" height="8" fill="#0f172a"/>
         <rect x="18" y="16" width="52" height="14" fill="#1e293b"/>
@@ -76,12 +76,12 @@
         <!-- Smile -->
         <rect x="38" y="46" width="12" height="3" fill="#9a3412"/>
         <!-- Torso armor / hoodie -->
-        <rect x="22" y="54" width="44" height="36" fill="#4338ca"/>
+        <rect x="22" y="54" width="44" height="36" fill="#7e7e8a"/>
         <rect x="26" y="54" width="36" height="6" fill="#facc15"/>
         <rect x="38" y="64" width="12" height="12" fill="#facc15"/>
         <rect x="41" y="67" width="6" height="6" fill="#38bdf8"/>
         <!-- Belt -->
-        <rect x="22" y="84" width="44" height="6" fill="#1e1b4b"/>
+        <rect x="22" y="84" width="44" height="6" fill="#27272a"/>
         <rect x="40" y="84" width="8" height="6" fill="#facc15"/>
         <!-- Boots -->
         <rect x="26" y="92" width="14" height="18" fill="#1e293b"/>
@@ -97,19 +97,19 @@
         <rect x="88" y="24" width="4" height="34" fill="#bae6fd"/>
         <!-- Pixel Shield -->
         <rect x="4" y="64" width="16" height="22" fill="#facc15"/>
-        <rect x="7" y="67" width="10" height="16" fill="#1e1b4b"/>
+        <rect x="7" y="67" width="10" height="16" fill="#27272a"/>
         <rect x="10" y="71" width="4" height="8" fill="#34d399"/>
       </g>
     </g>
 
     <!-- LV tag inside portrait -->
     <rect x="144" y="74" width="76" height="22" fill="#facc15"/>
-    <rect x="147" y="77" width="70" height="16" fill="#121026"/>
+    <rect x="147" y="77" width="70" height="16" fill="#1c1c21"/>
 
     <!-- Right Player Status Details Box -->
-    <rect x="356" y="58" width="524" height="196" fill="#f8fafc"/>
-    <rect x="360" y="62" width="516" height="188" fill="#121026"/>
-    <rect x="364" y="66" width="508" height="180" fill="#191536"/>
+    <rect x="356" y="58" width="524" height="196" fill="#b4b4be"/>
+    <rect x="360" y="62" width="516" height="188" fill="#1c1c21"/>
+    <rect x="364" y="66" width="508" height="180" fill="#28282f"/>
 
     <!-- HP Bar (9/10 crimson pixel blocks) -->
     <rect x="382" y="144" width="6" height="4" fill="#ef4444"/>
@@ -126,7 +126,7 @@
     <rect x="640" y="144" width="28" height="16" fill="#ef4444"/>
     <rect x="672" y="144" width="28" height="16" fill="#ef4444"/>
     <rect x="704" y="144" width="28" height="16" fill="#ef4444"/>
-    <rect x="736" y="144" width="28" height="16" fill="#2d2654"/>
+    <rect x="736" y="144" width="28" height="16" fill="#18181d"/>
 
     <!-- MP Bar (9/10 cyan pixel blocks) -->
     <rect x="387" y="172" width="6" height="4" fill="#38bdf8"/>
@@ -142,7 +142,7 @@
     <rect x="640" y="172" width="28" height="16" fill="#38bdf8"/>
     <rect x="672" y="172" width="28" height="16" fill="#38bdf8"/>
     <rect x="704" y="172" width="28" height="16" fill="#38bdf8"/>
-    <rect x="736" y="172" width="28" height="16" fill="#2d2654"/>
+    <rect x="736" y="172" width="28" height="16" fill="#18181d"/>
 
     <!-- XP Bar (8/10 emerald pixel blocks) -->
     <rect x="387" y="200" width="6" height="16" fill="#22c55e"/>
@@ -155,12 +155,12 @@
     <rect x="608" y="200" width="28" height="16" fill="#22c55e"/>
     <rect x="640" y="200" width="28" height="16" fill="#22c55e"/>
     <rect x="672" y="200" width="28" height="16" fill="#22c55e"/>
-    <rect x="704" y="200" width="28" height="16" fill="#2d2654"/>
-    <rect x="736" y="200" width="28" height="16" fill="#2d2654"/>
+    <rect x="704" y="200" width="28" height="16" fill="#18181d"/>
+    <rect x="736" y="200" width="28" height="16" fill="#18181d"/>
 
     <!-- Bottom status info bar -->
-    <rect x="20" y="266" width="860" height="34" fill="#191536"/>
-    <rect x="20" y="266" width="860" height="2" fill="#3b336b"/>
+    <rect x="20" y="266" width="860" height="34" fill="#28282f"/>
+    <rect x="20" y="266" width="860" height="2" fill="#575763"/>
   </g>
 
   <!-- Typography -->
@@ -169,20 +169,20 @@
 
   <text x="182" y="89" text-anchor="middle" class="px" font-size="12" font-weight="700" fill="#facc15">LV.21</text>
 
-  <text x="384" y="96" class="px" font-size="24" font-weight="700" fill="#0b091a">HAYICAN</text>
+  <text x="384" y="96" class="px" font-size="24" font-weight="700" fill="#111114">HAYICAN</text>
   <text x="382" y="94" class="px" font-size="24" font-weight="700" fill="#facc15">HAYICAN</text>
-  <text x="518" y="93" class="px-tight" font-size="15" font-weight="700" fill="#f8fafc">// Fatih Abrisam Utomo</text>
+  <text x="518" y="93" class="px-tight" font-size="15" font-weight="700" fill="#f4f4f5">// Fatih Abrisam Utomo</text>
 
   <text x="382" y="116" class="px-tight" font-size="12.5" font-weight="700" fill="#cbd5e1">CLASS : WEB &amp; MOBILE DEVELOPER</text>
   <text x="382" y="133" class="px-tight" font-size="12" fill="#94a3b8">GUILD : IT STUDENT · HACKATHON COLLABORATOR</text>
 
-  <text x="410" y="157" class="px" font-size="13" font-weight="700" fill="#f8fafc">HP</text>
+  <text x="410" y="157" class="px" font-size="13" font-weight="700" fill="#f4f4f5">HP</text>
   <text x="858" y="157" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#fca5a5">90/100</text>
 
-  <text x="410" y="185" class="px" font-size="13" font-weight="700" fill="#f8fafc">MP</text>
+  <text x="410" y="185" class="px" font-size="13" font-weight="700" fill="#f4f4f5">MP</text>
   <text x="858" y="185" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#7dd3fc">94/100</text>
 
-  <text x="410" y="213" class="px" font-size="13" font-weight="700" fill="#f8fafc">XP</text>
+  <text x="410" y="213" class="px" font-size="13" font-weight="700" fill="#f4f4f5">XP</text>
   <text x="858" y="213" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#86efac">80/100</text>
 
   <text x="382" y="236" class="px-tight" font-size="11.5" fill="#94a3b8">TRAIT : FAST SHIPPER · TEAM PLAYER · FULL-STACK</text>

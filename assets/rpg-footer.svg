@@ -3,9 +3,9 @@
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
   </style>
   <g shape-rendering="crispEdges">
-    <rect x="4" y="0" width="892" height="48" fill="#f8fafc"/>
-    <rect x="0" y="4" width="900" height="40" fill="#f8fafc"/>
-    <rect x="4" y="4" width="892" height="40" fill="#121026"/>
+    <rect x="4" y="0" width="892" height="48" fill="#b4b4be"/>
+    <rect x="0" y="4" width="900" height="40" fill="#b4b4be"/>
+    <rect x="4" y="4" width="892" height="40" fill="#1c1c21"/>
     <!-- Pixel Save Star -->
     <rect x="26" y="16" width="4" height="16" fill="#facc15"/>
     <rect x="20" y="22" width="16" height="4" fill="#facc15"/>

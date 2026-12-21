@@ -4,21 +4,21 @@
     .sans { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
   </style>
   <g shape-rendering="crispEdges">
-    <rect x="4" y="0" width="412" height="196" fill="#f8fafc"/>
-    <rect x="0" y="4" width="420" height="188" fill="#f8fafc"/>
-    <rect x="4" y="4" width="412" height="188" fill="#121026"/>
-    <rect x="8" y="8" width="404" height="180" fill="#191536"/>
-    <rect x="10" y="10" width="4" height="4" fill="#facc15"/>
-    <rect x="406" y="10" width="4" height="4" fill="#facc15"/>
-    <rect x="12" y="12" width="396" height="28" fill="#231d4a"/>
-    <rect x="12" y="40" width="396" height="2" fill="#3b336b"/>
-    <rect x="20" y="17" width="76" height="18" fill="#c084fc"/>
-    <rect x="20" y="148" width="98" height="24" fill="#121026" stroke="#facc15" stroke-width="2"/>
+    <rect x="4" y="0" width="412" height="196" fill="#b4b4be"/>
+    <rect x="0" y="4" width="420" height="188" fill="#b4b4be"/>
+    <rect x="4" y="4" width="412" height="188" fill="#1c1c21"/>
+    <rect x="8" y="8" width="404" height="180" fill="#28282f"/>
+    <rect x="10" y="10" width="4" height="4" fill="#d4d4d8"/>
+    <rect x="406" y="10" width="4" height="4" fill="#d4d4d8"/>
+    <rect x="12" y="12" width="396" height="28" fill="#3b3b45"/>
+    <rect x="12" y="40" width="396" height="2" fill="#575763"/>
+    <rect x="20" y="17" width="76" height="18" fill="#d4d4d8"/>
+    <rect x="20" y="148" width="98" height="24" fill="#1c1c21" stroke="#facc15" stroke-width="2"/>
   </g>
   <text x="58" y="30" text-anchor="middle" class="px" font-size="11" font-weight="700" fill="#0f172a">QUEST S</text>
   <text x="398" y="30" text-anchor="end" class="px" font-size="11.5" font-weight="700" fill="#22c55e">OPEN ▸</text>
 
-  <text x="22" y="75" class="px" font-size="22" font-weight="700" fill="#0b091a">LAPORPAK</text>
+  <text x="22" y="75" class="px" font-size="22" font-weight="700" fill="#111114">LAPORPAK</text>
   <text x="20" y="73" class="px" font-size="22" font-weight="700" fill="#facc15">LAPORPAK</text>
   <text x="20" y="102" class="sans" font-size="13.5" fill="#e2e8f0">Two-way public infrastructure reporting and</text>
   <text x="20" y="122" class="sans" font-size="13.5" fill="#cbd5e1">audit platform for Surabaya-Sidoarjo (SDG 16).</text>
