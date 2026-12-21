@@ -1,0 +1,40 @@
+name: Sync Live Contribution Grid
+
+on:
+  schedule:
+    # Run every 6 hours to keep the Minecraft TNT contribution grid synced
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-contrib:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate live Minecraft TNT contribution SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: hayican
+        run: node scripts/generate-contrib.mjs
+
+      - name: Commit and push if updated
+        run: |
+          if git diff --quiet assets/rpg-contrib.svg assets/rpg-h-contrib.svg README.md; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/rpg-contrib.svg assets/rpg-h-contrib.svg README.md
+          git commit -m "chore: sync live GitHub contribution grid"
+          git push
