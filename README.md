@@ -2,7 +2,7 @@
 
 <img src="assets/rpg-hero-dark.svg?v=mc2" alt="Player Status Window: hayican — Fatih Abrisam Utomo, IT Student &amp; Web and Mobile Developer" width="900" />
 
-<br><br>
+<br>
 
 <img src="assets/rpg-h-about.svg?v=mc1" alt="Character Sheet" width="900" />
 
@@ -14,8 +14,6 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 <br>
 
 <img src="assets/rpg-h-stack.svg?v=mc1" alt="Equipped Gear" width="900" />
-
-<br>
 
 <img src="https://skillicons.dev/icons?i=ts,js,php,html,css,react,nextjs,svelte,laravel,docker&theme=dark" alt="TypeScript, JavaScript, PHP, HTML, CSS, React, Next.js, Svelte, Laravel, Docker" />
 
@@ -35,7 +33,7 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 
 <sub><i>Note: Live GitHub cards track public repos owned by <code>@hayican</code>; most competition &amp; hackathon commits live in collaborator repos below.</i></sub>
 
-<br><br>
+<br>
 
 <img src="assets/rpg-h-work.svg?v=mc1" alt="Quest Log" width="900" />
 
@@ -46,7 +44,7 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 <a href="https://github.com/AryaKhaslana/mage12-mobile"><img src="assets/rpg-p-tanisync.svg?v=mc1" alt="TaniSync: Urban farming assistant with weather automation, Gemini AI and a community feed. React Native, TypeScript" width="420" /></a>
 <a href="https://github.com/Rejaacoding/laporpak-techcomfest2027"><img src="assets/rpg-p-laporpak.svg?v=mc1" alt="LaporPak: Two-way public infrastructure reporting and audit platform for Surabaya-Sidoarjo. TypeScript" width="420" /></a>
 
-<br><br>
+<br>
 
 <img src="assets/rpg-h-contact.svg?v=mc1" alt="Guild and Contact" width="900" />
 
