@@ -46,8 +46,8 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 
 <br>
 
-<img src="assets/rpg-h-contrib.svg?v=202612210655" alt="Contribution Log" width="900" />
-<img src="assets/rpg-contrib.svg?v=202612210655" alt="Minecraft Contribution Grid with exploding TNT that clears blocks and respawns them 1 second later" width="900" />
+<img src="assets/rpg-h-contrib.svg?v=202612210658" alt="Contribution Log" width="900" />
+<img src="assets/rpg-contrib.svg?v=202612210658" alt="Minecraft Contribution Grid with exploding TNT that clears blocks and respawns them 1 second later" width="900" />
 
 <br><br>
 
