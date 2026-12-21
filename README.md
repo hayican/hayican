@@ -8,7 +8,7 @@
 
 <br>
 
-I'm **Fatih Abrisam Utomo (`hayican`)**, an IT student who builds **web and mobile apps**, mostly with teams for competitions and hackathons.
+I'm **Fatih Abrisam Utomo (`hayican`)**, an IT student who builds **web and mobile apps**, mostly with teams for <br> competitions and hackathons.
 I usually join as a collaborator, so most of my work lives in my teammates' repositories.
 
 <br>
