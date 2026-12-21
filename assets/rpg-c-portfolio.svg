@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 54" width="200" height="54" role="img" aria-label="Portfolio">
+  <style>.px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }</style>
+  <g shape-rendering="crispEdges">
+    <rect x="4" y="0" width="192" height="54" fill="#f8fafc"/>
+    <rect x="0" y="4" width="200" height="46" fill="#f8fafc"/>
+    <rect x="4" y="4" width="192" height="46" fill="#121026"/>
+    <!-- 3D retro pixel bevel -->
+    <rect x="8" y="8" width="184" height="4" fill="#38bdf8"/>
+    <rect x="8" y="42" width="184" height="4" fill="#0369a1"/>
+    <rect x="8" y="12" width="184" height="30" fill="#1b1738"/>
+  </g>
+  <text x="100" y="33" text-anchor="middle" class="px" font-size="14" font-weight="700" fill="#38bdf8">▸ PORTFOLIO</text>
+</svg>
