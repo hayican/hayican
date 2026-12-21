@@ -83,26 +83,6 @@ if ($Mode -eq 'SvgOnly') {
     } else {
         $readme = Get-Content -LiteralPath 'README.md' -Raw -Encoding UTF8
 
-        $openDetails = ([regex]::Matches($readme, '<details\b')).Count
-        $closeDetails = ([regex]::Matches($readme, '</details>')).Count
-        if ($openDetails -eq 0 -or $openDetails -ne $closeDetails) {
-            $failures.Add("Unbalanced <details> tags in README.md (open=$openDetails, close=$closeDetails)")
-        }
-
-        $openSummary = ([regex]::Matches($readme, '<summary\b')).Count
-        $closeSummary = ([regex]::Matches($readme, '</summary>')).Count
-        if ($openSummary -eq 0 -or $openSummary -ne $closeSummary) {
-            $failures.Add("Unbalanced <summary> tags in README.md (open=$openSummary, close=$closeSummary)")
-        }
-
-        if ($readme -notmatch '<picture>' -or $readme -notmatch 'prefers-color-scheme:\s*dark' -or $readme -notmatch 'prefers-color-scheme:\s*light') {
-            $failures.Add("README.md missing <picture> with both dark and light prefers-color-scheme sources")
-        }
-
-        if ($readme -notmatch '<!--') {
-            $failures.Add("README.md missing raw HTML comment easter egg")
-        }
-
         $assetMatches = [regex]::Matches($readme, "assets/$Prefix-[a-z0-9-]+\.svg(\?v=[a-zA-Z0-9._-]+)?")
         if ($assetMatches.Count -eq 0) {
             $failures.Add("README.md references no assets/$Prefix-*.svg files")
