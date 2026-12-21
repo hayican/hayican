@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/rpg-hero-dark.svg?v=rpg4" alt="Player Status Window: hayican — Fatih Abrisam Utomo, IT Student &amp; Web and Mobile Developer" width="900" />
+<img src="assets/rpg-hero-dark.svg?v=mc1" alt="Player Status Window: hayican — Fatih Abrisam Utomo, IT Student &amp; Web and Mobile Developer" width="900" />
 
 <br><br>
 
-<img src="assets/rpg-h-about.svg?v=rpg4" alt="Character Sheet" width="900" />
+<img src="assets/rpg-h-about.svg?v=mc1" alt="Character Sheet" width="900" />
 
 <br>
 
@@ -13,7 +13,7 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 
 <br>
 
-<img src="assets/rpg-h-stack.svg?v=rpg4" alt="Equipped Gear" width="900" />
+<img src="assets/rpg-h-stack.svg?v=mc1" alt="Equipped Gear" width="900" />
 
 <br>
 
@@ -25,42 +25,42 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 
 <br>
 
-<img src="assets/rpg-h-stats.svg?v=rpg4" alt="Skill Tree and Coding Stats" width="900" />
+<img src="assets/rpg-h-stats.svg?v=mc1" alt="Skill Tree and Coding Stats" width="900" />
 
 <br>
 
-<img src="assets/rpg-stats.svg?v=rpg4" alt="Player Skill Tree showing primary stacks across personal and team projects" width="900" />
+<img src="assets/rpg-stats.svg?v=mc1" alt="Player Skill Tree showing primary stacks across personal and team projects" width="900" />
 
 <br>
 
-<img src="https://github-readme-stats.vercel.app/api?username=hayican&show_icons=true&hide=issues,stars&card_width=420&bg_color=28282f&border_color=b4b4be&border_radius=0&title_color=facc15&text_color=f4f4f5&icon_color=22c55e" alt="hayican GitHub Stats" width="408" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hayican&layout=compact&card_width=380&exclude_repo=hayican&bg_color=28282f&border_color=b4b4be&border_radius=0&title_color=facc15&text_color=f4f4f5" alt="hayican Top Languages" width="380" />
+<img src="https://github-readme-stats.vercel.app/api?username=hayican&show_icons=true&hide=issues,stars&card_width=420&bg_color=c6c6c6&border_color=555555&border_radius=0&title_color=18181b&text_color=27272a&icon_color=15803d" alt="hayican GitHub Stats" width="408" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hayican&layout=compact&card_width=380&exclude_repo=hayican&bg_color=c6c6c6&border_color=555555&border_radius=0&title_color=18181b&text_color=27272a" alt="hayican Top Languages" width="380" />
 
 <sub><i>Note: Live GitHub cards track public repos owned by <code>@hayican</code>; most competition &amp; hackathon commits live in collaborator repos below.</i></sub>
 
 <br><br>
 
-<img src="assets/rpg-h-work.svg?v=rpg4" alt="Quest Log" width="900" />
+<img src="assets/rpg-h-work.svg?v=mc1" alt="Quest Log" width="900" />
 
 <br>
 
-<a href="https://github.com/AryaKhaslana/ISCI-OrienaWeb"><img src="assets/rpg-p-oriena.svg?v=rpg4" alt="OrienaWeb: E-commerce frontend for an artisan bakery. React, Vite, Tailwind, Framer Motion" width="420" /></a>
-<a href="https://github.com/AryaKhaslana/FICTPACTCUP-Fsociety"><img src="assets/rpg-p-xpact.svg?v=rpg4" alt="XPact: Gamified quest platform connecting vocational students with local SMEs. JavaScript" width="420" /></a>
-<a href="https://github.com/AryaKhaslana/mage12-mobile"><img src="assets/rpg-p-tanisync.svg?v=rpg4" alt="TaniSync: Urban farming assistant with weather automation, Gemini AI and a community feed. React Native, TypeScript" width="420" /></a>
-<a href="https://github.com/Rejaacoding/laporpak-techcomfest2027"><img src="assets/rpg-p-laporpak.svg?v=rpg4" alt="LaporPak: Two-way public infrastructure reporting and audit platform for Surabaya-Sidoarjo. TypeScript" width="420" /></a>
+<a href="https://github.com/AryaKhaslana/ISCI-OrienaWeb"><img src="assets/rpg-p-oriena.svg?v=mc1" alt="OrienaWeb: E-commerce frontend for an artisan bakery. React, Vite, Tailwind, Framer Motion" width="420" /></a>
+<a href="https://github.com/AryaKhaslana/FICTPACTCUP-Fsociety"><img src="assets/rpg-p-xpact.svg?v=mc1" alt="XPact: Gamified quest platform connecting vocational students with local SMEs. JavaScript" width="420" /></a>
+<a href="https://github.com/AryaKhaslana/mage12-mobile"><img src="assets/rpg-p-tanisync.svg?v=mc1" alt="TaniSync: Urban farming assistant with weather automation, Gemini AI and a community feed. React Native, TypeScript" width="420" /></a>
+<a href="https://github.com/Rejaacoding/laporpak-techcomfest2027"><img src="assets/rpg-p-laporpak.svg?v=mc1" alt="LaporPak: Two-way public infrastructure reporting and audit platform for Surabaya-Sidoarjo. TypeScript" width="420" /></a>
 
 <br><br>
 
-<img src="assets/rpg-h-contact.svg?v=rpg4" alt="Guild and Contact" width="900" />
+<img src="assets/rpg-h-contact.svg?v=mc1" alt="Guild and Contact" width="900" />
 
 <br>
 
-<a href="https://f4tihh-portfolio.vercel.app"><img src="assets/rpg-c-portfolio.svg?v=rpg4" alt="Portfolio" width="200" /></a>
-<a href="https://www.linkedin.com/in/fatih-abrisam-utomo-982ab3411"><img src="assets/rpg-c-linkedin.svg?v=rpg4" alt="LinkedIn" width="200" /></a>
-<a href="https://www.instagram.com/fatihabrisamm/"><img src="assets/rpg-c-instagram.svg?v=rpg4" alt="Instagram" width="200" /></a>
+<a href="https://f4tihh-portfolio.vercel.app"><img src="assets/rpg-c-portfolio.svg?v=mc1" alt="Portfolio" width="200" /></a>
+<a href="https://www.linkedin.com/in/fatih-abrisam-utomo-982ab3411"><img src="assets/rpg-c-linkedin.svg?v=mc1" alt="LinkedIn" width="200" /></a>
+<a href="https://www.instagram.com/fatihabrisamm/"><img src="assets/rpg-c-instagram.svg?v=mc1" alt="Instagram" width="200" /></a>
 
 <br><br>
 
-<img src="assets/rpg-footer.svg?v=rpg4" alt="Player Status Footer" width="900" />
+<img src="assets/rpg-footer.svg?v=mc1" alt="Player Status Footer" width="900" />
 
 </div>

@@ -14,29 +14,33 @@
     }
   </style>
 
-  <!-- Outer stepped pixel frame -->
   <g shape-rendering="crispEdges">
-    <rect x="4" y="0" width="892" height="320" fill="#b4b4be"/>
-    <rect x="0" y="4" width="900" height="312" fill="#b4b4be"/>
-    <rect x="4" y="4" width="892" height="312" fill="#111114"/>
-    <rect x="8" y="8" width="884" height="304" fill="#1c1c21"/>
-    <!-- Gold pixel corner rivets -->
-    <rect x="12" y="12" width="6" height="6" fill="#d4d4d8"/>
-    <rect x="882" y="12" width="6" height="6" fill="#d4d4d8"/>
-    <rect x="12" y="302" width="6" height="6" fill="#d4d4d8"/>
-    <rect x="882" y="302" width="6" height="6" fill="#d4d4d8"/>
-
+    <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
+    <rect x="4" y="0" width="892" height="320" fill="#000000"/>
+    <rect x="0" y="4" width="900" height="312" fill="#000000"/>
+    <rect x="4" y="4" width="892" height="312" fill="#c6c6c6"/>
+    <!-- 3D Top & Left White Iron Highlight -->
+    <rect x="4" y="4" width="888" height="4" fill="#ffffff"/>
+    <rect x="4" y="4" width="4" height="308" fill="#ffffff"/>
+    <!-- 3D Bottom & Right Dark Iron Shadow -->
+    <rect x="8" y="312" width="888" height="4" fill="#555555"/>
+    <rect x="892" y="8" width="4" height="308" fill="#555555"/>
+    <!-- Recessed Dark-Stone Inventory Display Screen -->
+    <rect x="12" y="12" width="876" height="296" fill="#373737"/>
+    <rect x="14" y="306" width="874" height="2" fill="#ffffff"/>
+    <rect x="886" y="14" width="2" height="294" fill="#ffffff"/>
+    <rect x="14" y="14" width="872" height="292" fill="#2b2b2b"/>
     <!-- Top Player Status header strip -->
-    <rect x="20" y="16" width="860" height="30" fill="#3b3b45"/>
-    <rect x="20" y="46" width="860" height="2" fill="#575763"/>
+    <rect x="20" y="16" width="860" height="30" fill="#4a4a4a"/>
+    <rect x="20" y="46" width="860" height="2" fill="#7a7a7a"/>
 
     <!-- Left Character Portrait Box -->
-    <rect x="20" y="58" width="320" height="196" fill="#b4b4be"/>
-    <rect x="24" y="62" width="312" height="188" fill="#222228"/>
+    <rect x="20" y="58" width="320" height="196" fill="#c6c6c6"/>
+    <rect x="24" y="62" width="312" height="188" fill="#242424"/>
     <!-- Brick backdrop inside portrait -->
     <rect x="24" y="182" width="312" height="68" fill="#33333c"/>
     <rect x="24" y="182" width="312" height="4" fill="#52525c"/>
-    <rect x="24" y="212" width="312" height="4" fill="#3b3b45"/>
+    <rect x="24" y="212" width="312" height="4" fill="#4a4a4a"/>
     <!-- Stars -->
     <rect x="52" y="80" width="4" height="4" fill="#fde047" class="tw1"/>
     <rect x="290" y="92" width="4" height="4" fill="#38bdf8" class="tw2"/>
@@ -104,12 +108,12 @@
 
     <!-- LV tag inside portrait -->
     <rect x="144" y="74" width="76" height="22" fill="#facc15"/>
-    <rect x="147" y="77" width="70" height="16" fill="#1c1c21"/>
+    <rect x="147" y="77" width="70" height="16" fill="#1f1f1f"/>
 
     <!-- Right Player Status Details Box -->
-    <rect x="356" y="58" width="524" height="196" fill="#b4b4be"/>
-    <rect x="360" y="62" width="516" height="188" fill="#1c1c21"/>
-    <rect x="364" y="66" width="508" height="180" fill="#28282f"/>
+    <rect x="356" y="58" width="524" height="196" fill="#c6c6c6"/>
+    <rect x="360" y="62" width="516" height="188" fill="#1f1f1f"/>
+    <rect x="364" y="66" width="508" height="180" fill="#2b2b2b"/>
 
     <!-- HP Bar (9/10 crimson pixel blocks) -->
     <rect x="382" y="144" width="6" height="4" fill="#ef4444"/>
@@ -159,8 +163,8 @@
     <rect x="736" y="200" width="28" height="16" fill="#18181d"/>
 
     <!-- Bottom status info bar -->
-    <rect x="20" y="266" width="860" height="34" fill="#28282f"/>
-    <rect x="20" y="266" width="860" height="2" fill="#575763"/>
+    <rect x="20" y="266" width="860" height="34" fill="#2b2b2b"/>
+    <rect x="20" y="266" width="860" height="2" fill="#7a7a7a"/>
   </g>
 
   <!-- Typography -->

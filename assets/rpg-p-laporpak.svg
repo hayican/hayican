@@ -4,16 +4,25 @@
     .sans { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
   </style>
   <g shape-rendering="crispEdges">
-    <rect x="4" y="0" width="412" height="196" fill="#b4b4be"/>
-    <rect x="0" y="4" width="420" height="188" fill="#b4b4be"/>
-    <rect x="4" y="4" width="412" height="188" fill="#1c1c21"/>
-    <rect x="8" y="8" width="404" height="180" fill="#28282f"/>
-    <rect x="10" y="10" width="4" height="4" fill="#d4d4d8"/>
-    <rect x="406" y="10" width="4" height="4" fill="#d4d4d8"/>
-    <rect x="12" y="12" width="396" height="28" fill="#3b3b45"/>
-    <rect x="12" y="40" width="396" height="2" fill="#575763"/>
+    <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
+    <rect x="4" y="0" width="412" height="196" fill="#000000"/>
+    <rect x="0" y="4" width="420" height="188" fill="#000000"/>
+    <rect x="4" y="4" width="412" height="188" fill="#c6c6c6"/>
+    <!-- 3D Top & Left White Iron Highlight -->
+    <rect x="4" y="4" width="408" height="4" fill="#ffffff"/>
+    <rect x="4" y="4" width="4" height="184" fill="#ffffff"/>
+    <!-- 3D Bottom & Right Dark Iron Shadow -->
+    <rect x="8" y="188" width="408" height="4" fill="#555555"/>
+    <rect x="412" y="8" width="4" height="184" fill="#555555"/>
+    <!-- Recessed Dark-Stone Inventory Display Screen -->
+    <rect x="10" y="10" width="400" height="176" fill="#373737"/>
+    <rect x="12" y="184" width="398" height="2" fill="#ffffff"/>
+    <rect x="408" y="12" width="2" height="174" fill="#ffffff"/>
+    <rect x="12" y="12" width="396" height="172" fill="#2b2b2b"/>
+    <rect x="12" y="12" width="396" height="28" fill="#4a4a4a"/>
+    <rect x="12" y="40" width="396" height="2" fill="#7a7a7a"/>
     <rect x="20" y="17" width="76" height="18" fill="#d4d4d8"/>
-    <rect x="20" y="148" width="98" height="24" fill="#1c1c21" stroke="#facc15" stroke-width="2"/>
+    <rect x="20" y="148" width="98" height="24" fill="#1f1f1f" stroke="#facc15" stroke-width="2"/>
   </g>
   <text x="58" y="30" text-anchor="middle" class="px" font-size="11" font-weight="700" fill="#0f172a">QUEST S</text>
   <text x="398" y="30" text-anchor="end" class="px" font-size="11.5" font-weight="700" fill="#22c55e">OPEN ▸</text>
