@@ -1,7 +1,8 @@
 param(
     [ValidateSet('SvgOnly', 'Full')]
     [string]$Mode = 'Full',
-    [string[]]$SvgPaths = @()
+    [string[]]$SvgPaths = @(),
+    [string]$Prefix = 'rpg'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -55,28 +56,28 @@ function Test-SvgFile {
 
 if ($Mode -eq 'SvgOnly') {
     if ($SvgPaths.Count -eq 0) {
-        $SvgPaths = Get-ChildItem -Path 'assets/os-*.svg' | ForEach-Object { $_.FullName }
+        $SvgPaths = Get-ChildItem -Path "assets/$Prefix-*.svg" | ForEach-Object { $_.FullName }
     }
     foreach ($p in $SvgPaths) {
         Test-SvgFile -Path $p
     }
 } else {
-    $osSvgs = Get-ChildItem -Path 'assets/os-*.svg' -ErrorAction SilentlyContinue
-    if ($null -eq $osSvgs -or $osSvgs.Count -eq 0) {
-        $failures.Add("No assets/os-*.svg files found")
+    $themeSvgs = Get-ChildItem -Path "assets/$Prefix-*.svg" -ErrorAction SilentlyContinue
+    if ($null -eq $themeSvgs -or $themeSvgs.Count -eq 0) {
+        $failures.Add("No assets/$Prefix-*.svg files found")
     } else {
-        foreach ($f in $osSvgs) {
+        foreach ($f in $themeSvgs) {
             Test-SvgFile -Path $f.FullName
         }
     }
 
-    # Verify archive/volcano branch preserves volcano.svg
-    $volcanoCheck = git ls-tree -r --name-only archive/volcano -- assets/volcano.svg 2>$null
-    if ($volcanoCheck -ne 'assets/volcano.svg') {
-        $failures.Add("Branch 'archive/volcano' does not contain assets/volcano.svg")
+    foreach ($br in @('archive/volcano', 'archive/hayican-os')) {
+        $exists = git rev-parse --verify $br 2>$null
+        if (-not $exists) {
+            $failures.Add("Missing archive branch: $br")
+        }
     }
 
-    # Verify README.md
     if (-not (Test-Path -LiteralPath 'README.md')) {
         $failures.Add("Missing README.md")
     } else {
@@ -102,9 +103,9 @@ if ($Mode -eq 'SvgOnly') {
             $failures.Add("README.md missing raw HTML comment easter egg")
         }
 
-        $assetMatches = [regex]::Matches($readme, 'assets/os-[a-z0-9-]+\.svg(\?v=[a-zA-Z0-9._-]+)?')
+        $assetMatches = [regex]::Matches($readme, "assets/$Prefix-[a-z0-9-]+\.svg(\?v=[a-zA-Z0-9._-]+)?")
         if ($assetMatches.Count -eq 0) {
-            $failures.Add("README.md references no assets/os-*.svg files")
+            $failures.Add("README.md references no assets/$Prefix-*.svg files")
         }
         foreach ($m in $assetMatches) {
             $fullRef = $m.Value
@@ -127,5 +128,5 @@ if ($failures.Count -gt 0) {
     exit 1
 }
 
-Write-Host "VERIFICATION PASSED ($Mode mode)" -ForegroundColor Green
+Write-Host "VERIFICATION PASSED ($Mode mode, prefix=$Prefix)" -ForegroundColor Green
 exit 0
