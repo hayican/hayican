@@ -2,8 +2,9 @@
 /**
  * Fetches live GitHub contribution calendar for @hayican via GitHub GraphQL API
  * and regenerates:
- *   - assets/rpg-h-contrib.svg
- *   - assets/rpg-contrib.svg (Minecraft #C6C6C6 Iron GUI + TNT Explosion + 1s Auto-Respawn)
+ *   - assets/rpg-h-contrib.svg (Minecraft #C6C6C6 Iron GUI + Diamond Pickaxe icon)
+ *   - assets/rpg-contrib.svg   (Live Contribution Grid mined block-by-block by a
+ *                               Minecraft Diamond Pickaxe, then respawns 1s later)
  *   - Cache-bust query params in README.md for both SVGs
  *
  * Zero external dependencies (requires Node 18+ with built-in fetch).
@@ -39,7 +40,7 @@ async function fetchContributions() {
       }
       weeks.push({ contributionDays: days });
     }
-    return { totalContributions: 702, weeks };
+    return { totalContributions: 340, weeks };
   }
 
   if (!TOKEN) {
@@ -107,14 +108,15 @@ function buildHeaderSvg(total) {
     <rect x="10" y="42" width="882" height="2" fill="#ffffff"/>
     <rect x="890" y="10" width="2" height="34" fill="#ffffff"/>
     <rect x="10" y="10" width="880" height="32" fill="#2b2b2b"/>
-    <!-- Pixel Minecraft TNT Icon -->
-    <rect x="24" y="14" width="24" height="24" fill="#dc2626"/>
-    <rect x="24" y="14" width="8" height="6" fill="#b91c1c"/>
-    <rect x="40" y="32" width="8" height="6" fill="#b91c1c"/>
-    <rect x="24" y="21" width="24" height="10" fill="#f8fafc"/>
-    <rect x="27" y="24" width="4" height="4" fill="#18181b"/>
-    <rect x="34" y="24" width="4" height="4" fill="#18181b"/>
-    <rect x="41" y="24" width="4" height="4" fill="#18181b"/>
+    <!-- Pixel Minecraft Diamond Pickaxe Icon -->
+    <rect x="28" y="14" width="14" height="4" fill="#38bdf8"/>
+    <rect x="38" y="18" width="6" height="10" fill="#38bdf8"/>
+    <rect x="34" y="14" width="4" height="4" fill="#e0f2fe"/>
+    <rect x="34" y="18" width="4" height="4" fill="#0284c7"/>
+    <rect x="30" y="22" width="4" height="4" fill="#92400e"/>
+    <rect x="26" y="26" width="4" height="4" fill="#92400e"/>
+    <rect x="22" y="30" width="4" height="4" fill="#78350f"/>
+    <rect x="18" y="34" width="4" height="4" fill="#78350f"/>
   </g>
   <text x="62" y="33" class="px" font-size="17" font-weight="700" fill="#111114">CONTRIBUTION LOG</text>
   <text x="60" y="31" class="px" font-size="17" font-weight="700" fill="#22c55e">CONTRIBUTION LOG</text>
@@ -135,99 +137,116 @@ function buildContribSvg(total, allWeeks) {
   const startY = 66;
 
   const baseSlots = [];
-  const activeCells = [];
+  const activeBlocks = [];
 
+  // Collect base slots + active blocks in smooth snake-column order (down even cols, up odd cols)
   for (let c = 0; c < cols; c++) {
     const week = weeks[c] || { contributionDays: [] };
     for (let r = 0; r < rows; r++) {
       const x = startX + c * (cellW + gapX);
       const y = startY + r * (cellH + gapY);
       baseSlots.push(`      <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="#181818"/>`);
+    }
 
+    const rowOrder = c % 2 === 0 ? [0, 1, 2, 3, 4, 5, 6] : [6, 5, 4, 3, 2, 1, 0];
+    for (const r of rowOrder) {
       const day = week.contributionDays[r];
       const level = day?.contributionLevel || 'NONE';
       if (level !== 'NONE') {
+        const x = startX + c * (cellW + gapX);
+        const y = startY + r * (cellH + gapY);
         const fill = LEVEL_COLORS[level] || '#22c55e';
-        const dist = Math.abs(c - 17.5) + Math.abs(r - 3);
-        const cls = dist < 7 ? 'g1' : dist < 13 ? 'g2' : 'g3';
-        activeCells.push(`      <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="${fill}" class="${cls}"/>`);
+        activeBlocks.push({ x, y, fill });
       }
     }
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 236" width="900" height="236" role="img" aria-label="Minecraft Contribution Grid: ${total} live contributions with TNT explosion and 1 second auto-respawn">
+  // Animation timeline (12s total cycle):
+  //   0%  - 10% : Intact grid (1.2s)
+  //  10%  - 76% : Diamond Pickaxe mines every active block one by one (7.9s)
+  //  76%  - 85% : All blocks mined / empty grid (~1.08s, ~1 second!)
+  //  85%  - 89% : Emerald respawn flash -> all blocks pop back
+  //  89%  - 100%: Restored & stable (1.3s)
+  const durationSec = 12;
+  const mineStart = 10;
+  const mineEnd = 76;
+  const respawnAt = 85.5;
+  const count = activeBlocks.length;
+
+  const blockCss = [];
+  const blockRects = [];
+  const pickaxeStops = [];
+
+  if (count > 0) {
+    const first = activeBlocks[0];
+    const last = activeBlocks[count - 1];
+
+    pickaxeStops.push(`      0%, ${(mineStart - 1).toFixed(2)}% { transform: translate(${first.x}px, ${first.y - 12}px); opacity: 0; }`);
+    pickaxeStops.push(`      ${mineStart.toFixed(2)}% { transform: translate(${first.x}px, ${first.y - 12}px); opacity: 1; }`);
+
+    // Sample up to 60 smooth waypoints for the pickaxe path so CSS stays compact & buttery
+    const stepStride = Math.max(1, Math.ceil(count / 60));
+
+    for (let i = 0; i < count; i++) {
+      const b = activeBlocks[i];
+      const pct = mineStart + ((i + 0.5) / count) * (mineEnd - mineStart);
+      const before = Math.max(mineStart, pct - 0.15).toFixed(2);
+      const hit = pct.toFixed(2);
+
+      blockCss.push(
+        `    .b${i} { animation: m${i} ${durationSec}s linear infinite; }\n` +
+        `    @keyframes m${i} { 0%, ${before}% { opacity: 1; } ${hit}%, ${respawnAt}% { opacity: 0; } ${(respawnAt + 1.5).toFixed(1)}%, 100% { opacity: 1; } }`
+      );
+      blockRects.push(`      <rect x="${b.x}" y="${b.y}" width="${cellW}" height="${cellH}" fill="${b.fill}" class="b${i}"/>`);
+
+      if (i % stepStride === 0 || i === count - 1) {
+        pickaxeStops.push(`      ${pct.toFixed(2)}% { transform: translate(${b.x}px, ${b.y - 12}px); opacity: 1; }`);
+      }
+    }
+
+    pickaxeStops.push(`      ${(mineEnd + 1).toFixed(2)}%, 100% { transform: translate(${last.x}px, ${last.y - 12}px); opacity: 0; }`);
+  } else {
+    pickaxeStops.push(`      0%, 100% { transform: translate(420px, 110px); opacity: 0; }`);
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 236" width="900" height="236" role="img" aria-label="Minecraft Contribution Grid: ${total} live contributions mined by a Diamond Pickaxe and restored 1 second later">
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
     .px-tight { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; }
 
-    /* 9s total cycle:
-       0-36%  : Contributions intact
-       36-54% : TNT drops and primes (white/red flash)
-       54-61% : BOOM! Explosion cloud expands
-       61-72% : WIPED OUT (~1.0s empty grid!)
-       72-76% : Respawn flash! All blocks return
-       76-100%: Restored and stable */
+    .pickaxe-pos { animation: pickaxePath ${durationSec}s linear infinite; opacity: 0; }
+    .pickaxe-swing { transform-box: fill-box; transform-origin: 4px 26px; animation: swing 0.28s steps(2) infinite; }
+    .respawn-flash { animation: respawnAnim ${durationSec}s ease-out infinite; opacity: 0; }
 
-    .g1 { animation: wipe1 9s linear infinite; }
-    .g2 { animation: wipe2 9s linear infinite; }
-    .g3 { animation: wipe3 9s linear infinite; }
-    .tnt-wrap { animation: tntDrop 9s steps(1) infinite; opacity: 0; }
-    .tnt-flash { animation: tntBlink 0.24s steps(1) infinite; }
-    .boom { animation: boomAnim 9s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: center; }
-    .respawn-flash { animation: respawnAnim 9s ease-out infinite; opacity: 0; }
+    .st-normal { animation: stNormal ${durationSec}s steps(1) infinite; }
+    .st-mining { animation: stMining ${durationSec}s steps(1) infinite; opacity: 0; }
+    .st-empty  { animation: stEmpty  ${durationSec}s steps(1) infinite; opacity: 0; }
+    .st-saved  { animation: stSaved  ${durationSec}s steps(1) infinite; opacity: 0; }
 
-    .st-normal { animation: stNormal 9s steps(1) infinite; }
-    .st-prime  { animation: stPrime  9s steps(1) infinite; opacity: 0; }
-    .st-boom   { animation: stBoom   9s steps(1) infinite; opacity: 0; }
-    .st-saved  { animation: stSaved  9s steps(1) infinite; opacity: 0; }
-
-    @keyframes wipe1 {
-      0%, 56% { opacity: 1; }
-      57%, 72% { opacity: 0; }
-      74%, 100% { opacity: 1; }
+    @keyframes pickaxePath {
+${pickaxeStops.join('\n')}
     }
-    @keyframes wipe2 {
-      0%, 58% { opacity: 1; }
-      59%, 73% { opacity: 0; }
-      75%, 100% { opacity: 1; }
-    }
-    @keyframes wipe3 {
-      0%, 60% { opacity: 1; }
-      61%, 74% { opacity: 0; }
-      76%, 100% { opacity: 1; }
-    }
-    @keyframes tntDrop {
-      0%, 35% { opacity: 0; }
-      36%, 55% { opacity: 1; }
-      56%, 100% { opacity: 0; }
-    }
-    @keyframes tntBlink {
-      0%, 49% { opacity: 0; }
-      50%, 100% { opacity: 0.92; }
-    }
-    @keyframes boomAnim {
-      0%, 54% { opacity: 0; transform: scale(0.3); }
-      56% { opacity: 1; transform: scale(1.05); }
-      61% { opacity: 0.85; transform: scale(1.45); }
-      65%, 100% { opacity: 0; transform: scale(1.65); }
+    @keyframes swing {
+      0%   { transform: rotate(-18deg); }
+      100% { transform: rotate(22deg); }
     }
     @keyframes respawnAnim {
-      0%, 71% { opacity: 0; }
-      73% { opacity: 0.32; }
-      78%, 100% { opacity: 0; }
+      0%, 84% { opacity: 0; }
+      86% { opacity: 0.35; }
+      91%, 100% { opacity: 0; }
     }
 
-    @keyframes stNormal { 0%, 35% { opacity: 1; } 36%, 100% { opacity: 0; } }
-    @keyframes stPrime  { 0%, 35% { opacity: 0; } 36%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
-    @keyframes stBoom   { 0%, 55% { opacity: 0; } 56%, 73% { opacity: 1; } 74%, 100% { opacity: 0; } }
-    @keyframes stSaved  { 0%, 73% { opacity: 0; } 74%, 100% { opacity: 1; } }
+    @keyframes stNormal { 0%, 9.9%  { opacity: 1; } 10%, 100% { opacity: 0; } }
+    @keyframes stMining { 0%, 9.9%  { opacity: 0; } 10%, 75.9% { opacity: 1; } 76%, 100% { opacity: 0; } }
+    @keyframes stEmpty  { 0%, 75.9% { opacity: 0; } 76%, 85.4% { opacity: 1; } 85.5%, 100% { opacity: 0; } }
+    @keyframes stSaved  { 0%, 85.4% { opacity: 0; } 85.5%, 100% { opacity: 1; } }
+
+${blockCss.join('\n')}
 
     @media (prefers-reduced-motion: reduce) {
-      .g1, .g2, .g3, .tnt-wrap, .tnt-flash, .boom, .respawn-flash, .st-normal, .st-prime, .st-boom, .st-saved {
-        animation: none !important;
-      }
-      .g1, .g2, .g3, .st-normal { opacity: 1 !important; }
-      .tnt-wrap, .boom, .respawn-flash, .st-prime, .st-boom, .st-saved { opacity: 0 !important; }
+      * { animation: none !important; }
+      .pickaxe-pos, .respawn-flash, .st-mining, .st-empty, .st-saved { opacity: 0 !important; }
+      .st-normal { opacity: 1 !important; }
     }
   </style>
 
@@ -265,61 +284,43 @@ function buildContribSvg(total, allWeeks) {
 ${baseSlots.join('\n')}
 
     <!-- Active Green Contribution Blocks (Live GitHub Data) -->
-${activeCells.join('\n')}
+${blockRects.join('\n')}
 
     <!-- Emerald Respawn Flash Overlay -->
     <rect x="48" y="58" width="804" height="138" fill="#4ade80" class="respawn-flash"/>
 
-    <!-- Primed Minecraft TNT Block -->
-    <g class="tnt-wrap" transform="translate(422, 99)">
-      <rect x="24" y="-12" width="8" height="12" fill="#78350f"/>
-      <rect x="22" y="-18" width="12" height="8" fill="#facc15"/>
-      <rect x="25" y="-16" width="6" height="4" fill="#ffffff"/>
-      <rect x="0" y="0" width="56" height="56" fill="#000000"/>
-      <rect x="4" y="4" width="48" height="48" fill="#dc2626"/>
-      <rect x="4" y="4" width="14" height="12" fill="#b91c1c"/>
-      <rect x="36" y="4" width="16" height="12" fill="#ef4444"/>
-      <rect x="16" y="40" width="16" height="12" fill="#b91c1c"/>
-      <rect x="4" y="18" width="48" height="20" fill="#f8fafc"/>
-      <rect x="8" y="22" width="10" height="3" fill="#111114"/>
-      <rect x="12" y="25" width="3" height="9" fill="#111114"/>
-      <rect x="22" y="22" width="3" height="12" fill="#111114"/>
-      <rect x="25" y="25" width="3" height="4" fill="#111114"/>
-      <rect x="28" y="29" width="3" height="5" fill="#111114"/>
-      <rect x="31" y="22" width="3" height="12" fill="#111114"/>
-      <rect x="38" y="22" width="10" height="3" fill="#111114"/>
-      <rect x="42" y="25" width="3" height="9" fill="#111114"/>
-      <rect x="4" y="4" width="48" height="48" fill="#ffffff" class="tnt-flash"/>
-    </g>
-
-    <!-- Pixel Explosion Cloud (BOOM!) -->
-    <g class="boom">
-      <rect x="330" y="68" width="240" height="118" fill="#71717a"/>
-      <rect x="360" y="58" width="180" height="138" fill="#a1a1aa"/>
-      <rect x="366" y="76" width="168" height="102" fill="#f97316"/>
-      <rect x="394" y="66" width="112" height="122" fill="#fb923c"/>
-      <rect x="396" y="88" width="108" height="78" fill="#facc15"/>
-      <rect x="420" y="102" width="60" height="50" fill="#ffffff"/>
-      <rect x="288" y="78" width="14" height="14" fill="#f97316"/>
-      <rect x="598" y="84" width="14" height="14" fill="#facc15"/>
-      <rect x="304" y="164" width="12" height="12" fill="#a1a1aa"/>
-      <rect x="584" y="160" width="12" height="12" fill="#f97316"/>
+    <!-- Animated Minecraft Diamond Pickaxe Sprite -->
+    <g class="pickaxe-pos">
+      <g class="pickaxe-swing">
+        <!-- Diamond Head -->
+        <rect x="8" y="0" width="16" height="4" fill="#38bdf8"/>
+        <rect x="12" y="0" width="8" height="4" fill="#e0f2fe"/>
+        <rect x="20" y="4" width="8" height="4" fill="#38bdf8"/>
+        <rect x="24" y="8" width="4" height="10" fill="#38bdf8"/>
+        <rect x="20" y="8" width="4" height="4" fill="#0284c7"/>
+        <!-- Wood Handle -->
+        <rect x="16" y="8" width="4" height="4" fill="#92400e"/>
+        <rect x="12" y="12" width="4" height="4" fill="#92400e"/>
+        <rect x="8" y="16" width="4" height="4" fill="#78350f"/>
+        <rect x="4" y="20" width="4" height="4" fill="#78350f"/>
+        <rect x="0" y="24" width="4" height="4" fill="#5c2808"/>
+      </g>
     </g>
 
     <!-- Bottom footer strip inside screen -->
     <rect x="20" y="200" width="860" height="20" fill="#1f1f1f"/>
   </g>
 
-  <!-- Dynamic status messages synced with TNT loop -->
-  <text x="32" y="36" class="px st-normal" font-size="12" font-weight="700" fill="#facc15">OVERWORLD CONTRIBUTION GRID — ${total} BLOCKS BUILT</text>
-  <text x="32" y="36" class="px st-prime"  font-size="12" font-weight="700" fill="#ef4444">! WARNING: TNT PRIMED ON CONTRIBUTION GRID !</text>
-  <text x="32" y="36" class="px st-boom"   font-size="12" font-weight="700" fill="#f97316">BOOM! CONTRIBUTIONS CLEARED... RESPAWNING IN 1s</text>
+  <!-- Dynamic status messages synced with Diamond Pickaxe mining loop -->
+  <text x="32" y="36" class="px st-normal" font-size="12" font-weight="700" fill="#facc15">OVERWORLD CONTRIBUTION GRID — ${total} PUBLIC BLOCKS</text>
+  <text x="32" y="36" class="px st-mining" font-size="12" font-weight="700" fill="#38bdf8">DIAMOND PICKAXE MINING CONTRIBUTIONS...</text>
+  <text x="32" y="36" class="px st-empty"  font-size="12" font-weight="700" fill="#f97316">ALL BLOCKS MINED! RESPAWNING IN 1s...</text>
   <text x="32" y="36" class="px st-saved"  font-size="12" font-weight="700" fill="#22c55e">CHUNK RESTORED! ALL ${total} BLOCKS RECOVERED</text>
 
   <text x="744" y="36" text-anchor="end" class="px-tight" font-size="10.5" fill="#cbd5e1">Less</text>
   <text x="826" y="36" class="px-tight" font-size="10.5" fill="#cbd5e1">More</text>
 
-  <text x="32" y="214" class="px-tight" font-size="10.5" fill="#94a3b8">LIVE SYNC: ${total} CONTRIBUTIONS (LAST YEAR)</text>
+  <text x="32" y="214" class="px-tight" font-size="10.5" fill="#94a3b8">LIVE SYNC: ${total} PUBLIC CONTRIBUTIONS (LAST YEAR)</text>
   <text x="868" y="214" text-anchor="end" class="px-tight" font-size="10.5" fill="#4ade80">AUTO-RESPAWN SHIELD: ACTIVE (1.0s)</text>
 </svg>
 `;
@@ -357,7 +358,7 @@ async function main() {
     fs.writeFileSync(readmePath, readme, 'utf8');
   }
 
-  console.log(`Updated live contribution SVGs for @${USERNAME}: ${total} contributions (${cal.weeks.slice(-36).length} weeks).`);
+  console.log(`Updated live Diamond Pickaxe contribution SVGs for @${USERNAME}: ${total} contributions (${cal.weeks.slice(-36).length} weeks).`);
 }
 
 main().catch((err) => {
