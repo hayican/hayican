@@ -2,14 +2,14 @@
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
     .px-tight { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; }
-    .enter { animation: enter-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
-    .bar-1 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
-    .bar-2 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
-    .bar-3 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both; }
-    .bar-4 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both; }
-    .bar-5 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.64s both; }
-    @keyframes enter-up { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
-    @keyframes bar-fill { 0% { opacity: 0.2; transform: scaleX(0); } 100% { opacity: 1; transform: scaleX(1); } }
+    .enter { transform-box: fill-box; transform-origin: center; animation: enter-up 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both; }
+    .bar-1 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.80s both; }
+    .bar-2 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 1.15s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both; }
+    .bar-3 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 1.15s cubic-bezier(0.16, 1, 0.3, 1) 1.30s both; }
+    .bar-4 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 1.15s cubic-bezier(0.16, 1, 0.3, 1) 1.55s both; }
+    .bar-5 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 1.15s cubic-bezier(0.16, 1, 0.3, 1) 1.80s both; }
+    @keyframes enter-up { 0% { opacity: 0; transform: translateY(26px) scale(0.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes bar-fill { 0% { opacity: 0.15; transform: scaleX(0); } 100% { opacity: 1; transform: scaleX(1); } }
     @media (prefers-reduced-motion: reduce) {
       .enter, .bar-1, .bar-2, .bar-3, .bar-4, .bar-5 { animation: none !important; transform: none !important; opacity: 1 !important; }
     }

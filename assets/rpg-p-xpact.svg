@@ -3,9 +3,9 @@
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
     .sans { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
   
-    .enter { animation: enter-in 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
-    @keyframes enter-in { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
-    @media (prefers-reduced-motion: reduce) { .enter { animation: none !important; transform: none !important; opacity: 1 !important; } }
+    .enter { transform-box: fill-box; transform-origin: center; animation: enter-in 1.10s cubic-bezier(0.16, 1, 0.3, 1) 0.70s both; }
+    @keyframes enter-in { 0% { opacity: 0; transform: translateY(26px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } } }
+    @media (prefers-reduced-motion: reduce) { .enter { transform-box: fill-box; transform-origin: center; animation: enter-in 1.10s cubic-bezier(0.16, 1, 0.3, 1) 0.70s both; } }
   </style>
   <g class="enter">
 <g shape-rendering="crispEdges">
