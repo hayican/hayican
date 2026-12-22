@@ -1,8 +1,9 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 52" width="900" height="52" role="img" aria-label="Section: Contribution Log">
-  <style>.px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 52" width="900" height="52" role="img" aria-label="Section: Contribution Log">
+  <style>
+    .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
     .enter { animation: enter-in 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both; }
-    @keyframes enter-in { 0% { opacity: 0; transform: translateX(-48px); } 100% { opacity: 1; transform: translateX(0); } } }
-    @media (prefers-reduced-motion: reduce) { .enter { animation: enter-in 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both; } }
+    @keyframes enter-in { 0% { opacity: 0; transform: translateX(-48px); } 100% { opacity: 1; transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .enter { animation: none !important; transform: none !important; opacity: 1 !important; } }
   </style>
   <g class="enter">
   <g shape-rendering="crispEdges">
@@ -30,6 +31,6 @@
   </g>
   <text x="62" y="33" class="px" font-size="17" font-weight="700" fill="#111114">CONTRIBUTION LOG</text>
   <text x="60" y="31" class="px" font-size="17" font-weight="700" fill="#22c55e">CONTRIBUTION LOG</text>
-  <text x="874" y="31" text-anchor="end" class="px" font-size="12.5" font-weight="700" fill="#facc15">[745 BLOCKS]</text>
+  <text x="874" y="31" text-anchor="end" class="px" font-size="12.5" font-weight="700" fill="#facc15">[746 BLOCKS]</text>
   </g>
 </svg>
