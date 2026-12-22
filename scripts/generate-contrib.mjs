@@ -94,7 +94,13 @@ async function fetchContributions() {
 
 function buildHeaderSvg(total) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 52" width="900" height="52" role="img" aria-label="Section: Contribution Log">
-  <style>.px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }</style>
+  <style>
+    .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
+    .enter { animation: enter-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
+    @keyframes enter-in { 0% { opacity: 0; transform: translateX(-14px); } 100% { opacity: 1; transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .enter { animation: none !important; transform: none !important; opacity: 1 !important; } }
+  </style>
+  <g class="enter">
   <g shape-rendering="crispEdges">
     <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
     <rect x="4" y="0" width="892" height="52" fill="#000000"/>
@@ -121,6 +127,7 @@ function buildHeaderSvg(total) {
   <text x="62" y="33" class="px" font-size="17" font-weight="700" fill="#111114">CONTRIBUTION LOG</text>
   <text x="60" y="31" class="px" font-size="17" font-weight="700" fill="#22c55e">CONTRIBUTION LOG</text>
   <text x="874" y="31" text-anchor="end" class="px" font-size="12.5" font-weight="700" fill="#facc15">[${total} BLOCKS]</text>
+  </g>
 </svg>
 `;
 }

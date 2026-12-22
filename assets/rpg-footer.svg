@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 48" width="900" height="48" role="img" aria-label="Player Status Footer">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 48" width="900" height="48" role="img" aria-label="Player Status Footer">
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
+  
+    .enter { animation: enter-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    @keyframes enter-in { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .enter { animation: none !important; transform: none !important; opacity: 1 !important; } }
   </style>
-  <g shape-rendering="crispEdges">
+  <g class="enter">
+<g shape-rendering="crispEdges">
     <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
     <rect x="4" y="0" width="892" height="48" fill="#000000"/>
     <rect x="0" y="4" width="900" height="40" fill="#000000"/>
@@ -26,4 +31,5 @@
   <text x="48" y="29" class="px" font-size="13" font-weight="700" fill="#facc15">PLAYER: HAYICAN</text>
   <text x="450" y="29" text-anchor="middle" class="px" font-size="12" fill="#cbd5e1">FATIH ABRISAM UTOMO</text>
   <text x="876" y="29" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#22c55e">STATUS: READY</text>
+</g>
 </svg>

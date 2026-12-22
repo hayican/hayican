@@ -1,9 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 196" width="420" height="196" role="img" aria-label="Quest: XPact — Gamified quest platform connecting vocational students with local SMEs.">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 196" width="420" height="196" role="img" aria-label="Quest: XPact — Gamified quest platform connecting vocational students with local SMEs.">
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
     .sans { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+  
+    .enter { animation: enter-in 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+    @keyframes enter-in { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .enter { animation: none !important; transform: none !important; opacity: 1 !important; } }
   </style>
-  <g shape-rendering="crispEdges">
+  <g class="enter">
+<g shape-rendering="crispEdges">
     <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
     <rect x="4" y="0" width="412" height="196" fill="#000000"/>
     <rect x="0" y="4" width="420" height="188" fill="#000000"/>
@@ -33,4 +38,5 @@
   <text x="20" y="122" class="sans" font-size="13.5" fill="#cbd5e1">vocational students with local SMEs.</text>
 
   <text x="71" y="164" text-anchor="middle" class="px" font-size="11" font-weight="700" fill="#22c55e">JavaScript</text>
+</g>
 </svg>

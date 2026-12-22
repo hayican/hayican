@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 54" width="200" height="54" role="img" aria-label="Portfolio">
-  <style>.px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }</style>
-  <g shape-rendering="crispEdges">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 54" width="200" height="54" role="img" aria-label="Portfolio">
+  <style>.px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
+    .enter { animation: enter-in 0.40s cubic-bezier(0.22, 1, 0.36, 1) 0.10s both; }
+    @keyframes enter-in { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .enter { animation: none !important; transform: none !important; opacity: 1 !important; } }
+  </style>
+  <g class="enter">
+<g shape-rendering="crispEdges">
     <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
     <rect x="4" y="0" width="192" height="54" fill="#000000"/>
     <rect x="0" y="4" width="200" height="46" fill="#000000"/>
@@ -18,4 +23,5 @@
     <rect x="10" y="10" width="180" height="34" fill="#2b2b2b"/>
   </g>
   <text x="100" y="33" text-anchor="middle" class="px" font-size="14" font-weight="700" fill="#38bdf8">▸ PORTFOLIO</text>
+</g>
 </svg>

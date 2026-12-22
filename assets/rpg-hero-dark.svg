@@ -6,14 +6,21 @@
     .tw1 { animation: tw 1.8s steps(2) infinite; }
     .tw2 { animation: tw 2.2s steps(2) 0.5s infinite; }
     .flame { animation: flame 0.6s steps(2) infinite; }
+    .enter { animation: enter-up 0.52s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .bar-hp { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    .bar-mp { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+    .bar-xp { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.50s both; }
+    @keyframes enter-up { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes bar-fill { 0% { opacity: 0.2; transform: scaleX(0); } 100% { opacity: 1; transform: scaleX(1); } }
     @keyframes bob { 0% { transform: translateY(0); } 100% { transform: translateY(-4px); } }
     @keyframes tw { 0% { opacity: 0.3; } 100% { opacity: 1; } }
     @keyframes flame { 0% { transform: translateY(0); } 100% { transform: translateY(-2px); } }
     @media (prefers-reduced-motion: reduce) {
-      .bob, .tw1, .tw2, .flame { animation: none !important; transform: none !important; opacity: 1 !important; }
+      .bob, .tw1, .tw2, .flame, .enter, .bar-hp, .bar-mp, .bar-xp { animation: none !important; transform: none !important; opacity: 1 !important; }
     }
   </style>
 
+  <g class="enter">
   <g shape-rendering="crispEdges">
     <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
     <rect x="4" y="0" width="892" height="320" fill="#000000"/>
@@ -188,46 +195,52 @@
     <rect x="380" y="148" width="20" height="6" fill="#ef4444"/>
     <rect x="383" y="154" width="14" height="4" fill="#ef4444"/>
     <rect x="387" y="158" width="6" height="4" fill="#ef4444"/>
-    <rect x="448" y="144" width="28" height="16" fill="#ef4444"/>
-    <rect x="480" y="144" width="28" height="16" fill="#ef4444"/>
-    <rect x="512" y="144" width="28" height="16" fill="#ef4444"/>
-    <rect x="544" y="144" width="28" height="16" fill="#ef4444"/>
-    <rect x="576" y="144" width="28" height="16" fill="#ef4444"/>
-    <rect x="608" y="144" width="28" height="16" fill="#ef4444"/>
-    <rect x="640" y="144" width="28" height="16" fill="#ef4444"/>
-    <rect x="672" y="144" width="28" height="16" fill="#ef4444"/>
-    <rect x="704" y="144" width="28" height="16" fill="#ef4444"/>
     <rect x="736" y="144" width="28" height="16" fill="#18181d"/>
+    <g class="bar-hp">
+      <rect x="448" y="144" width="28" height="16" fill="#ef4444"/>
+      <rect x="480" y="144" width="28" height="16" fill="#ef4444"/>
+      <rect x="512" y="144" width="28" height="16" fill="#ef4444"/>
+      <rect x="544" y="144" width="28" height="16" fill="#ef4444"/>
+      <rect x="576" y="144" width="28" height="16" fill="#ef4444"/>
+      <rect x="608" y="144" width="28" height="16" fill="#ef4444"/>
+      <rect x="640" y="144" width="28" height="16" fill="#ef4444"/>
+      <rect x="672" y="144" width="28" height="16" fill="#ef4444"/>
+      <rect x="704" y="144" width="28" height="16" fill="#ef4444"/>
+    </g>
 
     <!-- MP Bar (9/10 cyan pixel blocks) -->
     <rect x="387" y="172" width="6" height="4" fill="#38bdf8"/>
     <rect x="383" y="176" width="14" height="8" fill="#38bdf8"/>
     <rect x="387" y="184" width="6" height="4" fill="#38bdf8"/>
     <rect x="387" y="176" width="4" height="4" fill="#e0f2fe"/>
-    <rect x="448" y="172" width="28" height="16" fill="#38bdf8"/>
-    <rect x="480" y="172" width="28" height="16" fill="#38bdf8"/>
-    <rect x="512" y="172" width="28" height="16" fill="#38bdf8"/>
-    <rect x="544" y="172" width="28" height="16" fill="#38bdf8"/>
-    <rect x="576" y="172" width="28" height="16" fill="#38bdf8"/>
-    <rect x="608" y="172" width="28" height="16" fill="#38bdf8"/>
-    <rect x="640" y="172" width="28" height="16" fill="#38bdf8"/>
-    <rect x="672" y="172" width="28" height="16" fill="#38bdf8"/>
-    <rect x="704" y="172" width="28" height="16" fill="#38bdf8"/>
     <rect x="736" y="172" width="28" height="16" fill="#18181d"/>
+    <g class="bar-mp">
+      <rect x="448" y="172" width="28" height="16" fill="#38bdf8"/>
+      <rect x="480" y="172" width="28" height="16" fill="#38bdf8"/>
+      <rect x="512" y="172" width="28" height="16" fill="#38bdf8"/>
+      <rect x="544" y="172" width="28" height="16" fill="#38bdf8"/>
+      <rect x="576" y="172" width="28" height="16" fill="#38bdf8"/>
+      <rect x="608" y="172" width="28" height="16" fill="#38bdf8"/>
+      <rect x="640" y="172" width="28" height="16" fill="#38bdf8"/>
+      <rect x="672" y="172" width="28" height="16" fill="#38bdf8"/>
+      <rect x="704" y="172" width="28" height="16" fill="#38bdf8"/>
+    </g>
 
     <!-- XP Bar (8/10 emerald pixel blocks) -->
     <rect x="387" y="200" width="6" height="16" fill="#22c55e"/>
     <rect x="382" y="205" width="16" height="6" fill="#22c55e"/>
-    <rect x="448" y="200" width="28" height="16" fill="#22c55e"/>
-    <rect x="480" y="200" width="28" height="16" fill="#22c55e"/>
-    <rect x="512" y="200" width="28" height="16" fill="#22c55e"/>
-    <rect x="544" y="200" width="28" height="16" fill="#22c55e"/>
-    <rect x="576" y="200" width="28" height="16" fill="#22c55e"/>
-    <rect x="608" y="200" width="28" height="16" fill="#22c55e"/>
-    <rect x="640" y="200" width="28" height="16" fill="#22c55e"/>
-    <rect x="672" y="200" width="28" height="16" fill="#22c55e"/>
     <rect x="704" y="200" width="28" height="16" fill="#18181d"/>
     <rect x="736" y="200" width="28" height="16" fill="#18181d"/>
+    <g class="bar-xp">
+      <rect x="448" y="200" width="28" height="16" fill="#22c55e"/>
+      <rect x="480" y="200" width="28" height="16" fill="#22c55e"/>
+      <rect x="512" y="200" width="28" height="16" fill="#22c55e"/>
+      <rect x="544" y="200" width="28" height="16" fill="#22c55e"/>
+      <rect x="576" y="200" width="28" height="16" fill="#22c55e"/>
+      <rect x="608" y="200" width="28" height="16" fill="#22c55e"/>
+      <rect x="640" y="200" width="28" height="16" fill="#22c55e"/>
+      <rect x="672" y="200" width="28" height="16" fill="#22c55e"/>
+    </g>
 
     <!-- Bottom status info bar -->
     <rect x="20" y="266" width="860" height="34" fill="#2b2b2b"/>
@@ -260,4 +273,5 @@
 
   <text x="36" y="288" class="px-tight" font-size="12.5" fill="#e2e8f0">▸ Building web &amp; mobile apps with teams for competitions and hackathons.</text>
   <text x="866" y="288" text-anchor="end" class="px" font-size="11.5" font-weight="700" fill="#38bdf8">SIDOARJO, ID</text>
+  </g>
 </svg>

@@ -2,8 +2,20 @@
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
     .px-tight { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; }
+    .enter { animation: enter-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .bar-1 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+    .bar-2 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
+    .bar-3 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both; }
+    .bar-4 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both; }
+    .bar-5 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.64s both; }
+    @keyframes enter-up { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes bar-fill { 0% { opacity: 0.2; transform: scaleX(0); } 100% { opacity: 1; transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .enter, .bar-1, .bar-2, .bar-3, .bar-4, .bar-5 { animation: none !important; transform: none !important; opacity: 1 !important; }
+    }
   </style>
 
+  <g class="enter">
   <g shape-rendering="crispEdges">
         <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
     <rect x="4" y="0" width="892" height="260" fill="#000000"/>
@@ -25,64 +37,74 @@
     <rect x="20" y="44" width="860" height="2" fill="#7a7a7a"/>
 
     <!-- Row 1: TS / JS (9/10 cyan blocks) -->
-    <rect x="480" y="60" width="26" height="16" fill="#38bdf8"/>
-    <rect x="510" y="60" width="26" height="16" fill="#38bdf8"/>
-    <rect x="540" y="60" width="26" height="16" fill="#38bdf8"/>
-    <rect x="570" y="60" width="26" height="16" fill="#38bdf8"/>
-    <rect x="600" y="60" width="26" height="16" fill="#38bdf8"/>
-    <rect x="630" y="60" width="26" height="16" fill="#38bdf8"/>
-    <rect x="660" y="60" width="26" height="16" fill="#38bdf8"/>
-    <rect x="690" y="60" width="26" height="16" fill="#38bdf8"/>
-    <rect x="720" y="60" width="26" height="16" fill="#38bdf8"/>
     <rect x="750" y="60" width="26" height="16" fill="#181818"/>
+    <g class="bar-1">
+      <rect x="480" y="60" width="26" height="16" fill="#38bdf8"/>
+      <rect x="510" y="60" width="26" height="16" fill="#38bdf8"/>
+      <rect x="540" y="60" width="26" height="16" fill="#38bdf8"/>
+      <rect x="570" y="60" width="26" height="16" fill="#38bdf8"/>
+      <rect x="600" y="60" width="26" height="16" fill="#38bdf8"/>
+      <rect x="630" y="60" width="26" height="16" fill="#38bdf8"/>
+      <rect x="660" y="60" width="26" height="16" fill="#38bdf8"/>
+      <rect x="690" y="60" width="26" height="16" fill="#38bdf8"/>
+      <rect x="720" y="60" width="26" height="16" fill="#38bdf8"/>
+    </g>
 
     <!-- Row 2: REACT / NEXT / SVELTE (9/10 emerald blocks) -->
-    <rect x="480" y="92" width="26" height="16" fill="#22c55e"/>
-    <rect x="510" y="92" width="26" height="16" fill="#22c55e"/>
-    <rect x="540" y="92" width="26" height="16" fill="#22c55e"/>
-    <rect x="570" y="92" width="26" height="16" fill="#22c55e"/>
-    <rect x="600" y="92" width="26" height="16" fill="#22c55e"/>
-    <rect x="630" y="92" width="26" height="16" fill="#22c55e"/>
-    <rect x="660" y="92" width="26" height="16" fill="#22c55e"/>
-    <rect x="690" y="92" width="26" height="16" fill="#22c55e"/>
-    <rect x="720" y="92" width="26" height="16" fill="#22c55e"/>
     <rect x="750" y="92" width="26" height="16" fill="#181818"/>
+    <g class="bar-2">
+      <rect x="480" y="92" width="26" height="16" fill="#22c55e"/>
+      <rect x="510" y="92" width="26" height="16" fill="#22c55e"/>
+      <rect x="540" y="92" width="26" height="16" fill="#22c55e"/>
+      <rect x="570" y="92" width="26" height="16" fill="#22c55e"/>
+      <rect x="600" y="92" width="26" height="16" fill="#22c55e"/>
+      <rect x="630" y="92" width="26" height="16" fill="#22c55e"/>
+      <rect x="660" y="92" width="26" height="16" fill="#22c55e"/>
+      <rect x="690" y="92" width="26" height="16" fill="#22c55e"/>
+      <rect x="720" y="92" width="26" height="16" fill="#22c55e"/>
+    </g>
 
     <!-- Row 3: REACT NATIVE / EXPO (8/10 cyan blocks) -->
-    <rect x="480" y="124" width="26" height="16" fill="#38bdf8"/>
-    <rect x="510" y="124" width="26" height="16" fill="#38bdf8"/>
-    <rect x="540" y="124" width="26" height="16" fill="#38bdf8"/>
-    <rect x="570" y="124" width="26" height="16" fill="#38bdf8"/>
-    <rect x="600" y="124" width="26" height="16" fill="#38bdf8"/>
-    <rect x="630" y="124" width="26" height="16" fill="#38bdf8"/>
-    <rect x="660" y="124" width="26" height="16" fill="#38bdf8"/>
-    <rect x="690" y="124" width="26" height="16" fill="#38bdf8"/>
     <rect x="720" y="124" width="26" height="16" fill="#181818"/>
     <rect x="750" y="124" width="26" height="16" fill="#181818"/>
+    <g class="bar-3">
+      <rect x="480" y="124" width="26" height="16" fill="#38bdf8"/>
+      <rect x="510" y="124" width="26" height="16" fill="#38bdf8"/>
+      <rect x="540" y="124" width="26" height="16" fill="#38bdf8"/>
+      <rect x="570" y="124" width="26" height="16" fill="#38bdf8"/>
+      <rect x="600" y="124" width="26" height="16" fill="#38bdf8"/>
+      <rect x="630" y="124" width="26" height="16" fill="#38bdf8"/>
+      <rect x="660" y="124" width="26" height="16" fill="#38bdf8"/>
+      <rect x="690" y="124" width="26" height="16" fill="#38bdf8"/>
+    </g>
 
     <!-- Row 4: PHP / LARAVEL (7/10 gold blocks) -->
-    <rect x="480" y="156" width="26" height="16" fill="#facc15"/>
-    <rect x="510" y="156" width="26" height="16" fill="#facc15"/>
-    <rect x="540" y="156" width="26" height="16" fill="#facc15"/>
-    <rect x="570" y="156" width="26" height="16" fill="#facc15"/>
-    <rect x="600" y="156" width="26" height="16" fill="#facc15"/>
-    <rect x="630" y="156" width="26" height="16" fill="#facc15"/>
-    <rect x="660" y="156" width="26" height="16" fill="#facc15"/>
     <rect x="690" y="156" width="26" height="16" fill="#181818"/>
     <rect x="720" y="156" width="26" height="16" fill="#181818"/>
     <rect x="750" y="156" width="26" height="16" fill="#181818"/>
+    <g class="bar-4">
+      <rect x="480" y="156" width="26" height="16" fill="#facc15"/>
+      <rect x="510" y="156" width="26" height="16" fill="#facc15"/>
+      <rect x="540" y="156" width="26" height="16" fill="#facc15"/>
+      <rect x="570" y="156" width="26" height="16" fill="#facc15"/>
+      <rect x="600" y="156" width="26" height="16" fill="#facc15"/>
+      <rect x="630" y="156" width="26" height="16" fill="#facc15"/>
+      <rect x="660" y="156" width="26" height="16" fill="#facc15"/>
+    </g>
 
     <!-- Row 5: DOCKER / DEVOPS (7/10 purple blocks) -->
-    <rect x="480" y="188" width="26" height="16" fill="#d4d4d8"/>
-    <rect x="510" y="188" width="26" height="16" fill="#d4d4d8"/>
-    <rect x="540" y="188" width="26" height="16" fill="#d4d4d8"/>
-    <rect x="570" y="188" width="26" height="16" fill="#d4d4d8"/>
-    <rect x="600" y="188" width="26" height="16" fill="#d4d4d8"/>
-    <rect x="630" y="188" width="26" height="16" fill="#d4d4d8"/>
-    <rect x="660" y="188" width="26" height="16" fill="#d4d4d8"/>
     <rect x="690" y="188" width="26" height="16" fill="#181818"/>
     <rect x="720" y="188" width="26" height="16" fill="#181818"/>
     <rect x="750" y="188" width="26" height="16" fill="#181818"/>
+    <g class="bar-5">
+      <rect x="480" y="188" width="26" height="16" fill="#d4d4d8"/>
+      <rect x="510" y="188" width="26" height="16" fill="#d4d4d8"/>
+      <rect x="540" y="188" width="26" height="16" fill="#d4d4d8"/>
+      <rect x="570" y="188" width="26" height="16" fill="#d4d4d8"/>
+      <rect x="600" y="188" width="26" height="16" fill="#d4d4d8"/>
+      <rect x="630" y="188" width="26" height="16" fill="#d4d4d8"/>
+      <rect x="660" y="188" width="26" height="16" fill="#d4d4d8"/>
+    </g>
 
     <!-- Funny Bottom RPG Stat Bar -->
     <rect x="20" y="218" width="860" height="28" fill="#1f1f1f"/>
@@ -117,4 +139,5 @@
   <!-- Clean bottom player status row -->
   <text x="32" y="236" class="px-tight" font-size="12" font-weight="700" fill="#22c55e">FOCUS: FULL-STACK WEB &amp; MOBILE</text>
   <text x="868" y="236" text-anchor="end" class="px-tight" font-size="11.5" fill="#facc15">TEAM &amp; HACKATHON COLLABORATOR</text>
+  </g>
 </svg>
