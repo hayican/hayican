@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/rpg-opening.svg?v=mc1" alt="Minecraft Title Screen Opening: HAYICAN — Web and Mobile Crafter" width="900" />
+<img src="assets/rpg-loading.svg?v=mc1" alt="Minecraft Loading Bar Opening: Connecting to hayican's world" width="900" />
 
 <br>
 
