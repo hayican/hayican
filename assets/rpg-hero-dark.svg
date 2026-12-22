@@ -6,12 +6,12 @@
     .tw1 { animation: tw 1.8s steps(2) infinite; }
     .tw2 { animation: tw 2.2s steps(2) 0.5s infinite; }
     .flame { animation: flame 0.6s steps(2) infinite; }
-    .enter { transform-box: fill-box; transform-origin: center; animation: enter-up 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
-    .bar-hp { transform-box: fill-box; transform-origin: left center; animation: bar-fill 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both; }
-    .bar-mp { transform-box: fill-box; transform-origin: left center; animation: bar-fill 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.85s both; }
-    .bar-xp { transform-box: fill-box; transform-origin: left center; animation: bar-fill 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.15s both; }
-    @keyframes enter-up { 0% { opacity: 0; transform: translateY(26px) scale(0.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes bar-fill { 0% { opacity: 0.15; transform: scaleX(0); } 100% { opacity: 1; transform: scaleX(1); } }
+    .enter { animation: enter-up 0.6s ease-out both; }
+    .bar-hp { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.7s ease-out 0.18s both; }
+    .bar-mp { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.7s ease-out 0.30s both; }
+    .bar-xp { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.7s ease-out 0.42s both; }
+    @keyframes enter-up { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes bar-fill { 0% { opacity: 0.25; transform: scaleX(0); } 100% { opacity: 1; transform: scaleX(1); } }
     @keyframes bob { 0% { transform: translateY(0); } 100% { transform: translateY(-4px); } }
     @keyframes tw { 0% { opacity: 0.3; } 100% { opacity: 1; } }
     @keyframes flame { 0% { transform: translateY(0); } 100% { transform: translateY(-2px); } }

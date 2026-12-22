@@ -96,8 +96,8 @@ function buildHeaderSvg(total) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 52" width="900" height="52" role="img" aria-label="Section: Contribution Log">
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
-    .enter { animation: enter-in 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both; }
-    @keyframes enter-in { 0% { opacity: 0; transform: translateX(-48px); } 100% { opacity: 1; transform: translateX(0); } }
+    .enter { animation: enter-in 0.55s ease-out 0.20s both; }
+    @keyframes enter-in { 0% { opacity: 0; transform: translateX(-18px); } 100% { opacity: 1; transform: translateX(0); } }
     @media (prefers-reduced-motion: reduce) { .enter { animation: none !important; transform: none !important; opacity: 1 !important; } }
   </style>
   <g class="enter">
