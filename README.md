@@ -39,10 +39,10 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 
 <br>
 
-<a href="https://github.com/AryaKhaslana/ISCI-OrienaWeb"><img src="assets/rpg-p-oriena.svg?v=mc5" alt="OrienaWeb: E-commerce frontend for an artisan bakery. React, Vite, Tailwind, Framer Motion" width="420" /></a>
-<a href="https://github.com/AryaKhaslana/FICTPACTCUP-Fsociety"><img src="assets/rpg-p-xpact.svg?v=mc5" alt="XPact: Gamified quest platform connecting vocational students with local SMEs. JavaScript" width="420" /></a>
-<a href="https://github.com/AryaKhaslana/mage12-mobile"><img src="assets/rpg-p-tanisync.svg?v=mc5" alt="TaniSync: Urban farming assistant with weather automation, Gemini AI and a community feed. React Native, TypeScript" width="420" /></a>
-<a href="https://github.com/Rejaacoding/laporpak-techcomfest2027"><img src="assets/rpg-p-laporpak.svg?v=mc5" alt="LaporPak: Two-way public infrastructure reporting and audit platform for Surabaya-Sidoarjo. TypeScript" width="420" /></a>
+<a href="https://github.com/hayican/ISCI-OrienaWeb"><img src="assets/rpg-p-oriena.svg?v=mc5" alt="OrienaWeb: E-commerce frontend for an artisan bakery. React, Vite, Tailwind, Framer Motion" width="420" /></a>
+<a href="https://github.com/hayican/FICTPACTCUP-Fsociety"><img src="assets/rpg-p-xpact.svg?v=mc5" alt="XPact: Gamified quest platform connecting vocational students with local SMEs. JavaScript" width="420" /></a>
+<a href="https://github.com/hayican/mage12-mobile"><img src="assets/rpg-p-tanisync.svg?v=mc5" alt="TaniSync: Urban farming assistant with weather automation, Gemini AI and a community feed. React Native, TypeScript" width="420" /></a>
+<a href="https://github.com/hayican/laporpak-techcomfest2027"><img src="assets/rpg-p-laporpak.svg?v=mc5" alt="LaporPak: Two-way public infrastructure reporting and audit platform for Surabaya-Sidoarjo. TypeScript" width="420" /></a>
 
 <br>
 
