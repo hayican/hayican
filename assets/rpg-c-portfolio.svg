@@ -1,8 +1,8 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 54" width="200" height="54" role="img" aria-label="Portfolio">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 54" width="200" height="54" role="img" aria-label="Portfolio">
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
-    .blink { animation: blink 1.4s steps(2, end) infinite; }
-    @keyframes blink { 0% { opacity: 1; } 100% { opacity: 0.3; } }
+    .blink { animation: blink 1.1s ease-in-out infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
     @media (prefers-reduced-motion: reduce) { .blink { animation: none !important; opacity: 1 !important; } }
   </style>
   <g shape-rendering="crispEdges">

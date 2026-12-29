@@ -1,9 +1,9 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 196" width="420" height="196" role="img" aria-label="Quest: LaporPak — Two-way public infrastructure reporting and audit platform for Surabaya-Sidoarjo (SDG 16).">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 196" width="420" height="196" role="img" aria-label="Quest: LaporPak — Two-way public infrastructure reporting and audit platform for Surabaya-Sidoarjo (SDG 16).">
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
     .sans { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .open-cue { animation: cue 1.6s steps(2, end) infinite; }
-    @keyframes cue { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 0.65; transform: translateX(2px); } }
+    .open-cue { animation: cue 1.2s ease-in-out 0.6s infinite; }
+    @keyframes cue { 0%, 100% { opacity: 1; transform: translateX(0); } 50% { opacity: 0.45; transform: translateX(5px); } }
     @media (prefers-reduced-motion: reduce) { .open-cue { animation: none !important; transform: none !important; opacity: 1 !important; } }
   </style>
   <g shape-rendering="crispEdges">

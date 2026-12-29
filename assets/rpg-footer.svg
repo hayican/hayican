@@ -1,10 +1,10 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 48" width="900" height="48" role="img" aria-label="Player Status Footer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 48" width="900" height="48" role="img" aria-label="Player Status Footer">
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
-    .star-tw { animation: tw 1.8s steps(2, end) infinite; }
-    .status-pulse { animation: pulse 2.4s ease-in-out infinite; }
-    @keyframes tw { 0% { opacity: 1; } 100% { opacity: 0.45; } }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    .star-tw { animation: tw 1.2s ease-in-out infinite; }
+    .status-pulse { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes tw { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     @media (prefers-reduced-motion: reduce) { .star-tw, .status-pulse { animation: none !important; opacity: 1 !important; } }
   </style>
   <g shape-rendering="crispEdges">
