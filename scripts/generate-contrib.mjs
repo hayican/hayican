@@ -40,7 +40,18 @@ async function fetchContributions() {
       }
       weeks.push({ contributionDays: days });
     }
-    return { totalContributions: 340, weeks };
+    return {
+      cal: { totalContributions: 340, weeks },
+      stats: { commits: 340, prs: 24, issues: 8, contributedTo: 12, publicRepos: 18 },
+      langs: [
+        { name: 'TypeScript', color: '#3178c6', pct: 38.4 },
+        { name: 'JavaScript', color: '#f1e05a', pct: 29.1 },
+        { name: 'PHP', color: '#4F5D95', pct: 14.2 },
+        { name: 'CSS', color: '#563d7c', pct: 9.8 },
+        { name: 'HTML', color: '#e34c26', pct: 5.5 },
+        { name: 'Blade', color: '#f7523f', pct: 3.0 },
+      ],
+    };
   }
 
   if (!TOKEN) {
@@ -51,6 +62,8 @@ async function fetchContributions() {
     query($login: String!) {
       user(login: $login) {
         contributionsCollection {
+          totalCommitContributions
+          restrictedContributionsCount
           contributionCalendar {
             totalContributions
             weeks {
@@ -58,6 +71,30 @@ async function fetchContributions() {
                 contributionCount
                 contributionLevel
                 date
+              }
+            }
+          }
+        }
+        pullRequests(first: 1) {
+          totalCount
+        }
+        issues(first: 1) {
+          totalCount
+        }
+        repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
+          totalCount
+        }
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+          totalCount
+          nodes {
+            name
+            languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+              edges {
+                size
+                node {
+                  name
+                  color
+                }
               }
             }
           }
@@ -85,11 +122,45 @@ async function fetchContributions() {
     throw new Error(`GitHub GraphQL error: ${JSON.stringify(json.errors)}`);
   }
 
-  const cal = json?.data?.user?.contributionsCollection?.contributionCalendar;
+  const user = json?.data?.user;
+  const cal = user?.contributionsCollection?.contributionCalendar;
   if (!cal || !Array.isArray(cal.weeks)) {
     throw new Error('Unexpected GraphQL response structure.');
   }
-  return cal;
+
+  const commits =
+    (user.contributionsCollection.totalCommitContributions || 0) +
+    (user.contributionsCollection.restrictedContributionsCount || 0);
+  const stats = {
+    commits: Math.max(commits, cal.totalContributions || 0),
+    prs: user.pullRequests?.totalCount || 0,
+    issues: user.issues?.totalCount || 0,
+    contributedTo: user.repositoriesContributedTo?.totalCount || 0,
+    publicRepos: user.repositories?.totalCount || 0,
+  };
+
+  const langTotals = new Map();
+  for (const repo of user.repositories?.nodes || []) {
+    if (!repo || repo.name.toLowerCase() === USERNAME.toLowerCase()) continue;
+    for (const edge of repo.languages?.edges || []) {
+      const name = edge?.node?.name;
+      const color = edge?.node?.color || '#94a3b8';
+      const size = edge?.size || 0;
+      if (!name || size <= 0) continue;
+      const cur = langTotals.get(name) || { name, color, size: 0 };
+      cur.size += size;
+      langTotals.set(name, cur);
+    }
+  }
+  const sortedLangs = [...langTotals.values()].sort((a, b) => b.size - a.size).slice(0, 6);
+  const sumSize = sortedLangs.reduce((acc, l) => acc + l.size, 0) || 1;
+  const langs = sortedLangs.map((l) => ({
+    name: l.name,
+    color: l.color,
+    pct: Number(((l.size / sumSize) * 100).toFixed(1)),
+  }));
+
+  return { cal, stats, langs };
 }
 
 function buildHeaderSvg(total) {
@@ -315,39 +386,199 @@ ${blockRects.join('\n')}
 `;
 }
 
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function computeRank(stats) {
+  const score = stats.commits + stats.prs * 12 + stats.contributedTo * 15 + stats.issues * 4;
+  if (score >= 900) return 'S';
+  if (score >= 500) return 'A+';
+  if (score >= 250) return 'A';
+  return 'B+';
+}
+
+function buildGhStatsSvg(stats) {
+  const rank = computeRank(stats);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 176" width="444" height="176" role="img" aria-label="Live GitHub Stats for ${escapeXml(USERNAME)}">
+  <style>
+    .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
+    .px-tight { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; }
+    .live-pulse { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) { .live-pulse { animation: none !important; opacity: 1 !important; } }
+  </style>
+  <g shape-rendering="crispEdges">
+    <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
+    <rect x="4" y="0" width="436" height="176" fill="#000000"/>
+    <rect x="0" y="4" width="444" height="168" fill="#000000"/>
+    <rect x="4" y="4" width="436" height="168" fill="#c6c6c6"/>
+    <rect x="4" y="4" width="432" height="4" fill="#ffffff"/>
+    <rect x="4" y="4" width="4" height="164" fill="#ffffff"/>
+    <rect x="8" y="168" width="432" height="4" fill="#555555"/>
+    <rect x="436" y="8" width="4" height="164" fill="#555555"/>
+    <!-- Recessed Dark-Stone Screen -->
+    <rect x="10" y="10" width="424" height="156" fill="#373737"/>
+    <rect x="12" y="164" width="422" height="2" fill="#ffffff"/>
+    <rect x="432" y="12" width="2" height="154" fill="#ffffff"/>
+    <rect x="12" y="12" width="420" height="152" fill="#2b2b2b"/>
+    <!-- Header Strip -->
+    <rect x="12" y="12" width="420" height="28" fill="#4a4a4a"/>
+    <rect x="12" y="40" width="420" height="2" fill="#7a7a7a"/>
+    <!-- Pixel Icon Bullets -->
+    <rect x="24" y="57" width="8" height="8" fill="#22c55e"/>
+    <rect x="24" y="83" width="8" height="8" fill="#38bdf8"/>
+    <rect x="24" y="109" width="8" height="8" fill="#facc15"/>
+    <rect x="24" y="135" width="8" height="8" fill="#c084fc"/>
+    <!-- Rank Badge Slot (Minecraft Inventory Slot) -->
+    <rect x="334" y="56" width="84" height="88" fill="#181818"/>
+    <rect x="334" y="56" width="84" height="2" fill="#111114"/>
+    <rect x="334" y="56" width="2" height="88" fill="#111114"/>
+    <rect x="336" y="142" width="82" height="2" fill="#555555"/>
+    <rect x="416" y="58" width="2" height="86" fill="#555555"/>
+    <rect x="342" y="64" width="68" height="4" fill="#facc15"/>
+    <rect x="342" y="132" width="68" height="4" fill="#facc15"/>
+  </g>
+  <text x="24" y="30" class="px" font-size="12" font-weight="700" fill="#facc15">GITHUB STATS — @${escapeXml(USERNAME.toUpperCase())}</text>
+  <text x="420" y="30" text-anchor="end" class="px live-pulse" font-size="11" font-weight="700" fill="#22c55e">[LIVE]</text>
+
+  <text x="40" y="65" class="px-tight" font-size="12.5" fill="#e2e8f0">Total Commits (1y)</text>
+  <text x="316" y="65" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#22c55e">${stats.commits}</text>
+
+  <text x="40" y="91" class="px-tight" font-size="12.5" fill="#e2e8f0">Total PRs</text>
+  <text x="316" y="91" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#38bdf8">${stats.prs}</text>
+
+  <text x="40" y="117" class="px-tight" font-size="12.5" fill="#e2e8f0">Total Issues</text>
+  <text x="316" y="117" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#facc15">${stats.issues}</text>
+
+  <text x="40" y="143" class="px-tight" font-size="12.5" fill="#e2e8f0">Contributed Repos</text>
+  <text x="316" y="143" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#c084fc">${stats.contributedTo}</text>
+
+  <text x="376" y="84" text-anchor="middle" class="px" font-size="10.5" font-weight="700" fill="#94a3b8">RANK</text>
+  <text x="376" y="120" text-anchor="middle" class="px" font-size="30" font-weight="700" fill="#facc15">${escapeXml(rank)}</text>
+</svg>
+`;
+}
+
+function buildGhLangsSvg(langs) {
+  const barX = 24;
+  const barY = 56;
+  const barW = 396;
+  const barH = 14;
+
+  let curX = barX;
+  const segRects = langs.map((l, idx) => {
+    const w = idx === langs.length - 1 ? Math.max(2, barX + barW - curX) : Math.max(4, Math.round((l.pct / 100) * barW));
+    const rect = `    <rect x="${curX}" y="${barY}" width="${w}" height="${barH}" fill="${escapeXml(l.color)}"/>`;
+    curX += w;
+    return rect;
+  });
+
+  const legendSwatches = [];
+  const legendTexts = [];
+  langs.forEach((l, i) => {
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const x = col === 0 ? 24 : 230;
+    const y = 92 + row * 26;
+    legendSwatches.push(`    <rect x="${x}" y="${y - 9}" width="10" height="10" fill="${escapeXml(l.color)}"/>`);
+    legendTexts.push(
+      `  <text x="${x + 18}" y="${y}" class="px-tight" font-size="12" fill="#e2e8f0">${escapeXml(l.name)}</text>`,
+      `  <text x="${x + 190}" y="${y}" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">${l.pct.toFixed(1)}%</text>`
+    );
+  });
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 176" width="444" height="176" role="img" aria-label="Most Used Languages for ${escapeXml(USERNAME)}">
+  <style>
+    .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
+    .px-tight { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; }
+    .live-pulse { animation: pulse 1.8s ease-in-out 0.4s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) { .live-pulse { animation: none !important; opacity: 1 !important; } }
+  </style>
+  <g shape-rendering="crispEdges">
+    <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
+    <rect x="4" y="0" width="436" height="176" fill="#000000"/>
+    <rect x="0" y="4" width="444" height="168" fill="#000000"/>
+    <rect x="4" y="4" width="436" height="168" fill="#c6c6c6"/>
+    <rect x="4" y="4" width="432" height="4" fill="#ffffff"/>
+    <rect x="4" y="4" width="4" height="164" fill="#ffffff"/>
+    <rect x="8" y="168" width="432" height="4" fill="#555555"/>
+    <rect x="436" y="8" width="4" height="164" fill="#555555"/>
+    <!-- Recessed Dark-Stone Screen -->
+    <rect x="10" y="10" width="424" height="156" fill="#373737"/>
+    <rect x="12" y="164" width="422" height="2" fill="#ffffff"/>
+    <rect x="432" y="12" width="2" height="154" fill="#ffffff"/>
+    <rect x="12" y="12" width="420" height="152" fill="#2b2b2b"/>
+    <!-- Header Strip -->
+    <rect x="12" y="12" width="420" height="28" fill="#4a4a4a"/>
+    <rect x="12" y="40" width="420" height="2" fill="#7a7a7a"/>
+    <!-- Stacked Language Progress Bar Frame -->
+    <rect x="22" y="54" width="400" height="18" fill="#181818"/>
+${segRects.join('\n')}
+    <!-- Language Swatches -->
+${legendSwatches.join('\n')}
+  </g>
+  <text x="24" y="30" class="px" font-size="12" font-weight="700" fill="#facc15">MOST USED LANGUAGES</text>
+  <text x="420" y="30" text-anchor="end" class="px live-pulse" font-size="11" font-weight="700" fill="#38bdf8">[TOP ${langs.length}]</text>
+
+${legendTexts.join('\n')}
+</svg>
+`;
+}
+
 async function main() {
-  const cal = await fetchContributions();
+  const { cal, stats, langs } = await fetchContributions();
   const total = cal.totalContributions;
 
   const headerSvg = buildHeaderSvg(total);
   const contribSvg = buildContribSvg(total, cal.weeks);
+  const ghStatsSvg = buildGhStatsSvg(stats);
+  const ghLangsSvg = buildGhLangsSvg(langs);
 
   const root = process.cwd();
   const headerPath = path.join(root, 'assets', 'rpg-h-contrib.svg');
   const contribPath = path.join(root, 'assets', 'rpg-contrib.svg');
+  const ghStatsPath = path.join(root, 'assets', 'rpg-gh-stats.svg');
+  const ghLangsPath = path.join(root, 'assets', 'rpg-gh-langs.svg');
   const readmePath = path.join(root, 'README.md');
 
   const prevHeader = fs.existsSync(headerPath) ? fs.readFileSync(headerPath, 'utf8') : '';
   const prevContrib = fs.existsSync(contribPath) ? fs.readFileSync(contribPath, 'utf8') : '';
+  const prevGhStats = fs.existsSync(ghStatsPath) ? fs.readFileSync(ghStatsPath, 'utf8') : '';
+  const prevGhLangs = fs.existsSync(ghLangsPath) ? fs.readFileSync(ghLangsPath, 'utf8') : '';
 
-  if (prevHeader === headerSvg && prevContrib === contribSvg) {
-    console.log(`No contribution changes detected (${total} contributions).`);
+  if (
+    prevHeader === headerSvg &&
+    prevContrib === contribSvg &&
+    prevGhStats === ghStatsSvg &&
+    prevGhLangs === ghLangsSvg
+  ) {
+    console.log(`No contribution or stats changes detected (${total} contributions).`);
     return;
   }
 
   fs.writeFileSync(headerPath, headerSvg, 'utf8');
   fs.writeFileSync(contribPath, contribSvg, 'utf8');
+  fs.writeFileSync(ghStatsPath, ghStatsSvg, 'utf8');
+  fs.writeFileSync(ghLangsPath, ghLangsSvg, 'utf8');
 
-  // Bump cache-bust token in README.md so GitHub Camo refreshes immediately
+  // Bump cache-bust token in README.md so GitHub refreshes immediately
   if (!DRY_RUN && fs.existsSync(readmePath)) {
     const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
     let readme = fs.readFileSync(readmePath, 'utf8');
     readme = readme.replace(/assets\/rpg-h-contrib\.svg\?v=[a-zA-Z0-9._-]+/g, `assets/rpg-h-contrib.svg?v=${stamp}`);
     readme = readme.replace(/assets\/rpg-contrib\.svg\?v=[a-zA-Z0-9._-]+/g, `assets/rpg-contrib.svg?v=${stamp}`);
+    readme = readme.replace(/assets\/rpg-gh-stats\.svg\?v=[a-zA-Z0-9._-]+/g, `assets/rpg-gh-stats.svg?v=${stamp}`);
+    readme = readme.replace(/assets\/rpg-gh-langs\.svg\?v=[a-zA-Z0-9._-]+/g, `assets/rpg-gh-langs.svg?v=${stamp}`);
     fs.writeFileSync(readmePath, readme, 'utf8');
   }
 
-  console.log(`Updated live Diamond Pickaxe contribution SVGs for @${USERNAME}: ${total} contributions (${cal.weeks.slice(-36).length} weeks).`);
+  console.log(`Updated live SVGs for @${USERNAME}: ${total} contributions, ${stats.prs} PRs, ${langs.length} top langs.`);
 }
 
 main().catch((err) => {
