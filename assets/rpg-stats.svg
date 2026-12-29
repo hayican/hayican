@@ -2,20 +2,13 @@
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
     .px-tight { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; }
-    .enter { animation: enter-up 0.6s ease-out 0.08s both; }
-    .bar-1 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.65s ease-out 0.20s both; }
-    .bar-2 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.65s ease-out 0.28s both; }
-    .bar-3 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.65s ease-out 0.36s both; }
-    .bar-4 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.65s ease-out 0.44s both; }
-    .bar-5 { transform-box: fill-box; transform-origin: left center; animation: bar-fill 0.65s ease-out 0.52s both; }
-    @keyframes enter-up { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
-    @keyframes bar-fill { 0% { opacity: 0.25; transform: scaleX(0); } 100% { opacity: 1; transform: scaleX(1); } }
+    .rank-pulse { animation: pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
     @media (prefers-reduced-motion: reduce) {
-      .enter, .bar-1, .bar-2, .bar-3, .bar-4, .bar-5 { animation: none !important; transform: none !important; opacity: 1 !important; }
+      .rank-pulse { animation: none !important; opacity: 1 !important; }
     }
   </style>
 
-  <g class="enter">
   <g shape-rendering="crispEdges">
         <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
     <rect x="4" y="0" width="892" height="260" fill="#000000"/>
@@ -113,7 +106,7 @@
 
   <!-- Header text -->
   <text x="32" y="34" class="px" font-size="12.5" font-weight="700" fill="#facc15">PRIMARY SKILL TREE — PERSONAL + PARTY QUESTS</text>
-  <text x="868" y="34" text-anchor="end" class="px" font-size="11.5" font-weight="700" fill="#22c55e">RANK: S-TIER COLLAB</text>
+  <text x="868" y="34" text-anchor="end" class="px rank-pulse" font-size="11.5" font-weight="700" fill="#22c55e">RANK: S-TIER COLLAB</text>
 
   <!-- Skill labels & LV values -->
   <text x="28" y="73" class="px" font-size="13.5" font-weight="700" fill="#f4f4f5">TS / JAVASCRIPT</text>
@@ -139,5 +132,4 @@
   <!-- Clean bottom player status row -->
   <text x="32" y="236" class="px-tight" font-size="12" font-weight="700" fill="#22c55e">FOCUS: FULL-STACK WEB &amp; MOBILE</text>
   <text x="868" y="236" text-anchor="end" class="px-tight" font-size="11.5" fill="#facc15">TEAM &amp; HACKATHON COLLABORATOR</text>
-  </g>
 </svg>

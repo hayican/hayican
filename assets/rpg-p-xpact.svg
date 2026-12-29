@@ -2,13 +2,11 @@
   <style>
     .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 0.8px; }
     .sans { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
-  
-    .enter { animation: enter-in 0.55s ease-out 0.14s both; }
-    @keyframes enter-in { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } } } }
-    @media (prefers-reduced-motion: reduce) { .enter { animation: enter-in 0.55s ease-out 0.14s both; } }
+    .open-cue { animation: cue 1.6s steps(2, end) infinite; }
+    @keyframes cue { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 0.65; transform: translateX(2px); } }
+    @media (prefers-reduced-motion: reduce) { .open-cue { animation: none !important; transform: none !important; opacity: 1 !important; } }
   </style>
-  <g class="enter">
-<g shape-rendering="crispEdges">
+  <g shape-rendering="crispEdges">
     <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
     <rect x="4" y="0" width="412" height="196" fill="#000000"/>
     <rect x="0" y="4" width="420" height="188" fill="#000000"/>
@@ -30,7 +28,7 @@
     <rect x="20" y="148" width="102" height="24" fill="#1f1f1f" stroke="#22c55e" stroke-width="2"/>
   </g>
   <text x="58" y="30" text-anchor="middle" class="px" font-size="11" font-weight="700" fill="#0f172a">QUEST S</text>
-  <text x="398" y="30" text-anchor="end" class="px" font-size="11.5" font-weight="700" fill="#22c55e">OPEN ▸</text>
+  <text x="398" y="30" text-anchor="end" class="px open-cue" font-size="11.5" font-weight="700" fill="#22c55e">OPEN ▸</text>
 
   <text x="22" y="75" class="px" font-size="22" font-weight="700" fill="#111114">XPACT</text>
   <text x="20" y="73" class="px" font-size="22" font-weight="700" fill="#22c55e">XPACT</text>
@@ -38,5 +36,4 @@
   <text x="20" y="122" class="sans" font-size="13.5" fill="#cbd5e1">vocational students with local SMEs.</text>
 
   <text x="71" y="164" text-anchor="middle" class="px" font-size="11" font-weight="700" fill="#22c55e">JavaScript</text>
-</g>
 </svg>

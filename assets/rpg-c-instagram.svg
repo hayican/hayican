@@ -1,11 +1,11 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 54" width="200" height="54" role="img" aria-label="Instagram">
-  <style>.px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
-    .enter { animation: enter-in 0.50s ease-out 0.22s both; }
-    @keyframes enter-in { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } } } }
-    @media (prefers-reduced-motion: reduce) { .enter { animation: enter-in 0.50s ease-out 0.22s both; } }
+  <style>
+    .px { font-family: 'Courier New', Consolas, 'Lucida Console', monospace; letter-spacing: 1px; }
+    .blink { animation: blink 1.4s steps(2, end) 0.5s infinite; }
+    @keyframes blink { 0% { opacity: 1; } 100% { opacity: 0.3; } }
+    @media (prefers-reduced-motion: reduce) { .blink { animation: none !important; opacity: 1 !important; } }
   </style>
-  <g class="enter">
-<g shape-rendering="crispEdges">
+  <g shape-rendering="crispEdges">
     <!-- Authentic Minecraft #C6C6C6 3D-Beveled Iron Plate -->
     <rect x="4" y="0" width="192" height="54" fill="#000000"/>
     <rect x="0" y="4" width="200" height="46" fill="#000000"/>
@@ -22,6 +22,5 @@
     <rect x="190" y="10" width="2" height="36" fill="#ffffff"/>
     <rect x="10" y="10" width="180" height="34" fill="#2b2b2b"/>
   </g>
-  <text x="100" y="33" text-anchor="middle" class="px" font-size="14" font-weight="700" fill="#facc15">▸ INSTAGRAM</text>
-</g>
+  <text x="100" y="33" text-anchor="middle" class="px" font-size="14" font-weight="700" fill="#facc15"><tspan class="blink">▸</tspan> INSTAGRAM</text>
 </svg>
