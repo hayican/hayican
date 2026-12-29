@@ -28,8 +28,8 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 <br>
 
 <img src="assets/rpg-stats.svg?v=mc7" alt="Player Skill Tree showing primary stacks across personal and team projects" width="900" />
-<img src="assets/rpg-gh-stats.svg?v=202612291409" alt="hayican Live GitHub Stats" width="420" />
-<img src="assets/rpg-gh-langs.svg?v=202612291409" alt="hayican Top Languages" width="420" />
+<img src="assets/rpg-gh-stats.svg?v=202612292255" alt="hayican Live GitHub Stats" width="420" />
+<img src="assets/rpg-gh-langs.svg?v=202612292255" alt="hayican Top Languages" width="420" />
 
 <sub><i>Note: Live GitHub cards track public repos owned by <code>@hayican</code>; most competition &amp; hackathon commits live in collaborator repos below.</i></sub>
 
@@ -46,8 +46,8 @@ I usually join as a collaborator, so most of my work lives in my teammates' repo
 
 <br>
 
-<img src="assets/rpg-h-contrib.svg?v=202612291409" alt="Contribution Log" width="900" />
-<img src="assets/rpg-contrib.svg?v=202612291409" alt="Minecraft Contribution Grid mined block-by-block by a Diamond Pickaxe with 1 second per-block auto-regen" width="900" />
+<img src="assets/rpg-h-contrib.svg?v=202612292255" alt="Contribution Log" width="900" />
+<img src="assets/rpg-contrib.svg?v=202612292255" alt="Minecraft Contribution Grid mined block-by-block by a Diamond Pickaxe with 1 second per-block auto-regen" width="900" />
 
 <br><br>
 

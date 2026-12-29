@@ -25,10 +25,10 @@
     <rect x="12" y="40" width="420" height="2" fill="#7a7a7a"/>
     <!-- Stacked Language Progress Bar Frame -->
     <rect x="22" y="54" width="400" height="18" fill="#181818"/>
-    <rect x="24" y="56" width="171" height="14" fill="#4F5D95"/>
-    <rect x="195" y="56" width="134" height="14" fill="#ff3e00"/>
-    <rect x="329" y="56" width="38" height="14" fill="#f1e05a"/>
-    <rect x="367" y="56" width="32" height="14" fill="#3178c6"/>
+    <rect x="24" y="56" width="170" height="14" fill="#4F5D95"/>
+    <rect x="194" y="56" width="132" height="14" fill="#ff3e00"/>
+    <rect x="326" y="56" width="38" height="14" fill="#f1e05a"/>
+    <rect x="364" y="56" width="35" height="14" fill="#3178c6"/>
     <rect x="399" y="56" width="11" height="14" fill="#663399"/>
     <rect x="410" y="56" width="10" height="14" fill="#e34c26"/>
     <!-- Language Swatches -->
@@ -43,13 +43,13 @@
   <text x="420" y="30" text-anchor="end" class="px live-pulse" font-size="11" font-weight="700" fill="#38bdf8">[TOP 6]</text>
 
   <text x="42" y="92" class="px-tight" font-size="12" fill="#e2e8f0">PHP</text>
-  <text x="214" y="92" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">43.3%</text>
+  <text x="214" y="92" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">42.9%</text>
   <text x="248" y="92" class="px-tight" font-size="12" fill="#e2e8f0">Svelte</text>
-  <text x="420" y="92" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">33.8%</text>
+  <text x="420" y="92" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">33.4%</text>
   <text x="42" y="118" class="px-tight" font-size="12" fill="#e2e8f0">JavaScript</text>
-  <text x="214" y="118" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">9.6%</text>
+  <text x="214" y="118" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">9.5%</text>
   <text x="248" y="118" class="px-tight" font-size="12" fill="#e2e8f0">TypeScript</text>
-  <text x="420" y="118" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">8.1%</text>
+  <text x="420" y="118" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">8.9%</text>
   <text x="42" y="144" class="px-tight" font-size="12" fill="#e2e8f0">CSS</text>
   <text x="214" y="144" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">2.7%</text>
   <text x="248" y="144" class="px-tight" font-size="12" fill="#e2e8f0">HTML</text>
