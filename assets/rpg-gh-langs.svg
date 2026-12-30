@@ -29,8 +29,8 @@
     <rect x="193" y="56" width="131" height="14" fill="#ff3e00"/>
     <rect x="324" y="56" width="38" height="14" fill="#3178c6"/>
     <rect x="362" y="56" width="38" height="14" fill="#f1e05a"/>
-    <rect x="400" y="56" width="11" height="14" fill="#663399"/>
-    <rect x="411" y="56" width="9" height="14" fill="#e34c26"/>
+    <rect x="400" y="56" width="10" height="14" fill="#663399"/>
+    <rect x="410" y="56" width="10" height="14" fill="#e34c26"/>
     <!-- Language Swatches -->
     <rect x="24" y="83" width="10" height="10" fill="#4F5D95"/>
     <rect x="230" y="83" width="10" height="10" fill="#ff3e00"/>
@@ -47,11 +47,11 @@
   <text x="248" y="92" class="px-tight" font-size="12" fill="#e2e8f0">Svelte</text>
   <text x="420" y="92" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">33.2%</text>
   <text x="42" y="118" class="px-tight" font-size="12" fill="#e2e8f0">TypeScript</text>
-  <text x="214" y="118" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">9.5%</text>
+  <text x="214" y="118" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">9.6%</text>
   <text x="248" y="118" class="px-tight" font-size="12" fill="#e2e8f0">JavaScript</text>
   <text x="420" y="118" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">9.5%</text>
   <text x="42" y="144" class="px-tight" font-size="12" fill="#e2e8f0">CSS</text>
-  <text x="214" y="144" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">2.7%</text>
+  <text x="214" y="144" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">2.6%</text>
   <text x="248" y="144" class="px-tight" font-size="12" fill="#e2e8f0">HTML</text>
-  <text x="420" y="144" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">2.5%</text>
+  <text x="420" y="144" text-anchor="end" class="px" font-size="12" font-weight="700" fill="#facc15">2.4%</text>
 </svg>
