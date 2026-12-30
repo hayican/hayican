@@ -41,7 +41,7 @@
   <text x="420" y="30" text-anchor="end" class="px live-pulse" font-size="11" font-weight="700" fill="#22c55e">[LIVE]</text>
 
   <text x="40" y="65" class="px-tight" font-size="12.5" fill="#e2e8f0">Total Commits (1y)</text>
-  <text x="316" y="65" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#22c55e">987</text>
+  <text x="316" y="65" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#22c55e">1062</text>
 
   <text x="40" y="91" class="px-tight" font-size="12.5" fill="#e2e8f0">Total PRs</text>
   <text x="316" y="91" text-anchor="end" class="px" font-size="13" font-weight="700" fill="#38bdf8">94</text>
